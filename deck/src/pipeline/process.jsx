@@ -40,7 +40,7 @@ export function Title() {
   return (
     <>
       <div className="abs" style={{ left: 90, top: 132, width: 760 }}>
-        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>Master thesis / the method, slowly</motion.div>
+        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>EEG and fMRI / the method, slowly</motion.div>
         <motion.h1 style={{ margin: "18px 0 0", fontFamily: "var(--display)", fontWeight: 600, fontSize: 92, lineHeight: 0.95 }}
           initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 0.9, delay: 0.5, ease: [0.3, 0, 0.2, 1] }}>
           From <span className="cool-text">EEG voltage</span> to the <span className="hot-text">fMRI clock</span>

@@ -66,7 +66,7 @@ const sine = (hz, w, h) => Array.from({ length: 241 }, (_, i) => `${i === 0 ? "M
 const EEG_FACTS = [
   ["What is measured", "Voltage between electrodes on the scalp, in millionths of a volt, sampled hundreds to thousands of times a second."],
   ["What makes it", "Currents across the membranes of many neurons active together. The largest share comes from synapses."],
-  ["How it is read", "As rhythms: how strong each frequency band is, second by second. This project reads one electrode, Pz."],
+  ["How it is read", "As rhythms: how strong each frequency band is, second by second. This analysis reads one electrode, Pz."],
 ];
 
 export function EegRecorded({ step }) {

@@ -13,6 +13,6 @@ import NOTES from "./notes.json";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App slides={SLIDES} notes={NOTES} title="EEG and fMRI" sub="Thesis introduction" />
+    <App slides={SLIDES} notes={NOTES} title="EEG and fMRI" sub="Introduction" />
   </StrictMode>,
 );

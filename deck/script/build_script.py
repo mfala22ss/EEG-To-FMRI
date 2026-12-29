@@ -18,8 +18,8 @@ WPM = 130  # assumed speaking pace, words per minute
 BANNED = {"—": "em dash", "–": "en dash", "·": "middle dot"}
 DATE = "2 October 2026"
 DECKS = {
-    "intro": {"title": "Can EEG predict fMRI?", "subtitle": "Thesis introduction: speaker script and slide-by-slide glossary",
-              "file": "1 Thesis introduction - speaker script"},
+    "intro": {"title": "Can EEG predict fMRI?", "subtitle": "Introduction: speaker script and slide-by-slide glossary",
+              "file": "1 Introduction - speaker script"},
     "results": {"title": "EEG to fMRI: what was run, and what it showed", "subtitle": "Methods and results: speaker script and slide-by-slide glossary",
                 "file": "2 Methods and results - speaker script"},
     "pipeline": {"title": "From EEG voltage to the fMRI clock", "subtitle": "How the EEG becomes band power, and what was learned from NeuroBOLT: speaker script",
@@ -49,7 +49,7 @@ def build_md(deck, meta, notes):
         f"**Length.** {total:,} spoken words across {len(notes)} slides and {clicks} clicks: about "
         f"**{total / WPM:.0f} minutes** at {WPM} words per minute (an assumed pace; time one rehearsal).", "",
         "**Sources.** Every paper named in the script was checked against its DOI on Crossref on 2 October 2026. "
-        "Numbers that describe this project come from the analysis output files, not from memory.", "",
+        "Numbers that describe the analysis come from the analysis output files, not from memory.", "",
     ]
     for n, slide in enumerate(notes, 1):
         out += [f"# Slide {n}: {slide['title']}", "", f"![](thumbs/{deck}/slide-{n:02d}.png){{width=78%}}", "",
@@ -81,7 +81,7 @@ def build(deck, meta):
     header = HERE / f"{deck}-header.tex"
     header.write_text((HERE / "header.tex").read_text()
                       .replace("How SPM and DCM were built: speaker script", f"{meta['title']} Speaker script")
-                      .replace("history for newcomers", "master thesis"))
+                      .replace("history for newcomers", "EEG and fMRI"))
     pdf = HERE / f"{deck}-script.pdf"
     subprocess.run([
         "pandoc", str(md_path), "-o", str(pdf), "--pdf-engine=xelatex", "--columns=60", "--resource-path", str(HERE),

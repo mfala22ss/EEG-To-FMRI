@@ -7,7 +7,7 @@
 #let rule = rgb("#c9c3b6")
 #let paper = rgb("#fbfaf6")
 
-#set document(title: "Simultaneous EEG-fMRI: the whole review database, synthesised", author: "Master thesis")
+#set document(title: "Simultaneous EEG-fMRI: the whole review database, synthesised", author: "Meshaal Alenezi")
 #set page(paper: "a4", margin: (x: 2.1cm, top: 2.3cm, bottom: 2.2cm), fill: paper,
   header: context { if counter(page).get().first() > 1 [
     #set text(size: 8pt, fill: luma(110), font: "Helvetica Neue")
@@ -27,7 +27,7 @@
 #show table: set text(size: 8.3pt)
 #show table: set par(justify: false)
 #let note(label, colour, body) = block(width: 100%, inset: (left: 9pt, y: 5pt, right: 6pt), stroke: (left: 2.2pt + colour), fill: colour.lighten(90%))[#text(font: "Helvetica Neue", size: 7.9pt, weight: "bold", fill: colour)[#label] #h(4pt) #body]
-#let ours(b) = note("FOR THIS THESIS", cool, b)
+#let ours(b) = note("FOR THIS ANALYSIS", cool, b)
 #let caveat(b) = note("CAVEAT", accent, b)
 
 // ---------------------------------------------------------------- title
@@ -55,7 +55,7 @@
   + *The blood response is not fixed:* it varies by region, person, state and band; posterior DMN and thalamus respond in 0 to 2 s, anterior DMN in 4 to 6 s; data-driven and region-specific kernels repeatedly beat the canonical curve.
   + *Prediction of fMRI from EEG has a realistic ceiling near r 0.2 to 0.5,* depending on target and test; across people it falls (Feo 2025: 0.43 within, 0.24 across); connectome-level agreement is about r 0.3.
   + *Biophysical routes exist and some run in SPM* (multimodal and neurovascular DCM, neural mass plus balloon models), but almost all are validated on tasks, simulations or a handful of people.
-  + *There are now at least ten open simultaneous datasets* with rest, several with eyes-closed rest and physiological recordings, enough for a held-out test this thesis does not yet have.
+  + *There are now at least ten open simultaneous datasets* with rest, several with eyes-closed rest and physiological recordings, enough for a held-out test not yet run here.
 ]
 #pagebreak()
 
@@ -120,7 +120,7 @@ Vigilance (Section 7), blood-response variability (Section 8), band collinearity
 - *DMN:* alpha and beta positive (Laufs 2003 PNAS, beta 17 to 23 Hz; Mantini 2007; Jann 2010; Xavier 2025 across 42 people and three field strengths; Rusiniak 2018 with PCC alpha bursts); delta negative (Xavier 2025; Hlinka 2010, where band power explained 70% of DMN connectivity across people); frontal theta negative with eyes open (Scheeringa 2007). Disagreements: no eyes-closed alpha-DMN link (Mo 2012), opposite signs within DMN subcomponents (Bowman 2015, 2017), no DMN microstate (Britz 2010) against yes (Musso 2010; Yuan 2012), and intracranial evidence both against (Duncan 2013) and for (Fahoum 2013; Foster 2015; Das 2022, intra-DMN coupling below 4 Hz).
 - *Infraslow and aperiodic activity:* full-band EEG below 0.1 Hz tracks resting networks (Hiltunen 2014; Grooms 2015; Keinänen 2018); aperiodic power links to salience and cerebellar networks, minimally to the DMN (Jacob 2021).
 - *Gamma:* positive with BOLD in intracranial work (Conner 2011; Scheeringa 2011) and with the global signal at the scalp (Huang 2018, 30 to 45 Hz), but scalp gamma inside a scanner is unreliable.
-#ours[Our results (whole-brain dip with alpha and beta; DMN relatively up and dorsal attention down after removing the whole-brain signal; Mantini's five predictions confirmed) match the majority view. The Mo 2012 disagreement and the Bowman sub-component signs are the ones to address in the thesis.]
+#ours[Our results (whole-brain dip with alpha and beta; DMN relatively up and dorsal attention down after removing the whole-brain signal; Mantini's five predictions confirmed) match the majority view. The Mo 2012 disagreement and the Bowman sub-component signs are the ones to address.]
 
 // ---------------------------------------------------------------- 7
 = Vigilance, sleep and the whole-brain signal
@@ -179,7 +179,7 @@ The reverse direction is easier and informative: alpha and delta power are predi
 "n.s." = not stated in the abstract. Eyes state at rest must be checked in each before use as an eyes-closed test.
 
 // ---------------------------------------------------------------- 11
-= What this means for the thesis
+= What this means for the analysis
 + *Frame the main result as two components:* an arousal and sympathetic-vascular whole-brain wave (late, negative, not a neural blood response) and a small DMN-specific neural component with a normal response. The database supports both (Sections 6 to 8).
 + *State the conditions:* eyes closed only; after whole-brain removal; group-level; vigilance not controlled. Cite Mo 2012, Bowman 2017, Laufs 2012 and Meyer 2012 as the limits.
 + *Strengthen the test:* confirm on Gallego-Rudolf (prepared), then on a second untouched dataset with physiology (Stadler 2026 or Kucyi ds007216) and the ready-made Sadaghiani 2026 set.

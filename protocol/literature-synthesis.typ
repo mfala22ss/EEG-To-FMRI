@@ -1,4 +1,4 @@
-// Synthesis of the simultaneous EEG-fMRI literature (review database, 12,025 records) for the EEG-to-fMRI thesis.
+// Synthesis of the simultaneous EEG-fMRI literature (review database, 12,025 records) for EEG to fMRI.
 // Build: typst compile literature-synthesis.typ "../Literature synthesis - EEG to fMRI.pdf"
 
 #let ink = rgb("#1c2430")
@@ -7,7 +7,7 @@
 #let rule = rgb("#c9c3b6")
 #let paper = rgb("#fbfaf6")
 
-#set document(title: "What the EEG-fMRI literature tells this project", author: "Master thesis")
+#set document(title: "What the EEG-fMRI literature says", author: "Meshaal Alenezi")
 #set page(paper: "a4", margin: (x: 2.2cm, top: 2.4cm, bottom: 2.3cm), fill: paper,
   header: context { if counter(page).get().first() > 1 [
     #set text(size: 8pt, fill: luma(110), font: "Helvetica Neue")
@@ -35,7 +35,7 @@
 #v(1.5cm)
 #text(font: "Helvetica Neue", size: 9pt, fill: accent, weight: "bold", tracking: 0.12em)[LITERATURE SYNTHESIS]
 #v(6pt)
-#text(font: "Helvetica Neue", size: 24pt, weight: "bold")[What the EEG-fMRI literature tells this project]
+#text(font: "Helvetica Neue", size: 24pt, weight: "bold")[What the EEG-fMRI literature says]
 #v(3pt)
 #text(size: 12.5pt)[Artefacts, prediction methods, frequency bands and blood responses, arousal, and biophysical models: read against every result we have]
 #v(0.8cm)
@@ -63,7 +63,7 @@
 Structure (our grouping): five theme groups plus the earlier batch.
 
 #table(columns: (1.4fr, 0.6fr, 0.8fr, 2.6fr),
-  [Group], [Records], [Read in full], [Its job for this project],
+  [Group], [Records], [Read in full], [Its job here],
   [A Artefacts (gradient, heartbeat)], [323], [all abstracts, 3 full texts], [how to clean scanner EEG and how cleaning distorts the spectrum],
   [B EEG predicts BOLD, joint analysis], [570], [all abstracts, 6 full texts], [which features and models work, which equations to adopt],
   [C Bands, blood response, microstates], [544], [all abstracts, 1 full text], [signs, timing and shape of EEG-to-BOLD responses],
@@ -156,7 +156,7 @@ Gu 2022 concludes that "sympathetic vasoconstriction may be the main contributor
 
 == Handling the whole-brain signal
 Evidence cuts both ways: removing it keeps alpha and beta network structure while stripping heart and breathing effects (Xifra-Porxas 2024), but the global signal also carries real vigilance information (Wong 2013), and without removal Falahpour found DMN-vigilance correlations *negative*. Our recommendation (analysis): model the arousal wave explicitly with its own free kernel (driven by EEG plus heart rate, breathing and pulse amplitude), fit networks on what is left, and report every network result both with and without removal.
-#fix[Our "DMN up with alpha and beta" holds *after* removing the whole-brain signal; without it the DMN goes down (#sym.minus 0.049). The thesis must state the result as conditional on that step.]
+#fix[Our "DMN up with alpha and beta" holds *after* removing the whole-brain signal; without it the DMN goes down (#sym.minus 0.049). The write-up must state the result as conditional on that step.]
 #act[Check which datasets recorded finger pulse (PPG) and respiration; add pulse amplitude and respiratory volume with their response functions as competing predictors of the late wave. Eyes-open failure is probably low arousal variation plus the wrong marker (Falahpour 2018; Gu 2022), not absent coupling.]
 
 // ---------------------------------------------------------------- E

@@ -18,7 +18,7 @@ export function Question({ step }) {
           <p style={{ fontSize: 22, color: "var(--fg)", marginTop: 6 }}>Can the fMRI signal be predicted from the EEG signal?</p>
         </motion.div>
         <motion.div style={{ padding: "8px 2px" }} initial={{ opacity: 0 }} animate={{ opacity: step >= 1 ? 1 : 0 }} transition={{ duration: 0.5 }}>
-          <div className="eyebrow" style={{ color: "var(--hot-3)" }}>Thesis</div>
+          <div className="eyebrow" style={{ color: "var(--hot-3)" }}>Hypothesis</div>
           <p className="p" style={{ marginTop: 8, fontSize: 23 }}>
             The fMRI signal follows the EEG signal with <b>a delay of several seconds</b>, and with <b>a different response</b>: slower, wider, dipping afterwards, and not the same in every person.
           </p>
@@ -131,10 +131,10 @@ export function Predict({ step }) {
         <span className="tag">The case against</span>
         <h3>The blood signal is not only neural</h3>
         <p style={{ fontSize: 20 }}>Heartbeat, breathing and head movement move the fMRI signal too, and heartbeat and movement also leave traces in the EEG. A predictor could score well by riding on those shared body signals, with no brain activity involved.</p>
-        <p style={{ fontSize: 20, marginTop: 14, color: "var(--fg)" }}>So every test in this thesis removes those signals from both sides first, and includes a control that should score zero.</p>
+        <p style={{ fontSize: 20, marginTop: 14, color: "var(--fg)" }}>So every test here removes those signals from both sides first, and includes a control that should score zero.</p>
       </motion.div>
       <motion.p className="p abs" style={{ left: 90, top: 706, width: 1420 }} initial={{ opacity: 0 }} animate={{ opacity: step >= 1 ? 1 : 0 }} transition={{ delay: 0.3 }}>
-        <b>What this thesis adds:</b> a small model whose every weight can be read, tested on people and datasets it has never seen.
+        <b>What this analysis adds:</b> a small model whose every weight can be read, tested on people and datasets it has never seen.
       </motion.p>
       <Cites keys={["meirhasson2014", "li2024", "glover2000", "chang2009", "friston1996", "allen1998"]} />
     </>
@@ -166,7 +166,7 @@ export function HowTimed({ step }) {
         </tbody>
       </table>
       <motion.p className="p abs" style={{ left: 90, top: 752, width: 1420, fontSize: 19.5 }} initial={{ opacity: 0 }} animate={{ opacity: step >= 1 ? 1 : 0 }}>
-        <b>This thesis uses three of them:</b> the textbook curve with its peak moved, the response drawn from the data with no shape assumed, and comparison person by person.
+        <b>This analysis uses three of them:</b> the textbook curve with its peak moved, the response drawn from the data with no shape assumed, and comparison person by person.
       </motion.p>
       <Cites keys={["goldman2002", "laufs2003a", "feige2005", "moosmann2003", "shmuel2008", "scholvinck2010", "demunck2007", "wu2010", "lee2022", "debener2005", "scheeringa2011", "mullinger2017", "goncalves2006"]} />
     </>

@@ -6,7 +6,7 @@ authors:
   - family-names: Alenezi
     given-names: Meshaal
     alias: mfala22ss
-repository-code: "https://github.com/mfala22ss/eeg-to-fmri-thesis"
+repository-code: "https://github.com/mfala22ss/eeg-to-fmri"
 license:
   - MIT
   - CC-BY-4.0

@@ -7,7 +7,7 @@
 #let rule = rgb("#c9c3b6")
 #let paper = rgb("#fbfaf6")
 
-#set document(title: "Timing the blood signal after an EEG change: a replication protocol", author: "Master thesis")
+#set document(title: "Timing the blood signal after an EEG change: a replication protocol", author: "Meshaal Alenezi")
 #set page(
   paper: "a4",
   margin: (x: 2.3cm, top: 2.5cm, bottom: 2.4cm),
@@ -78,7 +78,7 @@
   #text(size: 8.4pt, fill: luma(90))[Seconds after a change in the EEG index. Textbook row computed in this document (Section 13.4); other rows from the report file dated 2 October 2026, 16:44. Mean tracking r: NeuroBOLT +0.22, gradCPT eyes closed +0.17, eyes open -0.01, NatView +0.03.]
 ]
 #v(1fr)
-#text(size: 8.6pt, fill: luma(100))[Every number in this protocol that describes the code was read from the code on 3 October 2026. Line references are to the files in `analysis/` of the thesis repository, which are copies of the working folders `EFP-NeuroBOLT`, `EFP-gradCPT` and `EFP-Confounds`.]
+#text(size: 8.6pt, fill: luma(100))[Every number in this protocol that describes the code was read from the code on 3 October 2026. Line references are to the files in `analysis/` of this repository, which are copies of the working folders `EFP-NeuroBOLT`, `EFP-gradCPT` and `EFP-Confounds`.]
 
 // ---------------------------------------------------------------- 1
 = Overview
@@ -134,7 +134,7 @@ The analysis asks one question per dataset: after the EEG at one electrode chang
   [Python 3.13.5], [numpy 2.5.1, scipy 1.18.0, pandas 3.0.3, nilearn 0.14.0, nibabel 5.4.2, matplotlib 3.11.0, h5py 3.16.0. Other versions will probably work; these are the ones that produced the reference numbers.],
   [AWS command line], [Version 2.35.20 was used. No account is needed: the buckets are public (`--no-sign-request`).],
   [MATLAB R2026a], [Optional. The scripts were started from MATLAB with `system(...)`; they run equally from a terminal.],
-  [The code], [`analysis/EFP-NeuroBOLT`, `analysis/EFP-gradCPT`, `analysis/EFP-Confounds` in the thesis repository. The scripts import each other by relative path, so keep the three folders side by side.],
+  [The code], [`analysis/EFP-NeuroBOLT`, `analysis/EFP-gradCPT`, `analysis/EFP-Confounds` in this repository. The scripts import each other by relative path, so keep the three folders side by side.],
 )
 
 == Paths to change

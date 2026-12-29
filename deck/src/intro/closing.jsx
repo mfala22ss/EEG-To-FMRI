@@ -7,7 +7,7 @@ const TERMS = [
   ["Band power", "How strong one rhythm is in the EEG over a short window, here one second."],
   ["Alpha rhythm", "EEG activity at 8 to 12 Hz, present when awake with the eyes closed."],
   ["Local field potential", "The electrical signal recorded inside the brain near a group of neurons."],
-  ["Whole-brain signal", "The fMRI signal averaged over the whole brain. The primary target in this thesis."],
+  ["Whole-brain signal", "The fMRI signal averaged over the whole brain. The primary target."],
   ["Posterior cingulate", "A midline region toward the back of the brain, a hub of the network most active at rest."],
   ["Ridge regression", "A weighted sum fitted to data, with a penalty that keeps the weights small and stable."],
   ["Correlation, r", "How closely two series rise and fall together: from -1 through 0 (no relation) to +1."],
@@ -59,7 +59,7 @@ export function End() {
       <div className="abs" style={{ right: 70, top: 120, opacity: 0.9 }}><GlassBrain view="sagittal" width={640} delay={0.3} label={false} /></div>
       <div className="abs" style={{ inset: 0, background: "var(--fade)", pointerEvents: "none" }} />
       <div className="abs" style={{ left: 90, top: 290, width: 900 }}>
-        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>EEG and fMRI / thesis introduction</motion.div>
+        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>EEG and fMRI / introduction</motion.div>
         <motion.h1 style={{ margin: "16px 0 0", fontFamily: "var(--display)", fontWeight: 600, fontSize: 140, lineHeight: 0.92 }}
           initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1, delay: 0.6, ease: [0.3, 0, 0.2, 1] }}>
           Thank you.<br /><span style={{ background: "var(--both)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Questions?</span>

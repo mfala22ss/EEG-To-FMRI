@@ -19,7 +19,7 @@ export function Title() {
   return (
     <>
       <div className="abs" style={{ left: 90, top: 132, width: 760 }}>
-        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>Master thesis / introduction to the research question</motion.div>
+        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>EEG and fMRI / introduction to the research question</motion.div>
         <motion.h1 style={{ margin: "18px 0 0", fontFamily: "var(--display)", fontWeight: 600, fontSize: 108, lineHeight: 0.92, letterSpacing: "-0.01em" }}
           initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 0.9, delay: 0.5, ease: [0.3, 0, 0.2, 1] }}>
           Can <span className="cool-text">EEG</span> predict <span className="hot-text">fMRI</span>?

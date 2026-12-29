@@ -8,9 +8,9 @@ date: "4 October 2026"
 
 This folder reproduces, from the public data, the timing result in presentation 4 (`4 Timing and bands.html`). In the NeuroBOLT recordings, the script compares the strength of ten EEG frequency bands at one electrode (Pz) with the fMRI signal 0 to 21 seconds later.
 
-It needs no other file from this project. One script, `neurobolt_timing.py`, does every step. The steps below follow the script's own order.
+It needs no other file from this repository. One script, `neurobolt_timing.py`, does every step. The steps below follow the script's own order.
 
-The run takes about 5 seconds once the data are on disk. It was checked on 4 October 2026: its output `results/lag_response.csv` matches the project's original analysis (`EFP-Confounds/results/lag_response.csv`) exactly, all 330 values and all sign counts.
+The run takes about 5 seconds once the data are on disk. It was checked on 4 October 2026: its output `results/lag_response.csv` matches the original analysis (`EFP-Confounds/results/lag_response.csv`) exactly, all 330 values and all sign counts.
 
 # What you need
 

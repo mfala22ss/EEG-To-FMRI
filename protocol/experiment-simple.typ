@@ -7,7 +7,7 @@
 #let rule = rgb("#c9c3b6")
 #let paper = rgb("#fbfaf6")
 
-#set document(title: "The experiment so far: a simple guide", author: "Master thesis")
+#set document(title: "The experiment so far: a simple guide", author: "Meshaal Alenezi")
 #set page(paper: "a4", margin: (x: 2.3cm, top: 2.4cm, bottom: 2.3cm), fill: paper,
   header: context { if counter(page).get().first() > 1 [
     #set text(size: 8pt, fill: luma(110), font: "Helvetica Neue")

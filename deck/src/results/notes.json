@@ -5,7 +5,7 @@
     "steps": [
       {
         "screen": "Title and the six parts of the presentation.",
-        "say": "This is the second presentation. The first introduced the question; this one reports everything that has been run so far and what each analysis produced, as the work stood on 2 October 2026. I will go through the data and programs, the method step by step, the results on whether EEG tracks fMRI, the results on the delay in seconds, what holds against the criteria I set in advance, and the references."
+        "say": "This is the second presentation. The first introduced the question; this one reports everything that has been run so far and what each analysis produced, as the work stood on 2 October 2026. This presentation goes through the data and programs, the method step by step, the results on whether EEG tracks fMRI, the results on the delay in seconds, what holds against the criteria set in advance, and the references."
       }
     ],
     "terms": []
@@ -51,11 +51,11 @@
     "steps": [
       {
         "screen": "A table of the four databases: source, people, recording, condition, how each arrived cleaned, what it was used for.",
-        "say": "Four open databases. NeuroBOLT, from Hugging Face: 22 people and 29 scans of 1,207.5 seconds with eyes closed. Its fMRI arrives with head motion already removed, and it provides no motion values and no white matter signal, which limits how far I can clean it. gradCPT, from OpenNeuro: 28 people with three runs of 380 seconds each, eyes closed, eyes open and a flickering checkerboard. Here I built the motion, white matter, fluid and heartbeat signals myself. NatView: 22 people and 40 rest recordings of 604.8 seconds; its regions arrive already cleaned and its EEG has stretches cut out, which I come back to. PsiConnect: EEG and fMRI on separate occasions, so it serves as the control that should score zero."
+        "say": "Four open databases. NeuroBOLT, from Hugging Face: 22 people and 29 scans of 1,207.5 seconds with eyes closed. Its fMRI arrives with head motion already removed, and it provides no motion values and no white matter signal, which limits how far it can be cleaned. gradCPT, from OpenNeuro: 28 people with three runs of 380 seconds each, eyes closed, eyes open and a flickering checkerboard. Here the motion, white matter, fluid and heartbeat signals were built from the raw files. NatView: 22 people and 40 rest recordings of 604.8 seconds; its regions arrive already cleaned and its EEG has stretches cut out, which matters later. PsiConnect: EEG and fMRI on separate occasions, so it serves as the control that should score zero."
       },
       {
         "screen": "Three further open datasets that were found but not used.",
-        "say": "Three more datasets recorded together at rest are open but not yet used. The largest, with 33 people at rest and asleep, is raw only and 312.9 gigabytes, which does not fit on the disk I have."
+        "say": "Three more datasets recorded together at rest are open but not yet used. The largest, with 33 people at rest and asleep, is raw only and 312.9 gigabytes, which did not fit on the available disk."
       }
     ],
     "terms": [
@@ -343,7 +343,7 @@
       },
       {
         "screen": "Two more panels: gradCPT eyes open and checkerboard, and the summary line.",
-        "say": "With eyes open the whole-brain link is gone after cleaning. I read that with caution: the model was fitted on eyes-closed EEG, so the drop may reflect a change of input and not a loss of coupling. During the checkerboard the visual score holds at 0.15, but that is a shared cause: the flicker drives both the EEG band and the visual cortex."
+        "say": "With eyes open the whole-brain link is gone after cleaning. That needs caution: the model was fitted on eyes-closed EEG, so the drop may reflect a change of input and not a loss of coupling. During the checkerboard the visual score holds at 0.15, but that is a shared cause: the flicker drives both the EEG band and the visual cortex."
       }
     ],
     "terms": [
@@ -389,7 +389,7 @@
     "steps": [
       {
         "screen": "One person's measured whole-brain fMRI and the estimate from their EEG, drawn over five minutes.",
-        "say": "This is what it looks like for one person: the measured whole-brain signal in orange and the estimate from the EEG in cyan. This is an above-average person, chosen so the result is visible. The group mean is 0.22 and people range from slightly negative to 0.54. I show it with a warning. During this work one prediction scored up to 0.30 against other people's fMRI, and 0.46 when the best of 31 shifts was picked. A single trace settles nothing."
+        "say": "This is what it looks like for one person: the measured whole-brain signal in orange and the estimate from the EEG in cyan. This is an above-average person, chosen so the result is visible. The group mean is 0.22 and people range from slightly negative to 0.54. It is shown with a warning. During this work one prediction scored up to 0.30 against other people's fMRI, and 0.46 when the best of 31 shifts was picked. A single trace settles nothing."
       }
     ],
     "terms": []
@@ -437,7 +437,7 @@
       },
       {
         "screen": "The summary line.",
-        "say": "Two independent eyes-closed datasets agree on a peak at 8 seconds, three seconds later than the textbook, followed by a dip almost half the size of the rise. NatView peaks at 10 seconds, but EEG and fMRI barely track there, r of 0.03, so I treat that row as weak."
+        "say": "Two independent eyes-closed datasets agree on a peak at 8 seconds, three seconds later than the textbook, followed by a dip almost half the size of the rise. NatView peaks at 10 seconds, but EEG and fMRI barely track there, r of 0.03, so that row counts as weak."
       }
     ],
     "terms": [
@@ -457,15 +457,15 @@
   },
   {
     "id": "beside-others",
-    "title": "Our 8 seconds among published lags",
+    "title": "The 8 seconds among published lags",
     "steps": [
       {
         "screen": "Published lags from earlier studies on one axis from 0 to 12 seconds.",
-        "say": "How does our delay compare with what others found? On one axis: thalamic correlations at about 2.5 seconds in Feige's study, the 4.4-second rise-time constant of the first human BOLD signals, the textbook peak at 5 seconds, a peak near 6 seconds in monkey visual cortex, 6 to 8 seconds for gamma activity against the whole-brain signal in resting monkeys, and about 8 seconds for alpha against deoxygenated haemoglobin in resting humans."
+        "say": "How does this delay compare with what others found? On one axis: thalamic correlations at about 2.5 seconds in Feige's study, the 4.4-second rise-time constant of the first human BOLD signals, the textbook peak at 5 seconds, a peak near 6 seconds in monkey visual cortex, 6 to 8 seconds for gamma activity against the whole-brain signal in resting monkeys, and about 8 seconds for alpha against deoxygenated haemoglobin in resting humans."
       },
       {
-        "screen": "Our three datasets are added in colour, with an analysis note.",
-        "say": "Now ours: 8 seconds in NeuroBOLT and in gradCPT, and 10 seconds in NatView, which I show faded because the tracking there is near zero. Our 8 seconds sits with the studies that measured spontaneous rhythms at rest, not with the 5-second textbook peak. That is my reading, and a limited one: the quantities are different, so this is agreement in range, not proof of a shared mechanism."
+        "screen": "The three datasets are added in colour, with an analysis note.",
+        "say": "The values measured here are 8 seconds in NeuroBOLT and in gradCPT, and 10 seconds in NatView, shown faded because the tracking there is near zero. The 8 seconds found here sits with the studies that measured spontaneous rhythms at rest, not with the 5-second textbook peak. That is one reading, and a limited one: the quantities are different, so this is agreement in range, not proof of a shared mechanism."
       }
     ],
     "terms": [
@@ -487,7 +487,7 @@
       },
       {
         "screen": "An analysis note under both panels.",
-        "say": "My reading, and it is an interpretation: the blood response itself looks ordinary. So the 8-second delay after an EEG change may not be slow blood flow. It may be a slow change of state, such as drifting alertness, which the EEG index registers first. One caution on the left panel: those models start from a textbook-like curve and are allowed to move only a little, so their agreement with 5 seconds is partly built in."
+        "say": "One reading, and it is an interpretation: the blood response itself looks ordinary. So the 8-second delay after an EEG change may not be slow blood flow. It may be a slow change of state, such as drifting alertness, which the EEG index registers first. One caution on the left panel: those models start from a textbook-like curve and are allowed to move only a little, so their agreement with 5 seconds is partly built in."
       }
     ],
     "terms": [
@@ -522,7 +522,7 @@
     "steps": [
       {
         "screen": "Six properties of the estimator, and what a proof does and does not settle.",
-        "say": "One separate check concerns the algebra, not the brain. The estimator was written as a mathematical object and its properties were proved by a machine-checked proof: inputs add, inputs scale, a delay in means the same delay out, only the last 12 seconds matter, the future never matters, and if the weights factor into a band profile and a time curve, the estimate is exactly one EEG index passed through one curve. The project's proof report records 21 of 21 declarations proved. What this settles is that the method is what I say it is. What it cannot settle is whether any set of weights predicts any brain."
+        "say": "One separate check concerns the algebra, not the brain. The estimator was written as a mathematical object and its properties were proved by a machine-checked proof: inputs add, inputs scale, a delay in means the same delay out, only the last 12 seconds matter, the future never matters, and if the weights factor into a band profile and a time curve, the estimate is exactly one EEG index passed through one curve. The proof report records 21 of 21 declarations proved. What this settles is that the method is what it is said to be. What it cannot settle is whether any set of weights predicts any brain."
       }
     ],
     "terms": [
@@ -618,7 +618,7 @@
     "steps": [
       {
         "screen": "Closing slide.",
-        "say": "Thank you. I am happy to take questions."
+        "say": "Thank you."
       }
     ],
     "terms": []

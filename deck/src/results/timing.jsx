@@ -91,9 +91,9 @@ const OTHERS = [
   { who: "Shmuel & Leopold, 2008", what: "neural activity against BOLD, monkey visual cortex", from: 6, to: 6, label: "near 6 s" },
   { who: "Schölvinck et al., 2010", what: "gamma activity against whole-brain BOLD, monkeys at rest", from: 6, to: 8, at: 7, label: "6 to 8 s" },
   { who: "Moosmann et al., 2003", what: "alpha against deoxygenated haemoglobin, humans at rest", from: 8, to: 8, label: "about 8 s" },
-  { who: "This thesis: NeuroBOLT", what: "EEG index at Pz against whole-brain fMRI, eyes closed", from: 6, to: 8, at: 8, label: "8.0 s", ours: true },
-  { who: "This thesis: gradCPT", what: "the same, a second dataset", from: 8, to: 8, label: "8.0 s", ours: true },
-  { who: "This thesis: NatView", what: "the same; tracking near zero, so weak", from: 8, to: 12, at: 10, label: "10 s", ours: true, weak: true },
+  { who: "This analysis: NeuroBOLT", what: "EEG index at Pz against whole-brain fMRI, eyes closed", from: 6, to: 8, at: 8, label: "8.0 s", ours: true },
+  { who: "This analysis: gradCPT", what: "the same, a second dataset", from: 8, to: 8, label: "8.0 s", ours: true },
+  { who: "This analysis: NatView", what: "the same; tracking near zero, so weak", from: 8, to: 12, at: 10, label: "10 s", ours: true, weak: true },
 ];
 
 export function BesideOthers({ step }) {
@@ -103,7 +103,7 @@ export function BesideOthers({ step }) {
   const rowH = 49;
   return (
     <>
-      <Head eyebrow={["Results, timing", "peak delay, in seconds, beside earlier studies"]} title="Our 8 seconds among published lags" strand="F" size={62} />
+      <Head eyebrow={["Results, timing", "peak delay, in seconds, beside earlier studies"]} title="The 8 seconds among published lags" strand="F" size={62} />
       <div className="abs" style={{ left: 90, top: 236, width: 1420 }}>
         {OTHERS.map((o, i) => {
           const on = !o.ours || step >= 1;

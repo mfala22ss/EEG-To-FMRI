@@ -46,7 +46,7 @@ export function Title() {
   return (
     <>
       <div className="abs" style={{ left: 90, top: 140, width: 780 }}>
-        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>Master thesis / presentation 4</motion.div>
+        <motion.div className="eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}>EEG and fMRI / timing and bands</motion.div>
         <motion.h1 style={{ margin: "18px 0 0", fontFamily: "var(--display)", fontWeight: 600, fontSize: 88, lineHeight: 0.95 }}
           initial={{ clipPath: "inset(0 0 100% 0)" }} animate={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 0.9, delay: 0.5, ease: [0.3, 0, 0.2, 1] }}>
           Which <span className="cool-text">EEG rhythms</span> go with the <span className="hot-text">blood signal</span>, and when
@@ -378,7 +378,7 @@ export function Confirm() {
         ["Verdict", "Bar not met: DMN r 0.15, about 2% of the variance."],
         ["Transfers", "the brain-wide link, weakly (r 0.21)."],
         ["Does not", "the DMN-specific link: NeuroBOLT +0.20, here about 0 or slightly negative."],
-        ["Caveats", "image timing recovered, not recorded; different cap (EGI 32), reference (Cz), scanner (GE); our heartbeat removal is template subtraction, which this dataset's authors found distorts all bands."],
+        ["Caveats", "image timing recovered, not recorded; different cap (EGI 32), reference (Cz), scanner (GE); heartbeat removal here is template subtraction, which this dataset's authors found distorts all bands."],
         ["Found and fixed", "the first run read fMRI saved as whole numbers (int16 truncation); the numbers shown are the corrected run."],
       ]} />
       <Cites keys={["gallego2023", "gallego2022", "allen1998", "niazy2005"]} />

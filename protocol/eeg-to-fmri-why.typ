@@ -8,7 +8,7 @@
 #let rule = rgb("#c9c3b6")
 #let paper = rgb("#fbfaf6")
 
-#set document(title: "Getting fMRI from EEG: why it is not done yet and how to do it", author: "Master thesis")
+#set document(title: "Getting fMRI from EEG: why it is not done yet and how to do it", author: "Meshaal Alenezi")
 #set page(
   paper: "a4",
   margin: (x: 2.2cm, top: 2.4cm, bottom: 2.3cm),

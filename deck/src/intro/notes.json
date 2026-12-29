@@ -5,7 +5,7 @@
     "steps": [
       {
         "screen": "Title, a live drawing of a fast trace above a slow one, and the six topics the presentation covers.",
-        "say": "This presentation introduces my thesis question. The brain can be recorded in two very different ways at the same time: EEG, which measures its electrical activity, and fMRI, which measures changes in blood oxygen. I want to know how those two signals differ, how many seconds lie between them, and whether the slow one can be predicted from the fast one. I will cover six things: where each method came from, how each is recorded, how both are recorded at once, my research question, the studies that lead me to expect a delay and a different response, and the data and method. The two traces on the left are a drawing to show fast against slow. They are not data."
+        "say": "This presentation introduces the research question. The brain can be recorded in two very different ways at the same time: EEG, which measures its electrical activity, and fMRI, which measures changes in blood oxygen. The aim is to find out how those two signals differ, how many seconds lie between them, and whether the slow one can be predicted from the fast one. It covers six things: where each method came from, how each is recorded, how both are recorded at once, the research question, the studies that point to a delay and a different response, and the data and method. The two traces on the left are a drawing to show fast against slow. They are not data."
       }
     ],
     "terms": [
@@ -35,7 +35,7 @@
     "steps": [
       {
         "screen": "Nine abbreviations with their long forms and one-line meanings.",
-        "say": "Before the history, the words. EEG is electroencephalography: electrical, brain, writing. MRI is magnetic resonance imaging, and fMRI is the functional version, a series of images over time. BOLD stands for blood oxygenation level dependent, the contrast that fMRI measures. HRF is the haemodynamic response function, the curve the blood signal follows after a burst of activity. TR is the repetition time, the gap between one image and the next, which is about two seconds in my data. Hertz means cycles per second. Pz is the name of one electrode: P for parietal, z for the midline. An ROI is a region of interest, a part of the brain averaged into one time course."
+        "say": "Before the history, the words. EEG is electroencephalography: electrical, brain, writing. MRI is magnetic resonance imaging, and fMRI is the functional version, a series of images over time. BOLD stands for blood oxygenation level dependent, the contrast that fMRI measures. HRF is the haemodynamic response function, the curve the blood signal follows after a burst of activity. TR is the repetition time, the gap between one image and the next, which is about two seconds in these data. Hertz means cycles per second. Pz is the name of one electrode: P for parietal, z for the midline. An ROI is a region of interest, a part of the brain averaged into one time course."
       }
     ],
     "terms": [
@@ -94,7 +94,7 @@
     "steps": [
       {
         "screen": "Timeline from 1875 to 2012 with six events.",
-        "say": "In 1875 Richard Caton reported electrical currents from the brains of animals. In 1929 Hans Berger published the first paper on the human electroencephalogram. In 1934 Adrian and Matthews reported the same rhythm from the occipital lobes, at the back of the head, and called it the Berger rhythm. That rhythm, at 8 to 12 cycles per second and present when a person is awake with eyes closed, is what we now call alpha. The rest of the line is about making the method standard and shared: agreed electrode positions that extend the 10-20 layout to dense caps in 2001, open software such as EEGLAB in 2004, and by 2012 a settled account of where scalp fields come from. One caution for questions: I take the 1875 date from a short historical note by Haas whose full text I could not open, so check it before quoting it."
+        "say": "In 1875 Richard Caton reported electrical currents from the brains of animals. In 1929 Hans Berger published the first paper on the human electroencephalogram. In 1934 Adrian and Matthews reported the same rhythm from the occipital lobes, at the back of the head, and called it the Berger rhythm. That rhythm, at 8 to 12 cycles per second and present when a person is awake with eyes closed, is what we now call alpha. The rest of the line is about making the method standard and shared: agreed electrode positions that extend the 10-20 layout to dense caps in 2001, open software such as EEGLAB in 2004, and by 2012 a settled account of where scalp fields come from. One caution for questions: The 1875 date comes from a short historical note by Haas whose full text could not be opened, so check it before quoting it."
       }
     ],
     "terms": [
@@ -132,7 +132,7 @@
       },
       {
         "screen": "The trace is replaced by five rhythm bands; the Pz electrode pulses.",
-        "say": "EEG is usually read as rhythms: how strong each frequency band is from second to second. From slow to fast the bands are called delta, theta, alpha, beta and gamma. The limits shown are a common convention and differ between laboratories; my own analysis uses ten narrower bands from 1 to 45 hertz. In this project I read one electrode, Pz, the one that is pulsing."
+        "say": "EEG is usually read as rhythms: how strong each frequency band is from second to second. From slow to fast the bands are called delta, theta, alpha, beta and gamma. The limits shown are a common convention and differ between laboratories; this analysis uses ten narrower bands from 1 to 45 hertz. The analysis reads one electrode, Pz, the one that is pulsing."
       }
     ],
     "terms": [
@@ -183,7 +183,7 @@
       },
       {
         "screen": "The timeline zooms to 1990 to 2001: Ogawa, Belliveau, the 1992 human papers, Biswal, Boynton, Buxton, Logothetis.",
-        "say": "Then it happened quickly. In 1990 Ogawa showed in rodents that image contrast follows blood oxygen, and named it BOLD. In 1991 Belliveau mapped human visual cortex with MRI. In 1992 three groups published BOLD signals in humans within months of each other. In 1995 Biswal found that the resting brain fluctuates in step across related regions. In 1996 Boynton showed the response can be treated as a linear system, which is the assumption my method leans on. In 1998 Buxton's balloon model explained the dip after the response. And in 2001 Logothetis recorded inside the cortex and in the scanner at once, and found the blood signal follows local field potentials more closely than spiking."
+        "say": "Then it happened quickly. In 1990 Ogawa showed in rodents that image contrast follows blood oxygen, and named it BOLD. In 1991 Belliveau mapped human visual cortex with MRI. In 1992 three groups published BOLD signals in humans within months of each other. In 1995 Biswal found that the resting brain fluctuates in step across related regions. In 1996 Boynton showed the response can be treated as a linear system, which is the assumption this method leans on. In 1998 Buxton's balloon model explained the dip after the response. And in 2001 Logothetis recorded inside the cortex and in the scanner at once, and found the blood signal follows local field potentials more closely than spiking."
       }
     ],
     "terms": [
@@ -308,7 +308,7 @@
       },
       {
         "screen": "The timeline moves to 2010 to 2026: Schölvinck, Meir-Hasson, NatView, NeuroBOLT, gradCPT and PsiConnect.",
-        "say": "In 2010 Schölvinck showed, in monkeys, that the whole-brain fMRI signal at rest is tied to neural activity, with the blood signal lagging by 6 to 8 seconds. In 2014 Meir-Hasson turned the direction around: predict the fMRI signal of a deep region from one EEG electrode. That is the method I build on. The last three points are open datasets that make this thesis possible without collecting data myself: NatView in 2023, NeuroBOLT in 2024, and gradCPT and PsiConnect in 2026."
+        "say": "In 2010 Schölvinck showed, in monkeys, that the whole-brain fMRI signal at rest is tied to neural activity, with the blood signal lagging by 6 to 8 seconds. In 2014 Meir-Hasson turned the direction around: predict the fMRI signal of a deep region from one EEG electrode. That is the method this analysis builds on. The last three points are open datasets that make this analysis possible without new recordings: NatView in 2023, NeuroBOLT in 2024, and gradCPT and PsiConnect in 2026."
       }
     ],
     "terms": [
@@ -346,7 +346,7 @@
       },
       {
         "screen": "Dashed lines mark each image: the shared clock.",
-        "say": "And the scanner writes a marker into the EEG file each time it takes an image. Those markers put the two recordings on one clock, which matters for my question: I can only measure a delay of seconds if I know to a fraction of a second which EEG moment belongs to which image."
+        "say": "And the scanner writes a marker into the EEG file each time it takes an image. Those markers put the two recordings on one clock, which matters for the question: A delay of seconds can only be measured if it is known to a fraction of a second which EEG moment belongs to which image."
       }
     ],
     "terms": [
@@ -382,7 +382,7 @@
     "steps": [
       {
         "screen": "Divider: Part 4, the question.",
-        "say": "Part four: the question, and what I expect to find."
+        "say": "Part four: the question, and what is expected."
       }
     ],
     "terms": []
@@ -393,15 +393,15 @@
     "steps": [
       {
         "screen": "Two questions on the left. On the right a burst of rhythm and the blood signal that follows, drawn again and again.",
-        "say": "I have two questions. First: how does the fMRI signal differ from the EEG signal when both are recorded from the same resting brain at the same moment? Second: can the fMRI signal be predicted from the EEG signal? The picture shows the idea. A burst of rhythm in the EEG at time zero, and the blood signal that follows it."
+        "say": "There are two questions. First: how does the fMRI signal differ from the EEG signal when both are recorded from the same resting brain at the same moment? Second: can the fMRI signal be predicted from the EEG signal? The picture shows the idea. A burst of rhythm in the EEG at time zero, and the blood signal that follows it."
       },
       {
-        "screen": "The thesis statement appears, and a bracket marks the delay between the two.",
-        "say": "My thesis is that the fMRI signal follows the EEG signal with a delay of several seconds. How many seconds is the first thing I want to measure in my own data."
+        "screen": "The hypothesis appears, and a bracket marks the delay between the two.",
+        "say": "The hypothesis is that the fMRI signal follows the EEG signal with a delay of several seconds. How many seconds is the first thing to measure in the data."
       },
       {
         "screen": "Labels mark the differences in shape: slower and wider, then a dip.",
-        "say": "And that the response is different in kind, not a slower copy: slower, wider, dipping below the start afterwards, and not the same in every person. If I am right, any attempt to predict fMRI from EEG has to carry that delay and that shape inside it."
+        "say": "And that the response is different in kind, not a slower copy: slower, wider, dipping below the start afterwards, and not the same in every person. If that is right, any attempt to predict fMRI from EEG has to carry that delay and that shape inside it."
       }
     ],
     "terms": [
@@ -425,7 +425,7 @@
     "steps": [
       {
         "screen": "Four reported lags placed on one axis from 0 to 10 seconds.",
-        "say": "Why do I expect a delay? Because every study that has timed the blood signal found one. In the first human BOLD paper, Kwong measured a rise-time constant of 4.4 seconds, give or take 2.2. The textbook curve used in SPM peaks at 5 seconds. In resting monkeys, Schölvinck found the blood signal 6 to 8 seconds behind gamma-band activity. And Moosmann, in humans at rest, found the alpha rhythm and deoxygenated haemoglobin best aligned at a shift of about 8 seconds. Note that the two resting-state values sit later than the textbook 5."
+        "say": "Why expect a delay? Because every study that has timed the blood signal found one. In the first human BOLD paper, Kwong measured a rise-time constant of 4.4 seconds, give or take 2.2. The textbook curve used in SPM peaks at 5 seconds. In resting monkeys, Schölvinck found the blood signal 6 to 8 seconds behind gamma-band activity. And Moosmann, in humans at rest, found the alpha rhythm and deoxygenated haemoglobin best aligned at a shift of about 8 seconds. Note that the two resting-state values sit later than the textbook 5."
       },
       {
         "screen": "Two cards: Aguirre 1998 and de Munck 2007.",
@@ -462,8 +462,8 @@
         "say": "How have others compared the timing of the two signals? The commonest approach passes EEG power through the textbook blood curve. That finds where the link is, but it assumes the timing instead of measuring it; Feige and colleagues, for example, assumed a curve peaking at about 6 seconds. The second slides one signal past the other and reads off the best lag: Moosmann found about 8 seconds for alpha against deoxygenated haemoglobin, Shmuel and Leopold a peak near 6 seconds in monkeys, and Schölvinck 6 to 8 seconds for gamma but close to zero for slower rhythms. The third lets the data draw the whole response with no shape assumed, as de Munck did, finding the thalamus a few seconds ahead of the cortex."
       },
       {
-        "screen": "Three more rows, and which approaches this thesis uses.",
-        "say": "Three more. Several curves, or a window of time around each event: Feige found thalamic correlations at about 2.5 seconds, and Lee and colleagues, looking from 9 seconds before to 9 seconds after epileptic spikes, found some responses even before the spike. Trial by trial, when there are events with a clear onset: Mullinger showed that alpha power after a stimulus goes with the size of the undershoot. And person by person: Gonçalves found that in seven people the sign of the link differed between people and even between states in one person. This thesis uses the textbook curve with a movable peak, the response drawn with no shape assumed, and a comparison person by person."
+        "screen": "Three more rows, and which approaches this analysis uses.",
+        "say": "Three more. Several curves, or a window of time around each event: Feige found thalamic correlations at about 2.5 seconds, and Lee and colleagues, looking from 9 seconds before to 9 seconds after epileptic spikes, found some responses even before the spike. Trial by trial, when there are events with a clear onset: Mullinger showed that alpha power after a stimulus goes with the size of the undershoot. And person by person: Gonçalves found that in seven people the sign of the link differed between people and even between states in one person. This analysis uses the textbook curve with a movable peak, the response drawn with no shape assumed, and a comparison person by person."
       }
     ],
     "terms": [
@@ -493,11 +493,11 @@
     "steps": [
       {
         "screen": "Three cards: Goldman, Laufs, Mantini.",
-        "say": "Why do I expect a different response and not just a late one? Goldman found that more alpha power went with lower signal in occipital, temporal, frontal and cingulate cortex, but higher signal in thalamus and insula. So the sign depends on the region. Laufs found alpha tied to lower signal in frontal and parietal cortex, while beta power at 17 to 23 hertz went with higher signal in a different set of regions. And Mantini found six resting networks, each with its own combination of the five rhythms."
+        "say": "Why expect a different response and not just a late one? Goldman found that more alpha power went with lower signal in occipital, temporal, frontal and cingulate cortex, but higher signal in thalamus and insula. So the sign depends on the region. Laufs found alpha tied to lower signal in frontal and parietal cortex, while beta power at 17 to 23 hertz went with higher signal in a different set of regions. And Mantini found six resting networks, each with its own combination of the five rhythms."
       },
       {
         "screen": "Three more cards: Scheeringa, Handwerker, Logothetis.",
-        "say": "Scheeringa found opposite signs at once: during a task the signal rose with gamma power and fell with alpha and beta power, independently. Handwerker found that the shape of the response varied more between people than between regions. And Logothetis showed that the blood signal follows local field potentials better than spiking, with a response that differed by animal and by site. Together: the mapping depends on rhythm, region and person. That is why I do not expect one rhythm and one fixed curve to be enough."
+        "say": "Scheeringa found opposite signs at once: during a task the signal rose with gamma power and fell with alpha and beta power, independently. Handwerker found that the shape of the response varied more between people than between regions. And Logothetis showed that the blood signal follows local field potentials better than spiking, with a response that differed by animal and by site. Together: the mapping depends on rhythm, region and person. That is why one rhythm and one fixed curve are not expected to be enough."
       }
     ],
     "terms": [
@@ -530,8 +530,8 @@
         "say": "Has prediction been tried? Yes. Meir-Hasson and colleagues built what they called an EEG fingerprint: a ridge regression on the time and frequency content of a single electrode that predicted activity in the amygdala better than the usual theta to alpha ratio. More recently NeuroBOLT trained a deep network to produce resting fMRI signals from EEG. Its authors name the obstacles themselves: the path from neural activity to blood flow is complex, and scalp EEG is ambiguous about where its sources are."
       },
       {
-        "screen": "The case against appears on the right, and what this thesis adds below.",
-        "say": "There is a serious case against all of this, and I want to state it at full strength. The fMRI signal is not only neural. Heartbeat, breathing and head movement move it too, and heartbeat and movement also leave traces in the EEG. A predictor could score well by riding on those shared body signals, with no brain activity involved at all. So every test in this thesis removes those signals from both sides first, and includes a control that should score zero. What I add is a small model whose every weight can be read, tested on people and on datasets it has never seen."
+        "screen": "The case against appears on the right, and what this analysis adds below.",
+        "say": "There is a serious case against all of this, and it should be stated at full strength. The fMRI signal is not only neural. Heartbeat, breathing and head movement move it too, and heartbeat and movement also leave traces in the EEG. A predictor could score well by riding on those shared body signals, with no brain activity involved at all. So every test here removes those signals from both sides first, and includes a control that should score zero. What this work adds is a small model whose every weight can be read, tested on people and on datasets it has never seen."
       }
     ],
     "terms": [
@@ -578,7 +578,7 @@
     "steps": [
       {
         "screen": "A table of four datasets: people, how recorded, length, image spacing, role, source.",
-        "say": "I use four open datasets. NeuroBOLT: 22 people, 29 scans, eyes closed, recorded together. I fit the model there. gradCPT: 28 people, with eyes-closed rest, eyes-open rest and a flickering checkerboard, recorded together. I test the frozen model there. NatView: 22 people and 40 rest recordings, a second test and a second source of timing. And PsiConnect: 62 people in the published description, whose EEG and fMRI were recorded on separate occasions. No true moment-to-moment link can exist there, so it is my control: the model should score zero."
+        "say": "Four open datasets are used. NeuroBOLT: 22 people, 29 scans, eyes closed, recorded together. The model is fitted there. gradCPT: 28 people, with eyes-closed rest, eyes-open rest and a flickering checkerboard, recorded together. The frozen model is tested there. NatView: 22 people and 40 rest recordings, a second test and a second source of timing. And PsiConnect: 62 people in the published description, whose EEG and fMRI were recorded on separate occasions. No true moment-to-moment link can exist there, so it is the control: the model should score zero."
       },
       {
         "screen": "Three bars on one time scale show how long each recording runs, with one tick per fMRI image.",
@@ -690,7 +690,7 @@
     "steps": [
       {
         "screen": "Left: the textbook curve with its peak moving from 2 to 12 s. Right: empty stems at every delay from 0 to 30 s.",
-        "say": "To measure the delay itself I will use two approaches. The first assumes the shape of the textbook curve and moves only its peak, from 2 to 12 seconds, asking for each person which peak lines their EEG up best with their own fMRI. The second assumes no shape. The fMRI signal is regressed on the EEG index at every delay from 0 to 30 seconds, and the weights themselves trace the response: when it starts to rise, when it peaks, when it has fallen to half, when it returns to zero, and how far it dips. The stems on the right are empty on purpose. Those are the numbers to be measured."
+        "say": "The delay itself is measured with two approaches. The first assumes the shape of the textbook curve and moves only its peak, from 2 to 12 seconds, asking for each person which peak lines their EEG up best with their own fMRI. The second assumes no shape. The fMRI signal is regressed on the EEG index at every delay from 0 to 30 seconds, and the weights themselves trace the response: when it starts to rise, when it peaks, when it has fallen to half, when it returns to zero, and how far it dips. The stems on the right are empty on purpose. Those are the numbers to be measured."
       }
     ],
     "terms": [
@@ -765,7 +765,7 @@
     "steps": [
       {
         "screen": "Closing slide.",
-        "say": "Thank you. I am happy to take questions. The next presentation covers the methods in full and the results so far."
+        "say": "Thank you. The next presentation covers the methods in full and the results so far."
       }
     ],
     "terms": []

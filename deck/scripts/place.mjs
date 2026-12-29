@@ -1,10 +1,10 @@
-// Copy the built single-file decks to the "master thesis" folder under readable names, so they
+// Copy the built single-file decks to the top folder under readable names, so they
 // open with a double click. The scanner-console design goes at the top; the others in
 // "Other designs/<Design>/".
 import { copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 
 const DESIGNS = { console: "..", recorder: "../Other designs/Chart recorder", atlas: "../Other designs/Anatomy plate" };
-const DECKS = [["intro", "1 Thesis introduction.html"], ["results", "2 Methods and results.html"], ["pipeline", "3 From EEG to band power.html"], ["timing", "4 Timing and bands.html"]];
+const DECKS = [["intro", "1 Introduction.html"], ["results", "2 Methods and results.html"], ["pipeline", "3 From EEG to band power.html"], ["timing", "4 Timing and bands.html"]];
 
 for (const [theme, folder] of Object.entries(DESIGNS)) {
   for (const [deck, name] of DECKS) {
