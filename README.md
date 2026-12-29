@@ -15,7 +15,7 @@ Right arrow or click: next. Left arrow: back. **N**: speaker notes and glossary.
 >
 > Alenezi, M. (2026). *EEG and fMRI at rest: can the electrical signal predict the blood signal?* GitHub. https://github.com/mfala22ss/eeg-to-fmri
 >
-> The "Cite this repository" button on GitHub gives APA and BibTeX. What the licences require is set out under [Licence](#8-licence-and-citation).
+> Forms for LaTeX (BibTeX, biblatex), APA, MLA, Chicago, Harvard, IEEE, Vancouver and RIS are ready to copy at the end of [LICENSE](LICENSE). What the licences require is set out under [Licence](#8-licence-and-citation).
 
 ## Contents
 
