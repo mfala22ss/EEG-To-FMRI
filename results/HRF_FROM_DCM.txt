@@ -1,0 +1,473 @@
+THE BLOOD RESPONSE IN EVERY FITTED RESTING-STATE MODEL
+
+Read from the fitted DCM files. No EEG is involved and nothing is predicted.
+The textbook response peaks at 5 s. Each group below is one folder and one model; groups are never pooled.
+
+==============================================================================
+PSICONNECT / SES-01 | DCM_DMN_SPM_MANUAL8
+People: 59.
+  mPFC
+    Peak: typical person 4.8 s; middle half of people 4.4 to 5.3 s; full range 3.2 to 13.1 s.
+    Within a second of the textbook 5 s: 48 of 59 people. Spread between people: 1.62 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 32% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.74 s (middle half 1.48 to 2.02); decay rate 0.43 per s; signal ratio 0.88.
+  PCC
+    Peak: typical person 5.4 s; middle half of people 5.0 to 5.6 s; full range 2.9 to 14.7 s.
+    Within a second of the textbook 5 s: 45 of 58 people. Spread between people: 2.55 s (standard deviation).
+    Half way up at 2.9 s (typical). Dip afterwards: 25% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.77 s (middle half 1.40 to 1.97); decay rate 0.43 per s; signal ratio 0.88.
+  LIPC
+    Peak: typical person 4.9 s; middle half of people 4.6 to 5.4 s; full range 3.3 to 6.7 s.
+    Within a second of the textbook 5 s: 49 of 59 people. Spread between people: 0.71 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 26% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.78 s (middle half 1.64 to 2.06); decay rate 0.43 per s; signal ratio 0.88.
+  RIPC
+    Peak: typical person 4.5 s; middle half of people 4.1 to 5.0 s; full range 3.4 to 12.5 s.
+    Within a second of the textbook 5 s: 46 of 59 people. Spread between people: 1.55 s (standard deviation).
+    Half way up at 2.4 s (typical). Dip afterwards: 33% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.70 s (middle half 1.46 to 1.97); decay rate 0.43 per s; signal ratio 0.88.
+
+==============================================================================
+PSICONNECT / SES-02 | DCM_DMN_SPM_MANUAL8
+People: 44.
+  mPFC
+    Peak: typical person 4.7 s; middle half of people 4.3 to 5.5 s; full range 3.0 to 13.4 s.
+    Within a second of the textbook 5 s: 32 of 44 people. Spread between people: 3.00 s (standard deviation).
+    Half way up at 2.4 s (typical). Dip afterwards: 35% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.60 s (middle half 1.42 to 1.79); decay rate 0.45 per s; signal ratio 0.81.
+  PCC
+    Peak: typical person 5.3 s; middle half of people 4.7 to 5.5 s; full range 2.9 to 13.1 s.
+    Within a second of the textbook 5 s: 35 of 44 people. Spread between people: 2.12 s (standard deviation).
+    Half way up at 2.9 s (typical). Dip afterwards: 29% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.78 s (middle half 1.40 to 2.00); decay rate 0.45 per s; signal ratio 0.81.
+  LIPC
+    Peak: typical person 5.0 s; middle half of people 4.5 to 5.4 s; full range 3.4 to 6.0 s.
+    Within a second of the textbook 5 s: 41 of 44 people. Spread between people: 0.60 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 28% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.93 s (middle half 1.65 to 2.24); decay rate 0.45 per s; signal ratio 0.81.
+  RIPC
+    Peak: typical person 4.7 s; middle half of people 4.3 to 5.0 s; full range 3.3 to 6.4 s.
+    Within a second of the textbook 5 s: 37 of 44 people. Spread between people: 0.64 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 29% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.83 s (middle half 1.57 to 2.19); decay rate 0.45 per s; signal ratio 0.81.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC CONTROLS / 2026-08-03T1934--HIPP-DMN | DCM_X_HIPP_DMN
+People: 75.
+  node1_Hipp
+    Peak: typical person 4.9 s; middle half of people 4.7 to 5.2 s; full range 4.3 to 11.0 s.
+    Within a second of the textbook 5 s: 74 of 75 people. Spread between people: 0.76 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 16% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.28 s (middle half 2.05 to 2.69); decay rate 0.54 per s; signal ratio 0.82.
+  node2_mPFC
+    Peak: typical person 4.5 s; middle half of people 4.1 to 5.1 s; full range 3.0 to 6.1 s.
+    Within a second of the textbook 5 s: 58 of 75 people. Spread between people: 0.69 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.87 s (middle half 1.60 to 2.06); decay rate 0.54 per s; signal ratio 0.82.
+  node3_PCC
+    Peak: typical person 5.0 s; middle half of people 4.3 to 5.3 s; full range 3.4 to 6.2 s.
+    Within a second of the textbook 5 s: 62 of 75 people. Spread between people: 0.67 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.87 s (middle half 1.57 to 2.15); decay rate 0.54 per s; signal ratio 0.82.
+  node4_LIPC
+    Peak: typical person 5.0 s; middle half of people 4.4 to 5.2 s; full range 2.9 to 12.2 s.
+    Within a second of the textbook 5 s: 58 of 75 people. Spread between people: 1.36 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 21% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.77 s (middle half 1.54 to 2.18); decay rate 0.54 per s; signal ratio 0.82.
+  node5_RIPC
+    Peak: typical person 4.9 s; middle half of people 4.4 to 5.3 s; full range 2.9 to 13.2 s.
+    Within a second of the textbook 5 s: 57 of 75 people. Spread between people: 1.52 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.90 s (middle half 1.51 to 2.09); decay rate 0.54 per s; signal ratio 0.82.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC CONTROLS / 2026-08-03T1934--MD-DMN | DCM_X_MD_DMN
+People: 75.
+  node1_MD
+    Peak: typical person 5.0 s; middle half of people 4.8 to 5.3 s; full range 4.1 to 6.0 s.
+    Within a second of the textbook 5 s: 75 of 75 people. Spread between people: 0.42 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 23% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.23 s (middle half 2.01 to 2.80); decay rate 0.51 per s; signal ratio 0.87.
+  node2_mPFC
+    Peak: typical person 4.8 s; middle half of people 4.4 to 5.0 s; full range 2.8 to 6.1 s.
+    Within a second of the textbook 5 s: 65 of 75 people. Spread between people: 0.60 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 18% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.96 s (middle half 1.70 to 2.12); decay rate 0.51 per s; signal ratio 0.87.
+  node3_PCC
+    Peak: typical person 4.7 s; middle half of people 4.1 to 5.1 s; full range 3.3 to 12.1 s.
+    Within a second of the textbook 5 s: 57 of 75 people. Spread between people: 1.09 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 25% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.74 s (middle half 1.51 to 2.05); decay rate 0.51 per s; signal ratio 0.87.
+  node4_LIPC
+    Peak: typical person 5.0 s; middle half of people 4.5 to 5.3 s; full range 3.1 to 6.0 s.
+    Within a second of the textbook 5 s: 65 of 75 people. Spread between people: 0.67 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 21% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.87 s (middle half 1.65 to 2.17); decay rate 0.51 per s; signal ratio 0.87.
+  node5_RIPC
+    Peak: typical person 4.9 s; middle half of people 4.3 to 5.3 s; full range 3.0 to 6.6 s.
+    Within a second of the textbook 5 s: 64 of 75 people. Spread between people: 0.74 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 23% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.79 s (middle half 1.59 to 2.05); decay rate 0.51 per s; signal ratio 0.87.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC CONTROLS / 2026-08-03T2157--ENT-DMN | DCM_X_CSFREF_DMN
+People: 75.
+  node1_CSFref
+    Peak: typical person 5.0 s; middle half of people 4.6 to 5.3 s; full range 3.1 to 12.3 s.
+    Within a second of the textbook 5 s: 62 of 75 people. Spread between people: 1.82 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 25% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.10 s (middle half 1.83 to 2.33); decay rate 0.53 per s; signal ratio 0.86.
+  node2_mPFC
+    Peak: typical person 4.7 s; middle half of people 4.3 to 5.0 s; full range 3.4 to 5.9 s.
+    Within a second of the textbook 5 s: 66 of 75 people. Spread between people: 0.56 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.89 s (middle half 1.69 to 2.15); decay rate 0.53 per s; signal ratio 0.86.
+  node3_PCC
+    Peak: typical person 4.9 s; middle half of people 4.4 to 5.3 s; full range 3.3 to 6.4 s.
+    Within a second of the textbook 5 s: 65 of 75 people. Spread between people: 0.61 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 24% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.89 s (middle half 1.70 to 2.10); decay rate 0.53 per s; signal ratio 0.86.
+  node4_LIPC
+    Peak: typical person 5.2 s; middle half of people 4.8 to 5.4 s; full range 3.2 to 11.9 s.
+    Within a second of the textbook 5 s: 67 of 75 people. Spread between people: 1.23 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 21% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.97 s (middle half 1.73 to 2.27); decay rate 0.53 per s; signal ratio 0.86.
+  node5_RIPC
+    Peak: typical person 5.0 s; middle half of people 4.5 to 5.3 s; full range 3.0 to 6.5 s.
+    Within a second of the textbook 5 s: 66 of 75 people. Spread between people: 0.66 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 21% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.86 s (middle half 1.63 to 2.12); decay rate 0.53 per s; signal ratio 0.86.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC CONTROLS / 2026-08-03T2157--ENT-DMN | DCM_X_ENT_DMN
+People: 75.
+  node1_Ent
+    Peak: typical person 5.0 s; middle half of people 4.7 to 5.2 s; full range 4.2 to 5.8 s.
+    Within a second of the textbook 5 s: 75 of 75 people. Spread between people: 0.35 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 23% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.35 s (middle half 2.08 to 2.70); decay rate 0.54 per s; signal ratio 0.84.
+  node2_mPFC
+    Peak: typical person 4.6 s; middle half of people 4.2 to 5.2 s; full range 3.0 to 5.8 s.
+    Within a second of the textbook 5 s: 60 of 75 people. Spread between people: 0.68 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.95 s (middle half 1.65 to 2.16); decay rate 0.54 per s; signal ratio 0.84.
+  node3_PCC
+    Peak: typical person 4.7 s; middle half of people 4.2 to 5.3 s; full range 3.2 to 6.0 s.
+    Within a second of the textbook 5 s: 59 of 75 people. Spread between people: 0.70 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.87 s (middle half 1.60 to 2.04); decay rate 0.54 per s; signal ratio 0.84.
+  node4_LIPC
+    Peak: typical person 4.8 s; middle half of people 4.4 to 5.3 s; full range 3.4 to 12.3 s.
+    Within a second of the textbook 5 s: 62 of 75 people. Spread between people: 1.74 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 25% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.81 s (middle half 1.60 to 2.16); decay rate 0.54 per s; signal ratio 0.84.
+  node5_RIPC
+    Peak: typical person 4.9 s; middle half of people 4.4 to 5.2 s; full range 3.0 to 12.3 s.
+    Within a second of the textbook 5 s: 59 of 75 people. Spread between people: 1.15 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 21% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.76 s (middle half 1.63 to 2.06); decay rate 0.54 per s; signal ratio 0.84.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC CONTROLS / 2026-08-07T1651--DMN | DCM_DMN
+People: 75.
+  node1_mPFC
+    Peak: typical person 4.8 s; middle half of people 4.5 to 5.2 s; full range 3.0 to 11.8 s.
+    Within a second of the textbook 5 s: 63 of 75 people. Spread between people: 1.02 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 26% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.94 s (middle half 1.65 to 2.20); decay rate 0.50 per s; signal ratio 0.90.
+  node2_PCC
+    Peak: typical person 5.0 s; middle half of people 4.6 to 5.3 s; full range 3.6 to 13.2 s.
+    Within a second of the textbook 5 s: 67 of 75 people. Spread between people: 1.12 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 19% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.84 s (middle half 1.68 to 2.07); decay rate 0.50 per s; signal ratio 0.90.
+  node3_LIPC
+    Peak: typical person 5.1 s; middle half of people 4.7 to 5.4 s; full range 3.4 to 6.1 s.
+    Within a second of the textbook 5 s: 69 of 75 people. Spread between people: 0.56 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 18% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.93 s (middle half 1.72 to 2.11); decay rate 0.50 per s; signal ratio 0.90.
+  node4_RIPC
+    Peak: typical person 5.1 s; middle half of people 4.6 to 5.3 s; full range 3.0 to 6.4 s.
+    Within a second of the textbook 5 s: 66 of 75 people. Spread between people: 0.65 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 19% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.93 s (middle half 1.71 to 2.09); decay rate 0.50 per s; signal ratio 0.90.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC SCHZ / 2026-08-04T1043--MD-DMN-SCHZ | DCM_X_CSFREF_DMN
+People: 49.
+  node1_CSFref
+    Peak: typical person 4.9 s; middle half of people 4.5 to 5.3 s; full range 3.1 to 11.8 s.
+    Within a second of the textbook 5 s: 39 of 49 people. Spread between people: 1.98 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 26% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.07 s (middle half 1.39 to 2.44); decay rate 0.52 per s; signal ratio 0.82.
+  node2_mPFC
+    Peak: typical person 4.9 s; middle half of people 4.4 to 5.1 s; full range 3.3 to 12.3 s.
+    Within a second of the textbook 5 s: 40 of 49 people. Spread between people: 1.23 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 27% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.91 s (middle half 1.68 to 2.29); decay rate 0.52 per s; signal ratio 0.82.
+  node3_PCC
+    Peak: typical person 5.0 s; middle half of people 4.3 to 5.3 s; full range 3.0 to 6.4 s.
+    Within a second of the textbook 5 s: 39 of 49 people. Spread between people: 0.76 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 24% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.89 s (middle half 1.68 to 2.24); decay rate 0.52 per s; signal ratio 0.82.
+  node4_LIPC
+    Peak: typical person 5.2 s; middle half of people 4.7 to 5.4 s; full range 3.5 to 6.5 s.
+    Within a second of the textbook 5 s: 44 of 49 people. Spread between people: 0.64 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.99 s (middle half 1.71 to 2.21); decay rate 0.52 per s; signal ratio 0.82.
+  node5_RIPC
+    Peak: typical person 4.9 s; middle half of people 4.6 to 5.4 s; full range 3.4 to 6.0 s.
+    Within a second of the textbook 5 s: 42 of 49 people. Spread between people: 0.63 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.91 s (middle half 1.68 to 2.10); decay rate 0.52 per s; signal ratio 0.82.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC SCHZ / 2026-08-04T1043--MD-DMN-SCHZ | DCM_X_MD_DMN
+People: 49.
+  node1_MD
+    Peak: typical person 4.9 s; middle half of people 4.6 to 5.1 s; full range 3.3 to 5.7 s.
+    Within a second of the textbook 5 s: 48 of 49 people. Spread between people: 0.41 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.12 s (middle half 1.97 to 2.50); decay rate 0.54 per s; signal ratio 0.83.
+  node2_mPFC
+    Peak: typical person 4.7 s; middle half of people 3.9 to 5.0 s; full range 2.8 to 12.5 s.
+    Within a second of the textbook 5 s: 34 of 49 people. Spread between people: 1.33 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 31% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.83 s (middle half 1.68 to 2.19); decay rate 0.54 per s; signal ratio 0.83.
+  node3_PCC
+    Peak: typical person 4.9 s; middle half of people 4.0 to 5.4 s; full range 2.9 to 11.7 s.
+    Within a second of the textbook 5 s: 34 of 49 people. Spread between people: 1.29 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 27% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.89 s (middle half 1.64 to 2.21); decay rate 0.54 per s; signal ratio 0.83.
+  node4_LIPC
+    Peak: typical person 5.1 s; middle half of people 4.5 to 5.4 s; full range 3.2 to 6.5 s.
+    Within a second of the textbook 5 s: 41 of 49 people. Spread between people: 0.77 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 23% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.00 s (middle half 1.74 to 2.22); decay rate 0.54 per s; signal ratio 0.83.
+  node5_RIPC
+    Peak: typical person 4.8 s; middle half of people 4.4 to 5.2 s; full range 3.0 to 11.7 s.
+    Within a second of the textbook 5 s: 38 of 49 people. Spread between people: 1.21 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 22% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.79 s (middle half 1.60 to 2.02); decay rate 0.54 per s; signal ratio 0.83.
+
+==============================================================================
+DS000030 (ARCHIVED RUNS) / EC SCHZ / 2026-08-07T1657--DMN-SCHZ | DCM_DMN
+People: 49.
+  node1_mPFC
+    Peak: typical person 4.8 s; middle half of people 4.3 to 5.0 s; full range 2.9 to 5.7 s.
+    Within a second of the textbook 5 s: 43 of 49 people. Spread between people: 0.59 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 32% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.93 s (middle half 1.74 to 2.24); decay rate 0.50 per s; signal ratio 0.87.
+  node2_PCC
+    Peak: typical person 5.0 s; middle half of people 4.5 to 5.5 s; full range 3.1 to 6.2 s.
+    Within a second of the textbook 5 s: 42 of 49 people. Spread between people: 0.73 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.89 s (middle half 1.66 to 2.22); decay rate 0.50 per s; signal ratio 0.87.
+  node3_LIPC
+    Peak: typical person 5.0 s; middle half of people 4.7 to 5.3 s; full range 3.8 to 6.0 s.
+    Within a second of the textbook 5 s: 46 of 49 people. Spread between people: 0.51 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 19% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.91 s (middle half 1.74 to 2.08); decay rate 0.50 per s; signal ratio 0.87.
+  node4_RIPC
+    Peak: typical person 4.9 s; middle half of people 4.5 to 5.4 s; full range 3.6 to 12.2 s.
+    Within a second of the textbook 5 s: 43 of 49 people. Spread between people: 1.53 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.84 s (middle half 1.67 to 2.00); decay rate 0.50 per s; signal ratio 0.87.
+
+==============================================================================
+DS000030 BRAINSTEM (OLDER) / SUBJECTS_AROUSAL | DCM_AROUSAL
+People: 12.
+  node1_LDT
+    Peak: typical person 4.6 s; middle half of people 4.2 to 11.1 s; full range 2.8 to 12.0 s.
+    Within a second of the textbook 5 s: 5 of 12 people. Spread between people: 3.66 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 53% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.39 s (middle half 1.13 to 2.16); decay rate 0.58 per s; signal ratio 0.68.
+  node2_PPT
+    Peak: typical person 5.3 s; middle half of people 4.9 to 5.5 s; full range 3.9 to 5.8 s.
+    Within a second of the textbook 5 s: 11 of 12 people. Spread between people: 0.53 s (standard deviation).
+    Half way up at 3.2 s (typical). Dip afterwards: 15% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.81 s (middle half 2.10 to 3.48); decay rate 0.58 per s; signal ratio 0.68.
+  node3_LC
+    Peak: typical person 4.7 s; middle half of people 4.2 to 5.0 s; full range 3.2 to 11.8 s.
+    Within a second of the textbook 5 s: 9 of 12 people. Spread between people: 2.21 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 39% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.69 s (middle half 1.37 to 1.93); decay rate 0.58 per s; signal ratio 0.68.
+  node4_DR
+    Peak: typical person 4.8 s; middle half of people 4.4 to 5.0 s; full range 3.9 to 12.1 s.
+    Within a second of the textbook 5 s: 10 of 12 people. Spread between people: 2.19 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 36% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.72 s (middle half 1.58 to 1.92); decay rate 0.58 per s; signal ratio 0.68.
+  node5_MnR
+    Peak: typical person 4.9 s; middle half of people 3.8 to 5.1 s; full range 3.3 to 5.3 s.
+    Within a second of the textbook 5 s: 8 of 12 people. Spread between people: 0.78 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 19% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.89 s (middle half 1.54 to 2.20); decay rate 0.58 per s; signal ratio 0.68.
+  node6_PAG
+    Peak: typical person 5.3 s; middle half of people 4.5 to 11.3 s; full range 3.3 to 12.7 s.
+    Within a second of the textbook 5 s: 5 of 12 people. Spread between people: 3.62 s (standard deviation).
+    Half way up at 2.0 s (typical). Dip afterwards: 35% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.43 s (middle half 1.30 to 2.41); decay rate 0.58 per s; signal ratio 0.68.
+  node7_LPB
+    Peak: typical person 5.1 s; middle half of people 4.6 to 5.5 s; full range 4.2 to 5.8 s.
+    Within a second of the textbook 5 s: 12 of 12 people. Spread between people: 0.50 s (standard deviation).
+    Half way up at 2.9 s (typical). Dip afterwards: 15% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.31 s (middle half 1.95 to 3.08); decay rate 0.58 per s; signal ratio 0.68.
+  node8_MPB
+    Peak: typical person 4.9 s; middle half of people 4.5 to 5.2 s; full range 3.9 to 5.5 s.
+    Within a second of the textbook 5 s: 11 of 12 people. Spread between people: 0.53 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.05 s (middle half 1.64 to 2.23); decay rate 0.58 per s; signal ratio 0.68.
+  node9_VTA
+    Peak: typical person 5.2 s; middle half of people 5.0 to 5.6 s; full range 3.9 to 6.2 s.
+    Within a second of the textbook 5 s: 10 of 12 people. Spread between people: 0.64 s (standard deviation).
+    Half way up at 3.1 s (typical). Dip afterwards: 21% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 3.00 s (middle half 2.14 to 4.03); decay rate 0.58 per s; signal ratio 0.68.
+
+==============================================================================
+DS000030 BRAINSTEM (OLDER) / SUBJECTS_CHOLTHAL | DCM_CHOLTHAL
+People: 124.
+  node1_LDTg
+    Peak: typical person 4.8 s; middle half of people 3.8 to 10.9 s; full range 2.9 to 12.5 s.
+    Within a second of the textbook 5 s: 55 of 124 people. Spread between people: 3.40 s (standard deviation).
+    Half way up at 2.2 s (typical). Dip afterwards: 45% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.30 s (middle half 1.09 to 1.57); decay rate 0.55 per s; signal ratio 0.76.
+  node2_PPT
+    Peak: typical person 5.0 s; middle half of people 4.7 to 5.2 s; full range 3.3 to 6.6 s.
+    Within a second of the textbook 5 s: 117 of 124 people. Spread between people: 0.50 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 26% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.18 s (middle half 1.97 to 2.54); decay rate 0.55 per s; signal ratio 0.76.
+  node3_MDthal
+    Peak: typical person 5.0 s; middle half of people 4.5 to 5.2 s; full range 3.1 to 11.3 s.
+    Within a second of the textbook 5 s: 108 of 124 people. Spread between people: 0.84 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 23% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.06 s (middle half 1.72 to 2.50); decay rate 0.55 per s; signal ratio 0.76.
+  node4_LGN
+    Peak: typical person 5.1 s; middle half of people 4.8 to 5.3 s; full range 3.3 to 6.5 s.
+    Within a second of the textbook 5 s: 119 of 124 people. Spread between people: 0.46 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 17% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.23 s (middle half 2.03 to 2.59); decay rate 0.55 per s; signal ratio 0.76.
+  node5_MGN
+    Peak: typical person 5.1 s; middle half of people 4.6 to 5.3 s; full range 3.3 to 11.2 s.
+    Within a second of the textbook 5 s: 110 of 124 people. Spread between people: 0.77 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.15 s (middle half 1.99 to 2.39); decay rate 0.55 per s; signal ratio 0.76.
+  node6_Hippocampus
+    Peak: typical person 4.9 s; middle half of people 4.6 to 5.2 s; full range 2.9 to 6.0 s.
+    Within a second of the textbook 5 s: 112 of 124 people. Spread between people: 0.56 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.04 s (middle half 1.89 to 2.30); decay rate 0.55 per s; signal ratio 0.76.
+
+==============================================================================
+DS000030 BRAINSTEM (OLDER) / SUBJECTS_CHOLTHAL_PHYSIO | DCM_CHOLTHAL_PHYSIO
+People: 96.
+  node1_LDTg
+    Peak: typical person 4.6 s; middle half of people 3.8 to 5.3 s; full range 2.9 to 12.1 s.
+    Within a second of the textbook 5 s: 48 of 96 people. Spread between people: 3.08 s (standard deviation).
+    Half way up at 2.2 s (typical). Dip afterwards: 49% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.37 s (middle half 1.12 to 1.61); decay rate 0.55 per s; signal ratio 0.77.
+  node2_PPT
+    Peak: typical person 5.0 s; middle half of people 4.7 to 5.2 s; full range 3.5 to 11.6 s.
+    Within a second of the textbook 5 s: 92 of 96 people. Spread between people: 0.80 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 25% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.17 s (middle half 2.01 to 2.59); decay rate 0.55 per s; signal ratio 0.77.
+  node3_MDthal
+    Peak: typical person 4.9 s; middle half of people 4.3 to 5.3 s; full range 3.3 to 6.0 s.
+    Within a second of the textbook 5 s: 82 of 96 people. Spread between people: 0.61 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 25% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.02 s (middle half 1.67 to 2.40); decay rate 0.55 per s; signal ratio 0.77.
+  node4_LGN
+    Peak: typical person 5.0 s; middle half of people 4.8 to 5.3 s; full range 3.5 to 11.8 s.
+    Within a second of the textbook 5 s: 94 of 96 people. Spread between people: 0.81 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 16% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.15 s (middle half 1.98 to 2.48); decay rate 0.55 per s; signal ratio 0.77.
+  node5_MGN
+    Peak: typical person 4.9 s; middle half of people 4.5 to 5.2 s; full range 3.2 to 6.2 s.
+    Within a second of the textbook 5 s: 86 of 96 people. Spread between people: 0.58 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 23% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.15 s (middle half 1.95 to 2.52); decay rate 0.55 per s; signal ratio 0.77.
+  node6_Hippocampus
+    Peak: typical person 5.0 s; middle half of people 4.7 to 5.3 s; full range 3.1 to 11.7 s.
+    Within a second of the textbook 5 s: 86 of 96 people. Spread between people: 1.09 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 17% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.11 s (middle half 1.92 to 2.48); decay rate 0.55 per s; signal ratio 0.77.
+
+==============================================================================
+DS000030 BRAINSTEM (OLDER) / SUBJECTS_DMN | DCM_DMN
+People: 75.
+  node1_mPFC
+    Peak: typical person 4.7 s; middle half of people 4.3 to 5.1 s; full range 3.2 to 12.4 s.
+    Within a second of the textbook 5 s: 59 of 75 people. Spread between people: 1.59 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 25% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.90 s (middle half 1.60 to 2.16); decay rate 0.51 per s; signal ratio 0.89.
+  node2_PCC
+    Peak: typical person 5.0 s; middle half of people 4.6 to 5.3 s; full range 3.3 to 7.2 s.
+    Within a second of the textbook 5 s: 67 of 75 people. Spread between people: 0.67 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 19% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.87 s (middle half 1.67 to 2.08); decay rate 0.51 per s; signal ratio 0.89.
+  node3_LIPC
+    Peak: typical person 5.1 s; middle half of people 4.7 to 5.4 s; full range 3.1 to 5.8 s.
+    Within a second of the textbook 5 s: 68 of 75 people. Spread between people: 0.62 s (standard deviation).
+    Half way up at 2.8 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.93 s (middle half 1.73 to 2.16); decay rate 0.51 per s; signal ratio 0.89.
+  node4_RIPC
+    Peak: typical person 5.0 s; middle half of people 4.7 to 5.3 s; full range 2.9 to 6.2 s.
+    Within a second of the textbook 5 s: 68 of 75 people. Spread between people: 0.53 s (standard deviation).
+    Half way up at 2.7 s (typical). Dip afterwards: 17% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.01 s (middle half 1.75 to 2.25); decay rate 0.51 per s; signal ratio 0.89.
+
+==============================================================================
+DS000030 BRAINSTEM (OLDER) / SUBJECTS_ENTHIP | DCM_ENTHIP
+People: 83.
+  node1_Entorhinal
+    Peak: typical person 4.9 s; middle half of people 4.2 to 5.1 s; full range 3.2 to 5.7 s.
+    Within a second of the textbook 5 s: 68 of 83 people. Spread between people: 0.62 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 12% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.95 s (middle half 1.79 to 2.02); decay rate 0.59 per s; signal ratio 0.86.
+  node2_Hippocampus
+    Peak: typical person 4.8 s; middle half of people 4.4 to 4.9 s; full range 3.5 to 5.3 s.
+    Within a second of the textbook 5 s: 75 of 83 people. Spread between people: 0.42 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 12% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.99 s (middle half 1.90 to 2.08); decay rate 0.59 per s; signal ratio 0.86.
+
+==============================================================================
+DS000030 BRAINSTEM (OLDER) / SUBJECTS_HIPINS | DCM_HIPINS
+People: 124.
+  node1_Hippocampus
+    Peak: typical person 4.7 s; middle half of people 4.1 to 5.0 s; full range 3.2 to 5.6 s.
+    Within a second of the textbook 5 s: 98 of 124 people. Spread between people: 0.58 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 23% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.92 s (middle half 1.63 to 1.99); decay rate 0.52 per s; signal ratio 0.87.
+  node2_AntInsula
+    Peak: typical person 4.8 s; middle half of people 4.4 to 5.0 s; full range 3.3 to 5.8 s.
+    Within a second of the textbook 5 s: 109 of 124 people. Spread between people: 0.50 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 20% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.98 s (middle half 1.86 to 2.07); decay rate 0.52 per s; signal ratio 0.87.
+
+==============================================================================
+DS000030 BRAINSTEM (OLDER) / SUBJECTS_HIPVTA | DCM_HIPVTA
+People: 111.
+  node1_Entorhinal
+    Peak: typical person 4.6 s; middle half of people 4.0 to 5.1 s; full range 2.9 to 12.2 s.
+    Within a second of the textbook 5 s: 81 of 111 people. Spread between people: 1.49 s (standard deviation).
+    Half way up at 2.5 s (typical). Dip afterwards: 37% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.91 s (middle half 1.61 to 2.22); decay rate 0.54 per s; signal ratio 0.84.
+  node2_Hippocampus
+    Peak: typical person 4.7 s; middle half of people 4.3 to 4.9 s; full range 3.2 to 11.4 s.
+    Within a second of the textbook 5 s: 91 of 111 people. Spread between people: 1.20 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 30% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 2.03 s (middle half 1.73 to 2.33); decay rate 0.54 per s; signal ratio 0.84.
+  node3_VTA
+    Peak: typical person 4.7 s; middle half of people 4.2 to 5.0 s; full range 2.9 to 12.0 s.
+    Within a second of the textbook 5 s: 86 of 111 people. Spread between people: 1.82 s (standard deviation).
+    Half way up at 2.6 s (typical). Dip afterwards: 33% of the rise (typical), inside the 15.5 s the file stores.
+    Blood transit time 1.97 s (middle half 1.67 to 2.22); decay rate 0.54 per s; signal ratio 0.84.
+
+==============================================================================
+LIMITS
+  1. These numbers come from a model fitted to slow resting fMRI, with starting values that pull
+     every person towards the same response. Differences between people are therefore understated.
+  2. The stored curve is a region's BOLD response to its own input inside the fitted network. It
+     includes the model's neural dynamics as well as blood flow, so it is not a pure blood curve.
+  3. The file keeps only the first 15.5 s, so the dip after the peak is cut short.
+  4. A fit that converged is not a fit that is right. Earlier runs had regions whose
+     signal turned out to be fluid pulsation. Read each group with its own run notes.
+  5. 1 files were skipped (no stored response, or could not be read).

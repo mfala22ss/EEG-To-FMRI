@@ -1,0 +1,26 @@
+CONFIRMATION ON AN UNTOUCHED DATASET: trained on NeuroBOLT, applied unchanged to Gallego-Rudolf
+
+14 people, eyes-closed rest, 10 min, simultaneous EEG-fMRI (GE scanner, EGI net).
+
+Model                                                   Target                    mean r  median  chance    pos        p
+PRIMARY M2, 25 electrodes, free delays 0-20 s           DMN                        0.151   0.171  -0.002  11/14   0.0085
+PRIMARY M2, 25 electrodes, free delays 0-20 s           whole brain                0.207   0.250  -0.005  11/14   0.0031
+PRIMARY M2, 25 electrodes, free delays 0-20 s           DMN minus whole brain     -0.019  -0.031  -0.000   4/14   0.2166
+PRIMARY M2, 25 electrodes, free delays 0-20 s           posterior cingulate        0.065   0.059  -0.000  10/14   0.0785
+M0 Pz, canonical kernel                                 DMN                        0.054   0.072  -0.005  10/14   0.1353
+M0 Pz, canonical kernel                                 whole brain                0.078   0.055  -0.003  10/14   0.0245
+M0 Pz, canonical kernel                                 DMN minus whole brain     -0.042  -0.032   0.005   4/14   0.0419
+M0 Pz, canonical kernel                                 posterior cingulate        0.048   0.074  -0.001  11/14   0.1353
+M1 Pz, free delays                                      DMN                        0.157   0.183  -0.002  12/14   0.0023
+M1 Pz, free delays                                      whole brain                0.199   0.208  -0.002  11/14   0.0040
+M1 Pz, free delays                                      DMN minus whole brain     -0.045  -0.018   0.001   5/14   0.1726
+M1 Pz, free delays                                      posterior cingulate        0.080   0.075  -0.001  10/14   0.0067
+V3 (post hoc) 25 electrodes, delays 0-30 s, low-passed  DMN                        0.146   0.152  -0.001  11/14   0.0085
+V3 (post hoc) 25 electrodes, delays 0-30 s, low-passed  whole brain                0.206   0.226  -0.002  11/14   0.0017
+V3 (post hoc) 25 electrodes, delays 0-30 s, low-passed  DMN minus whole brain     -0.027  -0.043  -0.002   5/14   0.3258
+V3 (post hoc) 25 electrodes, delays 0-30 s, low-passed  posterior cingulate        0.062   0.073  -0.000   8/14   0.1353
+
+PRIMARY (DMN): mean r 0.151; bar set in advance 0.50: NOT met.
+
+CAVEATS: image-1 timing is an assumption (see GALLEGO_PREPARE.txt); cap, reference, scanner and
+heartbeat cleaning differ from NeuroBOLT; 14 people.

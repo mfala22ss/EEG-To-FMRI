@@ -1,0 +1,38 @@
+THE BLOOD RESPONSE, PERSON BY PERSON
+
+For each person: the peak time of the standard blood curve that best lines their EEG up
+with their own whole-brain fMRI. Nothing here predicts new data; it describes each person.
+The textbook curve peaks at 5 s.
+
+==============================================================================
+GRADCPT, EYES CLOSED
+People: 28. Showing a clear response (beats chance): 11.
+  Among those 11 people:
+    Best-fitting peak: typical person 8.0 s; middle half of people 7.8 to 8.5 s; full range 5.5 to 10.0 s.
+    Within a second of the textbook 5 s: 1 of 11 people.
+    At the latest peak tried (12 s), so possibly later still: 0 of 11 people.
+    Fit at their own best peak: r = 0.39 on average; at the textbook 5 s: r = 0.25. Moving the peak gains 0.14.
+
+==============================================================================
+NEUROBOLT, EYES CLOSED
+People: 22. Showing a clear response (beats chance): 14.
+  Among those 14 people:
+    Best-fitting peak: typical person 7.2 s; middle half of people 6.5 to 8.0 s; full range 4.5 to 11.0 s.
+    Within a second of the textbook 5 s: 3 of 14 people.
+    At the latest peak tried (12 s), so possibly later still: 0 of 14 people.
+    Fit at their own best peak: r = 0.40 on average; at the textbook 5 s: r = 0.32. Moving the peak gains 0.08.
+
+==============================================================================
+GRADCPT, EYES OPEN
+People: 28. Showing a clear response (beats chance): 3.
+  Too few people with a clear response to summarise timing.
+
+LIMITS
+  1. Each person's best peak is picked from their own data, so their fit at that peak is
+     flattering. It is a description, not a test.
+  2. gradCPT has about 6 minutes per person. With a link this weak, one person's best peak
+     is uncertain by several seconds; trust the spread across people more than any one value.
+  3. The EEG index is not a direct measure of neural activity, so a late peak may mean a slow
+     chain of events (for example drifting alertness) and not slow blood flow.
+  4. The curve's shape is fixed; only its peak moves. The delay-by-delay figure shows the
+     shape with nothing assumed.

@@ -1,0 +1,137 @@
+EEG AND fMRI: DO THEY STILL TRACK EACH OTHER AFTER CLEANING?
+
+HOW TO READ THIS
+  r is how closely the EEG estimate and the measured fMRI rise and fall together:
+  0 means not at all, 1 means perfectly. "Share explained" is r squared: the part
+  of the fMRI's ups and downs that the EEG estimate accounts for.
+  "Chance check" slides the fMRI out of step by a minute or more, 1000 times. p is
+  the share of those slides that scored as well as the real data. Below 0.05 means
+  the link is unlikely to be chance.
+  Each cleaning step removes one non-brain signal from BOTH the EEG estimate and
+  the fMRI, then scores again. If the link was only shared head motion, fluid
+  pulsing or heartbeat, it drops to zero.
+
+==============================================================================
+GRADCPT, EYES CLOSED REST
+People compared: 23 of 28.
+Left out (heartbeat could not be measured reliably): sub-007, sub-016, sub-025, sub-027, sub-028.
+
+  Whole-brain signal
+    As recorded:        r = +0.22  (a modest link; about 5% of the ups and downs).
+    Step by step:       head motion removed +0.18; plus white matter and fluid +0.13; plus heartbeat +0.13.
+    After all cleaning: r = +0.13  (a weak link; about 2% of the ups and downs).
+    Still positive in 19 of 23 people. Chance check: p = 0.001.
+    The change from first to last step is consistent across people (p = 0.011).
+    Verdict: PARTLY EXPLAINED. About 43% of the link went away with cleaning. The rest is still above chance.
+
+  Posterior cingulate (default mode hub)
+    As recorded:        r = +0.09  (a very weak link; under 1% of the ups and downs).
+    Step by step:       head motion removed +0.06; plus white matter and fluid +0.01; plus heartbeat -0.01.
+    After all cleaning: r = -0.01  (no real link; none of the ups and downs).
+    Still positive in 10 of 23 people. Chance check: p = 0.668.
+    The change from first to last step is consistent across people (p = 0.002).
+    Verdict: GONE. After cleaning, the link cannot be told apart from chance. The signals removed here could account for all of it.
+
+  Visual cortex (calcarine)
+    As recorded:        r = +0.20  (a modest link; about 4% of the ups and downs).
+    Step by step:       head motion removed +0.19; plus white matter and fluid +0.17; plus heartbeat +0.15.
+    After all cleaning: r = +0.15  (a weak link; about 2% of the ups and downs).
+    Still positive in 16 of 23 people. Chance check: p = 0.001.
+    The change from first to last step is consistent across people (p below 0.001).
+    Verdict: PARTLY EXPLAINED. About 28% of the link went away with cleaning. The rest is still above chance.
+
+  Auditory cortex (Heschl's gyrus)
+    As recorded:        r = +0.27  (a modest link; about 7% of the ups and downs).
+    Step by step:       head motion removed +0.25; plus white matter and fluid +0.24; plus heartbeat +0.22.
+    After all cleaning: r = +0.22  (a modest link; about 5% of the ups and downs).
+    Still positive in 20 of 23 people. Chance check: p = 0.001.
+    The change from first to last step is consistent across people (p = 0.018).
+    Verdict: SURVIVES. The link is nearly as strong after cleaning. The signals removed here do not explain it.
+
+==============================================================================
+GRADCPT, EYES OPEN REST
+People compared: 24 of 28.
+Left out (heartbeat could not be measured reliably): sub-011, sub-018, sub-027, sub-028.
+
+  Whole-brain signal
+    As recorded:        r = +0.07  (a very weak link; under 1% of the ups and downs).
+    Step by step:       head motion removed +0.05; plus white matter and fluid +0.01; plus heartbeat -0.00.
+    After all cleaning: r = -0.00  (no real link; none of the ups and downs).
+    Still positive in 10 of 24 people. Chance check: p = 0.605.
+    The change from first to last step is consistent across people (p = 0.049).
+    Verdict: GONE. After cleaning, the link cannot be told apart from chance. The signals removed here could account for all of it.
+
+  Posterior cingulate (default mode hub)
+    As recorded:        r = +0.02  (no real link; under 1% of the ups and downs).
+    Step by step:       head motion removed +0.01; plus white matter and fluid -0.03; plus heartbeat -0.03.
+    After all cleaning: r = -0.03  (no real link; none of the ups and downs).
+    Still positive in 8 of 24 people. Chance check: p = 0.936.
+    The change from first to last step is consistent across people (p = 0.046).
+    Verdict: NO LINK TO START WITH. EEG and fMRI did not track each other here, even before cleaning.
+
+  Visual cortex (calcarine)
+    As recorded:        r = +0.10  (a weak link; about 1% of the ups and downs).
+    Step by step:       head motion removed +0.08; plus white matter and fluid +0.05; plus heartbeat +0.04.
+    After all cleaning: r = +0.04  (no real link; under 1% of the ups and downs).
+    Still positive in 14 of 24 people. Chance check: p = 0.050.
+    The change from first to last step is consistent across people (p = 0.005).
+    Verdict: GONE. After cleaning, the link cannot be told apart from chance. The signals removed here could account for all of it.
+
+  Auditory cortex (Heschl's gyrus)
+    As recorded:        r = +0.14  (a weak link; about 2% of the ups and downs).
+    Step by step:       head motion removed +0.13; plus white matter and fluid +0.11; plus heartbeat +0.10.
+    After all cleaning: r = +0.10  (a very weak link; under 1% of the ups and downs).
+    Still positive in 19 of 24 people. Chance check: p = 0.001.
+    The change from first to last step is consistent across people (p = 0.046).
+    Verdict: PARTLY EXPLAINED. About 32% of the link went away with cleaning. The rest is still above chance.
+
+==============================================================================
+GRADCPT, FLICKERING CHECKERBOARD
+People compared: 25 of 26.
+Left out (heartbeat could not be measured reliably): sub-012.
+
+  Whole-brain signal
+    As recorded:        r = +0.14  (a weak link; about 2% of the ups and downs).
+    Step by step:       head motion removed +0.12; plus white matter and fluid +0.08; plus heartbeat +0.05.
+    After all cleaning: r = +0.05  (no real link; under 1% of the ups and downs).
+    Still positive in 17 of 25 people. Chance check: p = 0.009.
+    The change from first to last step is consistent across people (p = 0.024).
+    Verdict: MOSTLY EXPLAINED. About 67% of the link went away with cleaning. A small part is still above chance.
+
+  Posterior cingulate (default mode hub)
+    As recorded:        r = +0.06  (a very weak link; under 1% of the ups and downs).
+    Step by step:       head motion removed +0.06; plus white matter and fluid +0.02; plus heartbeat -0.01.
+    After all cleaning: r = -0.01  (no real link; none of the ups and downs).
+    Still positive in 11 of 25 people. Chance check: p = 0.655.
+    The change from first to last step is consistent across people (p = 0.025).
+    Verdict: GONE. After cleaning, the link cannot be told apart from chance. The signals removed here could account for all of it.
+
+  Visual cortex (calcarine)
+    As recorded:        r = +0.16  (a weak link; about 2% of the ups and downs).
+    Step by step:       head motion removed +0.16; plus white matter and fluid +0.14; plus heartbeat +0.15.
+    After all cleaning: r = +0.15  (a weak link; about 2% of the ups and downs).
+    Still positive in 20 of 25 people. Chance check: p = 0.001.
+    The change from first to last step is no bigger than the differences between people (p = 1.000).
+    Verdict: SURVIVES. The link is nearly as strong after cleaning. The signals removed here do not explain it.
+
+  Auditory cortex (Heschl's gyrus)
+    As recorded:        r = +0.20  (a weak link; about 4% of the ups and downs).
+    Step by step:       head motion removed +0.18; plus white matter and fluid +0.15; plus heartbeat +0.13.
+    After all cleaning: r = +0.13  (a weak link; about 2% of the ups and downs).
+    Still positive in 20 of 25 people. Chance check: p = 0.001.
+    The change from first to last step is consistent across people (p = 0.011).
+    Verdict: PARTLY EXPLAINED. About 33% of the link went away with cleaning. The rest is still above chance.
+
+==============================================================================
+LIMITS, READ BEFORE QUOTING ANY NUMBER
+  1. White matter and fluid signals also carry part of the whole-brain signal.
+     Removing them lowers the whole-brain score even if the link is real brain
+     activity. A drop there is expected and is not proof of artefact.
+  2. NeuroBOLT ships with head motion already removed and gives no motion values
+     and no white matter signal. Its cleaning here is fluid (ventricles) and
+     heartbeat only.
+  3. Heartbeat timing comes from the ECG recorded inside the scanner. Recordings
+     where it could not be measured reliably are left out and named above.
+  4. Breathing was not recorded in these files, so it is not removed.
+  5. This is one electrode (Pz) and one fixed model. It says how well that model
+     tracks fMRI, not how well EEG could track fMRI in general.

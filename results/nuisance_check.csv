@@ -1,0 +1,114 @@
+dataset,recording,beats_per_minute,plausible_share,heart_ok
+NeuroBOLT,sub01-scan01,61.5,1.0,True
+NeuroBOLT,sub02-scan01,62.5,0.87,True
+NeuroBOLT,sub03-scan02,64.4,1.0,True
+NeuroBOLT,sub04-scan01,57.5,1.0,True
+NeuroBOLT,sub05-scan01,74.6,0.992,True
+NeuroBOLT,sub06-scan01,63.6,0.998,True
+NeuroBOLT,sub07-scan01,73.9,0.984,True
+NeuroBOLT,sub07-scan02,73.5,0.99,True
+NeuroBOLT,sub08-scan01,73.2,0.994,True
+NeuroBOLT,sub08-scan02,73.9,0.992,True
+NeuroBOLT,sub09-scan01,67.6,0.988,True
+NeuroBOLT,sub09-scan02,75.8,0.986,True
+NeuroBOLT,sub10-scan02,78.1,0.998,True
+NeuroBOLT,sub11-scan01,74.6,0.989,True
+NeuroBOLT,sub12-scan01,79.4,0.988,True
+NeuroBOLT,sub12-scan02,77.3,0.989,True
+NeuroBOLT,sub13-scan01,68.2,0.998,True
+NeuroBOLT,sub13-scan02,67.9,0.998,True
+NeuroBOLT,sub14-scan01,78.1,0.978,True
+NeuroBOLT,sub14-scan02,81.3,0.976,True
+NeuroBOLT,sub15-scan01,112.8,0.988,True
+NeuroBOLT,sub16-scan01,62.8,1.0,True
+NeuroBOLT,sub17-scan02,62.5,1.0,True
+NeuroBOLT,sub18-scan01,69.8,0.998,True
+NeuroBOLT,sub19-scan02,118.1,0.989,True
+NeuroBOLT,sub20-scan01,67.0,0.996,True
+NeuroBOLT,sub20-scan02,67.6,0.997,True
+NeuroBOLT,sub21-scan01,72.8,0.993,True
+NeuroBOLT,sub22-scan01,107.1,0.996,True
+gradCPT EC,sub-001,82.2,0.99,True
+gradCPT EC,sub-002,54.5,0.974,True
+gradCPT EC,sub-004,75.9,0.981,True
+gradCPT EC,sub-005,62.5,0.987,True
+gradCPT EC,sub-006,71.4,1.0,True
+gradCPT EC,sub-007,84.5,0.801,False
+gradCPT EC,sub-008,69.0,0.993,True
+gradCPT EC,sub-009,83.3,0.99,True
+gradCPT EC,sub-010,63.2,0.985,True
+gradCPT EC,sub-011,56.1,0.986,True
+gradCPT EC,sub-012,65.9,1.0,True
+gradCPT EC,sub-013,67.4,0.993,True
+gradCPT EC,sub-014,85.7,0.993,True
+gradCPT EC,sub-015,61.2,0.99,True
+gradCPT EC,sub-016,113.2,0.85,False
+gradCPT EC,sub-017,87.0,0.981,True
+gradCPT EC,sub-018,70.6,0.996,True
+gradCPT EC,sub-019,65.2,0.985,True
+gradCPT EC,sub-020,87.0,1.0,True
+gradCPT EC,sub-021,49.0,0.965,True
+gradCPT EC,sub-022,62.5,0.974,True
+gradCPT EC,sub-023,89.6,0.998,True
+gradCPT EC,sub-024,51.3,0.982,True
+gradCPT EC,sub-025,122.4,0.679,False
+gradCPT EC,sub-026,55.0,0.988,True
+gradCPT EC,sub-027,83.3,0.745,False
+gradCPT EC,sub-028,92.3,0.777,False
+gradCPT EC,sub-029,73.2,0.987,True
+gradCPT EO,sub-001,81.1,0.99,True
+gradCPT EO,sub-002,58.3,0.984,True
+gradCPT EO,sub-004,75.9,0.99,True
+gradCPT EO,sub-005,64.5,0.988,True
+gradCPT EO,sub-006,74.1,0.996,True
+gradCPT EO,sub-007,84.5,0.995,True
+gradCPT EO,sub-008,72.3,1.0,True
+gradCPT EO,sub-009,87.0,0.995,True
+gradCPT EO,sub-010,63.8,0.988,True
+gradCPT EO,sub-011,98.4,0.667,False
+gradCPT EO,sub-012,65.2,0.978,True
+gradCPT EO,sub-013,69.0,0.986,True
+gradCPT EO,sub-014,87.0,0.989,True
+gradCPT EO,sub-015,64.5,0.988,True
+gradCPT EO,sub-016,60.6,0.987,True
+gradCPT EO,sub-017,92.3,0.997,True
+gradCPT EO,sub-018,111.1,0.615,False
+gradCPT EO,sub-019,69.0,0.966,True
+gradCPT EO,sub-020,85.7,0.994,True
+gradCPT EO,sub-021,53.1,0.979,True
+gradCPT EO,sub-022,67.4,0.974,True
+gradCPT EO,sub-023,89.6,0.991,True
+gradCPT EO,sub-024,54.5,1.0,True
+gradCPT EO,sub-025,70.6,0.986,True
+gradCPT EO,sub-026,57.1,1.0,True
+gradCPT EO,sub-027,85.7,0.754,False
+gradCPT EO,sub-028,98.4,0.78,False
+gradCPT EO,sub-029,81.1,0.998,True
+gradCPT CB,sub-001,80.0,0.997,True
+gradCPT CB,sub-002,56.1,0.993,True
+gradCPT CB,sub-004,71.4,0.994,True
+gradCPT CB,sub-005,65.2,0.992,True
+gradCPT CB,sub-006,70.6,0.992,True
+gradCPT CB,sub-007,81.1,0.996,True
+gradCPT CB,sub-008,70.6,1.0,True
+gradCPT CB,sub-009,87.0,0.998,True
+gradCPT CB,sub-010,62.5,0.987,True
+gradCPT CB,sub-011,65.2,0.996,True
+gradCPT CB,sub-012,72.3,0.635,False
+gradCPT CB,sub-013,72.3,0.998,True
+gradCPT CB,sub-014,92.3,1.0,True
+gradCPT CB,sub-015,65.9,0.996,True
+gradCPT CB,sub-016,57.7,0.997,True
+gradCPT CB,sub-017,83.3,0.995,True
+gradCPT CB,sub-018,71.4,0.994,True
+gradCPT CB,sub-019,72.3,0.989,True
+gradCPT CB,sub-020,80.0,0.997,True
+gradCPT CB,sub-021,52.6,0.994,True
+gradCPT CB,sub-022,76.9,1.0,True
+gradCPT CB,sub-023,89.6,0.995,True
+gradCPT CB,sub-024,57.7,0.997,True
+gradCPT CB,sub-025,72.3,1.0,True
+gradCPT CB,sub-026,55.6,0.986,True
+gradCPT CB,sub-027,83.3,0.989,True
+gradCPT CB,sub-028,58.8,0.995,True
+gradCPT CB,sub-029,70.6,1.0,True

@@ -1,0 +1,38 @@
+CHECKERBOARD TIMING: STIMULUS START TO BLOOD SIGNAL UP AND DOWN
+
+27 people. The checkerboard is on for 35 s, off for 15 s, seven times.
+Head motion, white matter, fluid and heartbeat were fitted out of the fMRI first.
+'Standard curve' is SPM's textbook blood response given the same on and off pattern.
+
+  Visual cortex (calcarine)
+    Blood signal is half way up 5.5 s after the checkerboard STARTS (standard curve: 5.3 s). Middle half of people: 5.1 to 7.3 s.
+    It is highest 26 s after the start (standard curve: 12 s).
+    It is half way back down 7.1 s after the checkerboard STOPS (standard curve: 5.1 s). Middle half of people: 6.4 to 7.8 s.
+    Dip below the starting level after the stop: 4% of the rise (standard curve: 2%).
+
+  Posterior cingulate (default mode hub)
+    No clear response to the checkerboard here (the rise is within 3 standard errors of the starting level).
+
+  Whole-brain signal
+    Blood signal is half way up 19.7 s after the checkerboard STARTS (standard curve: 5.3 s). Middle half of people: 4.6 to 24.2 s.
+    It is highest 28 s after the start (standard curve: 12 s).
+    It is half way back down 8.3 s after the checkerboard STOPS (standard curve: 5.1 s). Middle half of people: 0.0 to 5.0 s.
+    Dip below the starting level after the stop: 0% of the rise (standard curve: 2%).
+
+  Auditory cortex (Heschl's gyrus)
+    Blood signal is half way up 24.8 s after the checkerboard STARTS (standard curve: 5.3 s). Middle half of people: 1.6 to 25.2 s.
+    It is highest 30 s after the start (standard curve: 12 s).
+    It is half way back down 0.0 s after the checkerboard STOPS (standard curve: 5.1 s). Middle half of people: 0.0 to 0.0 s.
+    Dip below the starting level after the stop: 23% of the rise (standard curve: 2%).
+
+  EEG at Pz, 14 to 16 Hz (the flicker rate), 24 people
+    Power falls by 0.12 standard units while the checkerboard is on. This is within 3 standard errors of no change: no clear response at Pz.
+
+LIMITS
+  1. One image every 2 s, and the fMRI was smoothed in time (nothing faster than
+     0.15 Hz kept). Timings are good to about a second or two, not better.
+  2. Only 15 s between blocks, so the dip has not finished before the next block
+     starts, and the 'starting level' is taken inside that dip.
+  3. A 35 s block shows when the signal rises and falls. It cannot show the shape
+     of the response to one brief event; that needs short, spaced events.
+  4. EEG is one electrode at the back-centre (Pz), not over visual cortex (Oz).

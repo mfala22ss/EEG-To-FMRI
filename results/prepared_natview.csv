@@ -1,0 +1,41 @@
+recording,electrode,eeg_seconds,cuts,pieces_trusted,anchored_by,n_images,fmri_seconds,fmri_from_s,fmri_to_s,eeg_real_seconds,eeg_empty_share,worst_marker_error_s,aligned,beats_per_minute,plausible_share,heart_ok
+sub-01_ses-01,Pz,601.5,16,11,start marker,288.0,604.8,5.8,610.6,609.5,0.042,0.008,True,89.6,0.602,False
+sub-02_ses-01,Pz,607.9,15,6,start marker,288.0,604.8,2.5,607.3,603.0,0.018,0.006,True,44.1,0.933,True
+sub-03_ses-01,Pz,595.5,29,13,start marker,288.0,604.8,34.7,639.5,619.5,0.087,0.022,True,74.1,0.982,True
+sub-04_ses-01,Pz,638.2,26,8,end marker,288.0,604.8,43.3,648.1,646.5,0.04,0.01,True,61.9,0.952,True
+sub-04_ses-02,Pz,660.5,8,5,start and end both cut,,,,,,,,False,,,
+sub-05_ses-01,Pz,546.3,44,1,start and end both cut,,,,,,,,False,,,
+sub-05_ses-02,Pz,574.9,40,9,start marker,288.0,604.8,9.4,614.2,242.0,0.056,0.02,True,65.9,0.973,True
+sub-06_ses-01,Pz,595.5,17,10,end marker,288.0,604.8,9.6,614.4,609.5,0.044,0.024,True,57.1,0.986,True
+sub-06_ses-02,Pz,606.2,27,16,start marker,288.0,604.8,27.0,631.8,624.5,0.067,0.024,True,54.5,0.973,True
+sub-07_ses-01,Pz,860.4,34,15,end marker,288.0,604.8,290.0,894.8,891.5,0.076,0.008,True,68.2,0.984,True
+sub-07_ses-02,Pz,573.9,49,13,start marker,288.0,604.8,1.6,606.4,373.0,0.096,0.014,True,74.1,0.975,True
+sub-08_ses-01,Pz,564.4,46,19,start and end both cut,,,,,,,,False,,,
+sub-08_ses-02,Pz,454.5,69,14,start and end both cut,,,,,,,,False,,,
+sub-09_ses-01,mean of P2+POz+CPz,500.3,53,1,start marker,288.0,604.8,17.5,622.3,21.0,0.0,0.0,True,,0.0,False
+sub-10_ses-01,Pz,533.0,40,3,start marker,288.0,604.8,12.4,617.2,113.5,0.089,0.024,True,69.8,0.982,True
+sub-10_ses-02,Pz,532.3,37,4,start marker,288.0,604.8,5.6,610.4,123.5,0.081,0.0,True,64.5,0.975,True
+sub-11_ses-01,Pz,579.1,27,21,end marker,288.0,604.8,-0.9,603.9,602.5,0.096,0.024,True,71.4,0.97,True
+sub-11_ses-02,Pz,566.2,26,18,end marker,288.0,604.8,15.7,620.5,617.0,0.136,0.028,True,68.2,0.973,True
+sub-12_ses-01,Pz,577.5,17,13,start and end both cut,,,,,,,,False,,,
+sub-12_ses-02,Pz,584.8,22,16,start marker,288.0,604.8,5.5,610.3,606.5,0.069,0.022,True,81.1,0.982,True
+sub-13_ses-01,Pz,597.3,19,9,start marker,288.0,604.8,9.8,614.6,610.5,0.039,0.008,True,69.0,0.989,True
+sub-13_ses-02,Pz,595.4,36,15,start and end both cut,,,,,,,,False,,,
+sub-14_ses-01,Pz,579.0,31,21,start marker,288.0,604.8,10.1,614.9,610.0,0.092,0.018,True,71.4,0.972,True
+sub-14_ses-02,Pz,597.6,18,9,start marker,288.0,604.8,5.3,610.1,606.5,0.032,0.024,True,81.1,0.756,False
+sub-15_ses-01,Pz,555.9,37,24,start marker,288.0,604.8,26.9,631.7,628.0,0.17,0.024,True,75.9,0.967,True
+sub-15_ses-02,Pz,547.7,40,29,start marker,288.0,604.8,5.2,610.0,606.0,0.159,0.02,True,71.4,0.638,False
+sub-16_ses-01,Pz,526.8,44,36,end marker,288.0,604.8,-3.8,601.0,596.0,0.184,0.03,True,74.1,0.952,True
+sub-16_ses-02,Pz,595.8,8,7,start marker,288.0,604.8,3.7,608.5,604.5,0.041,0.0,False,67.4,0.991,True
+sub-17_ses-01,Pz,506.6,42,18,start and end both cut,,,,,,,,False,,,
+sub-17_ses-02,Pz,651.8,25,14,end marker,288.0,604.8,60.9,665.7,662.0,0.043,0.008,True,64.5,0.982,True
+sub-17_ses-03,Pz,533.1,36,7,start marker,288.0,604.8,5.5,610.3,307.5,0.053,0.008,True,,0.0,False
+sub-18_ses-01,Pz,599.1,30,22,start marker,288.0,604.8,21.8,626.6,623.0,0.086,0.024,True,60.6,0.964,True
+sub-19_ses-01,Pz,414.7,93,5,start marker,288.0,604.8,24.5,629.3,62.0,0.263,0.024,True,70.2,0.947,True
+sub-19_ses-02,Pz,571.9,42,33,start marker,288.0,604.8,2.9,607.7,604.5,0.122,0.016,True,105.3,0.76,False
+sub-20_ses-01,Pz,608.5,30,15,end marker,288.0,604.8,33.4,638.2,634.0,0.077,0.006,True,59.4,0.979,True
+sub-20_ses-02,Pz,537.5,40,3,start marker,288.0,604.8,22.7,627.5,128.5,0.075,0.026,True,56.9,0.979,True
+sub-21_ses-01,Pz,501.4,54,25,start marker,288.0,604.8,7.3,612.1,344.5,0.212,0.022,True,50.4,0.91,True
+sub-21_ses-02,Pz,586.4,33,21,start marker,288.0,604.8,4.9,609.7,606.0,0.084,0.016,True,103.4,0.869,True
+sub-22_ses-01,Pz,605.6,23,14,start marker,288.0,604.8,5.1,609.9,606.5,0.062,0.016,True,122.4,0.554,False
+sub-22_ses-02,Pz,609.7,32,18,start marker,288.0,604.8,10.6,615.4,612.0,0.071,0.024,True,67.4,0.978,True
