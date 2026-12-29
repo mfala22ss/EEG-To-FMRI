@@ -28,7 +28,7 @@ Fixed before any result was seen: the main score is the whole-brain signal after
 **With eyes closed, a weak whole-brain link survives and peaks about 8 seconds later. The link to the posterior cingulate does not survive.**
 
 - **After cleaning:** r = 0.33 in NeuroBOLT and 0.13 in gradCPT, both p = 0.001. Posterior cingulate: -0.01.
-- **With eyes open,** nothing is left (0.00).
+- **With eyes open,** the whole-brain link is gone (0.00). Small scores remain in auditory (0.10) and visual cortex (0.04).
 - **Timing:** both eyes-closed datasets peak at 8.0 seconds. The textbook blood response peaks at 5.
 - **A larger model failed** its preset mark on a further dataset (0.151 against 0.50).
 
