@@ -1,0 +1,10 @@
+1 sine          PASS  peak 10 Hz; summed power 200.00 uV^2 (expected 200)
+2 two sines     PASS  power ratio 10 Hz / 3 Hz = 4.000 (expected 4)
+3 offset        PASS  max change with a 500 uV offset 1.14e-13
+4 scipy match   PASS  max relative difference 1.2e-14
+5 windows       PASS  2414 windows (formula 2414); first centres [0.5 1.  1.5]
+6 alignment     PASS  29/29 scans: markers = fMRI rows, first at 0 s, gaps 2.1 s within one sample; not exact to 1e-6: sub12-scan02 (1 gap of 2.096 s), sub13-scan01 (1 gap of 2.096 s), sub22-scan01 (1 gap of 2.096 s)
+7 planted lag   PASS  recovered 8.4 s (planted 8.4 s); with no delay 0.0 s
+8 null          PASS  pure-noise fMRI: mean r +0.0082
+
+8 of 8 tests passed

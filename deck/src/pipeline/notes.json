@@ -1,0 +1,410 @@
+[
+  {
+    "id": "title",
+    "title": "From EEG voltage to the fMRI clock",
+    "steps": [
+      {
+        "screen": "Title, a real 3-second trace of voltage at Pz, and the five steps.",
+        "say": "This presentation slows the method right down. It follows one recording from the file as it arrives to the point where it can be compared with the fMRI, in five steps, and then lists exactly what was learned from the NeuroBOLT dataset and how. The trace on the left is real: three seconds of voltage at electrode Pz from one gradCPT participant, eyes closed."
+      }
+    ],
+    "terms": [
+      [
+        "Pz",
+        "P-zed",
+        "The midline parietal electrode, toward the back of the top of the head.",
+        ""
+      ],
+      [
+        "Band power",
+        "",
+        "How strong one range of rhythms is over a short window.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "arrives",
+    "title": "A table of voltages",
+    "steps": [
+      {
+        "screen": "The file as a table: one row per electrode, one column per moment; facts about this recording.",
+        "say": "The EEG file is a big table. Each row is one electrode and each column is one moment in time. In this recording there are 64 rows, 63 scalp electrodes and one heart channel, and the amplifier stored 5,000 voltages per second for 395.6 seconds: almost two million numbers per row. The voltages are in microvolts, millionths of a volt."
+      },
+      {
+        "screen": "Row 19, labelled Pz, is highlighted, the markers are listed and the head shows where Pz sits.",
+        "say": "Only one row is kept: the one labelled Pz, which here is row 19 of 64. The file also contains markers. Every time the scanner started an fMRI image it wrote 'TR' into the EEG file: 190 times, exactly 2 seconds apart, the first at 13.2 seconds. Those markers are what later put the EEG and the fMRI on one clock."
+      }
+    ],
+    "terms": [
+      [
+        "Sampling rate",
+        "",
+        "How many voltages are stored per second.",
+        "5,000 Hz in gradCPT"
+      ],
+      [
+        "Microvolt",
+        "",
+        "One millionth of a volt.",
+        ""
+      ],
+      [
+        "Marker",
+        "",
+        "A time stamp written into the EEG file, here one per fMRI image.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "chop",
+    "title": "1-second pieces, every half second",
+    "steps": [
+      {
+        "screen": "The real trace with overlapping 1-second boxes; one box moves along, numbered.",
+        "say": "The long line of voltages is cut into pieces one second long. A new piece starts every half second, so the pieces overlap by half and every moment sits in two pieces. Each piece holds 5,000 voltages. Over 395.6 seconds that gives about 790 pieces. One second is long enough to tell rhythms one cycle per second apart, and short enough to follow changes. A piece every half second gives four EEG values for every two-second fMRI image."
+      }
+    ],
+    "terms": [
+      [
+        "Window",
+        "",
+        "One short piece of the signal analysed on its own.",
+        "1 s, every 0.5 s"
+      ],
+      [
+        "Overlap",
+        "",
+        "How much neighbouring pieces share.",
+        "50%"
+      ]
+    ]
+  },
+  {
+    "id": "fourier",
+    "title": "Split each second into its rhythms",
+    "steps": [
+      {
+        "screen": "One real 1-second piece on the left, three steady waves below it, and its real spectrum on the right.",
+        "say": "A one-second piece of EEG is a mix of rhythms, the way a chord is a mix of notes. The Fourier transform splits the chord into its notes. For every rate from 1 to 45 cycles per second it says how much of that rhythm the piece contains. On the right is what it gives for this real piece: 45 bars. The alpha range, 8 to 12 hertz, is highlighted."
+      },
+      {
+        "screen": "The Hann taper is drawn over the piece.",
+        "say": "Before the transform, each piece is faded smoothly to zero at its edges with a Hann taper, and its average is removed. Without the taper, the sharp cut at the ends of the piece would smear power into neighbouring rhythms."
+      },
+      {
+        "screen": "The formula appears.",
+        "say": "In one line: the strength at each rhythm is the squared size of the sum, over the piece, of taper times voltage times a wave at that rhythm. Each piece of 5,000 voltages becomes 45 numbers. This is the only place in the whole method where the Fourier transform is used; the fast algorithm that computes it is due to Cooley and Tukey."
+      }
+    ],
+    "terms": [
+      [
+        "Fourier transform",
+        "FOOR-ee-ay",
+        "Splits a stretch of signal into how much of each rhythm it contains.",
+        ""
+      ],
+      [
+        "Spectrum",
+        "",
+        "The list of rhythm strengths for one piece.",
+        "1 to 45 Hz"
+      ],
+      [
+        "Hann taper",
+        "han",
+        "A smooth fade to zero at both ends of a piece.",
+        ""
+      ],
+      [
+        "Hz",
+        "hertz",
+        "Cycles per second.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "bands",
+    "title": "Neighbouring rhythms added into ten bands",
+    "steps": [
+      {
+        "screen": "NeuroBOLT's average spectrum at Pz, split into ten coloured bands of equal area; the first tidying step.",
+        "say": "Forty-five numbers per half second is more detail than the slow fMRI can use, so neighbouring rhythms are added together into ten bands. The edges, from 1 to 2 hertz up to 29 to 45 hertz, are the same for every person and every dataset. Where they come from is explained on slide 11."
+      },
+      {
+        "screen": "Log, cap and rescale are explained.",
+        "say": "Then three tidying steps. The logarithm, because rhythm strength spans a thousandfold and a doubling should count the same at any level. A cap at four robust standard deviations, so one leftover artefact cannot dominate. And rescaling within the recording to an average of zero and a spread of one, so different people, caps and amplifiers can be compared."
+      }
+    ],
+    "terms": [
+      [
+        "Logarithm",
+        "",
+        "A scale on which equal ratios are equal steps.",
+        ""
+      ],
+      [
+        "Robust standard deviation",
+        "",
+        "A measure of spread based on the median, which outliers barely move.",
+        "cap at 4"
+      ],
+      [
+        "Standardise",
+        "",
+        "Shift and scale a series to mean 0 and spread 1.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "band-table",
+    "title": "Rows of ten numbers",
+    "steps": [
+      {
+        "screen": "The real ten-band table for this person, drawn as colour across the whole recording.",
+        "say": "This is the result of steps two to four for this person: one column every half second, ten rows for the ten bands. Warm means that band is stronger than usual for this person at that moment, cool means weaker. About two million voltages have become about eight thousand numbers, and every later step works with this table."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "clock",
+    "title": "Fast rows, slow images, one clock",
+    "steps": [
+      {
+        "screen": "A 42-second stretch of the timeline: EEG rows every half second above, fMRI images every two seconds below, placed by the real markers.",
+        "say": "Now the two recordings meet. Above, an EEG row every half second. Below, an fMRI image every two seconds. The images are placed using this person's real TR markers, so both sit on the EEG's own clock."
+      },
+      {
+        "screen": "One image is highlighted, with the four EEG rows inside it and a look-back box 8 seconds earlier.",
+        "say": "Each image is stamped at its middle: the marker plus one second. The four EEG rows inside that image's two seconds are the EEG at the same moment. The box shows the EEG eight seconds earlier: the average of the rows inside a window one image long."
+      },
+      {
+        "screen": "The look-back box sweeps from 0 to 30 seconds.",
+        "say": "For every image, the EEG index is read 0, 2, 4 and so on up to 30 seconds earlier: sixteen numbers per image. Across the whole recording, the fMRI is regressed on those sixteen at once. The look-back that matches best is the delay."
+      }
+    ],
+    "terms": [
+      [
+        "TR",
+        "T-R",
+        "Repetition time: the time from one fMRI image to the next.",
+        "2.0 s in gradCPT, 2.1 s elsewhere"
+      ],
+      [
+        "Look-back",
+        "",
+        "How many seconds before an image the EEG is read.",
+        "0 to 30 s in 2 s steps"
+      ]
+    ]
+  },
+  {
+    "id": "delay",
+    "title": "The best look-back is the delay",
+    "steps": [
+      {
+        "screen": "Rise, peak and fall for every dataset, beside the textbook curve.",
+        "say": "This is what comes out after averaging everyone in each dataset. Each row reads left to right: when the whole-brain fMRI starts to rise after an EEG change, when it is half way up, its peak, when it has fallen to half, when it is back to zero, and how far it dips afterwards."
+      },
+      {
+        "screen": "A reading note appears.",
+        "say": "Both eyes-closed datasets peak at 8 seconds, three seconds after the textbook curve. Eyes open shows no clear response, and NatView's row rests on very weak tracking."
+      }
+    ],
+    "terms": [
+      [
+        "Dip",
+        "",
+        "How far the response falls below its starting level after the peak, as a share of the peak.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "p-learned",
+    "title": "Learned from NeuroBOLT",
+    "steps": [
+      {
+        "screen": "Divider.",
+        "say": "Part two: what was learned from NeuroBOLT, and how."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "learned-overview",
+    "title": "One dataset to learn from, others to test on",
+    "steps": [
+      {
+        "screen": "The NeuroBOLT dataset on the left; the five things learned from it on the right.",
+        "say": "NeuroBOLT is 22 people and 29 scans of eyes-closed rest with EEG and fMRI recorded together, each scan 1,207.5 seconds long. It was published with a deep-network study that synthesises fMRI from EEG. Here it is used to fix every setting once, before any other dataset is looked at. Five things were learned from it: where to cut the bands, the recipe for the fMRI targets, the 240-weight fingerprint, the ten weights used for timing, and the first evidence. Learning on one dataset and testing on others matters because a number fitted and tested on the same data flatters itself."
+      }
+    ],
+    "terms": [
+      [
+        "Training data",
+        "",
+        "The data a model's numbers are fitted on.",
+        "NeuroBOLT"
+      ],
+      [
+        "Test data",
+        "",
+        "Data the model has never seen, used to judge it.",
+        "gradCPT, NatView"
+      ]
+    ]
+  },
+  {
+    "id": "learned-bands",
+    "title": "Ten bands of equal area",
+    "steps": [
+      {
+        "screen": "NeuroBOLT's real average spectrum with the ten equal-area slices, and the four-part explanation.",
+        "say": "First, the band edges. For each scan the log power at Pz is averaged over time, and the 29 scans are averaged. The area between this curve and its lowest point is cut into ten equal slices; each slice is one band. That gives 1 to 2, 3 to 5, 6 to 7, 8 to 9, 10 to 12, 13 to 14, 15 to 18, 19 to 22, 23 to 28 and 29 to 45 hertz. Bands come out narrow where the spectrum is rich and wide where it is flat. This equal-area rule is the one used in the EEG fingerprint method of Meir-Hasson and colleagues."
+      }
+    ],
+    "terms": [
+      [
+        "Equal-area split",
+        "",
+        "Cutting a curve so each piece holds the same share of the area under it.",
+        "ten pieces"
+      ]
+    ]
+  },
+  {
+    "id": "learned-targets",
+    "title": "The fMRI target recipe",
+    "steps": [
+      {
+        "screen": "A glass brain and five rows on how the targets are made.",
+        "say": "Second, the targets. NeuroBOLT's region signals were cut with the DiFuMo atlas: 64 soft, overlapping regions learned from a large collection of fMRI data. Four targets are used: the whole-brain signal, which is primary, then posterior cingulate, visual cortex and auditory cortex. NeuroBOLT's whole-brain signal is the average of every voxel inside a brain mask with the six head-motion values regressed out. gradCPT and NatView are extracted the same way, with the same atlas, motion regressed out and a low-pass below 0.15 hertz. If the targets were made differently in each dataset, a difference in results could be a difference in recipe rather than in brains."
+      }
+    ],
+    "terms": [
+      [
+        "Atlas",
+        "",
+        "A map dividing the brain into named regions.",
+        "DiFuMo, 64 regions"
+      ],
+      [
+        "Regress out",
+        "",
+        "Remove the part of a signal that a nuisance signal can explain.",
+        ""
+      ],
+      [
+        "Low-pass",
+        "",
+        "Keep only slow changes.",
+        "below 0.15 Hz"
+      ]
+    ]
+  },
+  {
+    "id": "learned-fingerprint",
+    "title": "The 240-weight fingerprint",
+    "steps": [
+      {
+        "screen": "The model in words, its results on the left, the real frozen weights as a heat map on the right.",
+        "say": "Third, the full fingerprint: one weight for each of 10 bands at each of 24 half-second steps, the 12 seconds before an image, 240 weights in all. It was fitted by ridge regression, with the penalty chosen inside the training data only, then frozen. Within a scan it predicts held-out time at 0.44 for the whole brain. On people it has not seen, 0.36. Frozen and moved to gradCPT, 0.22."
+      },
+      {
+        "screen": "A note: not used for the timing.",
+        "say": "It is not used to measure the delay. With 240 free weights it can bend itself to fit any delay, so the timing uses the simpler index on the next slide."
+      }
+    ],
+    "terms": [
+      [
+        "Ridge regression",
+        "",
+        "A weighted sum fitted to data, with a penalty that keeps the weights small.",
+        ""
+      ],
+      [
+        "Frozen",
+        "",
+        "Fitted once and never refitted on test data.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "learned-weights",
+    "title": "Ten weights make one EEG index",
+    "steps": [
+      {
+        "screen": "How the ten weights were fitted, and the real weights as bars.",
+        "say": "Fourth, the ten weights used for timing. Each band's series is passed through the textbook blood curve, which peaks at 5 seconds. Least squares then finds the ten weights that best turn those smeared bands into the whole-brain fMRI, over all 22 people. A NeuroBOLT person is always timed with weights fitted without them, and the other datasets use the weights from all 22 unchanged. The index is then the plain weighted sum of the bands every half second, with no smearing, and the delay is measured from it."
+      },
+      {
+        "screen": "What the weights mean, and the caution.",
+        "say": "More power at 3 to 5 hertz and at 29 to 45 hertz goes with a higher whole-brain signal later; more at 15 to 22 hertz with a lower one. Because the curve used to fit them peaks at 5 seconds, if anything it pulls the measured delay toward 5 seconds, not toward 8."
+      }
+    ],
+    "terms": [
+      [
+        "Least squares",
+        "",
+        "Choosing weights that make the squared prediction errors as small as possible.",
+        ""
+      ],
+      [
+        "Textbook blood curve",
+        "",
+        "SPM's standard response, peaking at 5 s.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "learned-evidence",
+    "title": "What NeuroBOLT showed on its own",
+    "steps": [
+      {
+        "screen": "NeuroBOLT's own timing in five numbers; what it showed and what it could not give.",
+        "say": "Fifth, the first evidence. In NeuroBOLT the whole-brain fMRI starts to rise 2.8 seconds after an EEG change, is half way up at 4.2, peaks at 8.0, is half way down at 10.9 and back to zero at 14.7. The simple index tracks the fMRI at 0.22 on average, positive in 19 of 22 people. Per person, the best peak is typically 7.2 seconds. What NeuroBOLT could not give: it ships no head-motion values and no white matter signal, so cleaning inside it is partial. And it is one laboratory with eyes closed only, which is why every setting learned here is tested unchanged elsewhere."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "one-line",
+    "title": "Voltage in, delay out",
+    "steps": [
+      {
+        "screen": "The six stages in a row, and one summary sentence.",
+        "say": "The whole path in one line. Voltages at Pz, cut into one-second pieces, each split by the Fourier transform into rhythm strengths, added into ten bands, weighted into one index with NeuroBOLT's ten weights, and read back from each fMRI image at delays of 0 to 30 seconds. Averaged over people, the weights rise to a peak eight seconds after the EEG changes."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "references",
+    "title": "Sources",
+    "steps": [
+      {
+        "screen": "The reference list.",
+        "say": "Every source here was checked against its DOI on Crossref; the NeuroBOLT preprint against arXiv."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "end",
+    "title": "Thank you",
+    "steps": [
+      {
+        "screen": "Closing slide.",
+        "say": "Thank you. I am happy to take questions."
+      }
+    ],
+    "terms": []
+  }
+]

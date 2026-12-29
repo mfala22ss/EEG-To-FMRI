@@ -1,0 +1,13 @@
+dataset,target,people,"r, as recorded","r, head motion removed","r, plus white matter and fluid","r, plus heartbeat",p as recorded,p after cleaning,positive after cleaning,p of the change
+"gradCPT, eyes closed rest",Posterior cingulate (default mode hub),23,0.088,0.063,0.009,-0.008,0.001,0.6683,10,0.0017
+"gradCPT, eyes closed rest",Whole-brain signal,23,0.223,0.176,0.132,0.128,0.001,0.001,19,0.0112
+"gradCPT, eyes closed rest",Visual cortex (calcarine),23,0.205,0.189,0.17,0.147,0.001,0.001,16,0.0002
+"gradCPT, eyes closed rest",Auditory cortex (Heschl's gyrus),23,0.272,0.254,0.237,0.224,0.001,0.001,20,0.0179
+"gradCPT, eyes open rest",Posterior cingulate (default mode hub),24,0.023,0.012,-0.026,-0.034,0.1279,0.9361,8,0.0457
+"gradCPT, eyes open rest",Whole-brain signal,24,0.069,0.048,0.005,-0.004,0.001,0.6054,10,0.0491
+"gradCPT, eyes open rest",Visual cortex (calcarine),24,0.102,0.082,0.054,0.035,0.001,0.05,14,0.0048
+"gradCPT, eyes open rest",Auditory cortex (Heschl's gyrus),24,0.145,0.132,0.114,0.098,0.001,0.001,19,0.0457
+"gradCPT, flickering checkerboard",Posterior cingulate (default mode hub),25,0.057,0.061,0.021,-0.009,0.007,0.6553,11,0.0255
+"gradCPT, flickering checkerboard",Whole-brain signal,25,0.141,0.117,0.083,0.047,0.001,0.009,17,0.0236
+"gradCPT, flickering checkerboard",Visual cortex (calcarine),25,0.156,0.157,0.144,0.15,0.001,0.001,20,1.0
+"gradCPT, flickering checkerboard",Auditory cortex (Heschl's gyrus),25,0.196,0.181,0.153,0.131,0.001,0.001,20,0.0115

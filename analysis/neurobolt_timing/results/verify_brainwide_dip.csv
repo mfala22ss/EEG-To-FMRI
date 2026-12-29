@@ -1,0 +1,10 @@
+check,name,pass,detail
+1,reproduce,True,10-12 Hz whole-brain curve vs lag_response.csv: max difference 0.0000
+2,people,True,"composite r at 8.4-10.5 s: mean -0.264, 21/22 people negative, sign test p 5.5e-06; t(21) = -7.80, p 1.2e-07"
+3,chance-timing,True,"real -0.264; phase-randomised EEG: mean +0.000, 1st percentile -0.029; p 0.000999"
+4,chance-people,True,real -0.264; other people's fMRI: mean +0.003 over 798 pairs; p 0.000999
+5,drop-start,True,"mean -0.266, 21/22 negative, p 5.5e-06"
+6,slow-drift,True,"mean -0.273, 20/22 negative, p 6.1e-05"
+7,split-half,True,"odd IDs -0.216 (n 11), even IDs -0.312 (n 11)"
+8,electrode,True,P3 -0.261 (21/22 neg); P4 -0.259 (21/22 neg); POz -0.259 (21/22 neg)
+9,trough,True,most negative mean r at 10.5 s (-0.272)

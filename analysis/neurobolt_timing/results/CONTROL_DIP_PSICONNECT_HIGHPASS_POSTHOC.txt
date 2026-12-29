@@ -1,0 +1,6 @@
+NEGATIVE CONTROL, PsiConnect (EEG and fMRI recorded on separate occasions)  [POST HOC: both high-passed at 0.01 Hz]
+62 people (skipped 3: sub-PC001 (sub-PC001 has no usable baseline rest segment); sub-PC202 (sub-PC202 has no usable baseline rest segment); sub-PC203 (sub-PC203 has no usable baseline rest segment))
+composite 10-12/15-18/19-22 Hz at Pz vs fMRIPrep global signal, delays 8.2 to 10.9 s; images per person: median 328
+mean r -0.069 (SD 0.100); 46/62 negative; t(61) = -5.41, p 1.1e-06
+for comparison, the same measure with simultaneous recordings: NeuroBOLT -0.264 (21/22), Gallego-Rudolf -0.113 (13/14)
+RULE (p > 0.05 and |mean| < 0.05): FAIL

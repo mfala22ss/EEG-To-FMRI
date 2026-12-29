@@ -1,0 +1,13 @@
+PsiConnect negative control: diagnosis (post hoc, 4 October 2026)
+Pre-set control (no trimming, no filtering): mean r +0.035, 25/62 negative, p 0.048 -> FAIL by the pre-set rule (p > 0.05, |mean| < 0.05).
+Cause: start-of-recording effects line up even without a shared clock.
+  fMRIPrep global signal, first 5 volumes (z): +3.46 +2.51 +2.01 +1.69 +1.55 (magnetisation settling; 2 volumes flagged non-steady-state)
+  EEG composite, first 5 bins (z):             -1.26 -1.04 -0.58 -0.06 +0.15 (alpha/beta building after eye closure)
+  Other-person pairing gives the same small positive value (+0.045 over 3782 pairs), so it is generic, not person-specific.
+  High-pass filtering without trimming spreads the start edges: -0.069, 46/62, p 1e-06 (spurious).
+Strict cleaning (drop first 30 s, then high-pass 0.01 Hz): PsiConnect -0.001, 29/62, p 0.89 -> the expected zero.
+Same strict cleaning on the simultaneous datasets:
+  NeuroBOLT       -0.274, 21/22, p 3e-07 (drop 60 s: -0.275); other-person pairs +0.002 (798)
+  Gallego-Rudolf  -0.126, 11/14, p 0.0024
+Conclusion: the brain-wide dip survives the strict cleaning unchanged; the PsiConnect failure was a start-of-recording
+artefact of the control design, now removed. Future runs should drop the first 30 s and high-pass by default.

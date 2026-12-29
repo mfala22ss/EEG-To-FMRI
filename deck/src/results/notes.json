@@ -1,0 +1,626 @@
+[
+  {
+    "id": "title",
+    "title": "EEG to fMRI: what was run, and what it showed",
+    "steps": [
+      {
+        "screen": "Title and the six parts of the presentation.",
+        "say": "This is the second presentation. The first introduced the question; this one reports everything that has been run so far and what each analysis produced, as the work stood on 2 October 2026. I will go through the data and programs, the method step by step, the results on whether EEG tracks fMRI, the results on the delay in seconds, what holds against the criteria I set in advance, and the references."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "rules",
+    "title": "The question and the rules",
+    "steps": [
+      {
+        "screen": "The question restated, and four rules.",
+        "say": "The question again: does the fMRI signal follow the EEG signal with a delay of several seconds and a different response, and can it be predicted from the EEG in people and datasets the model has never seen? Four rules governed every test. One primary test: the whole-brain signal after all cleaning, in each dataset. Designs were fixed before results were seen. Chance was measured by sliding the data apart in time. And no single-person score, and no best-of-several-shifts score, is reported as evidence."
+      }
+    ],
+    "terms": [
+      [
+        "Primary test",
+        "",
+        "The one comparison chosen in advance to answer the question. Everything else is secondary.",
+        ""
+      ],
+      [
+        "Whole-brain signal",
+        "",
+        "The fMRI signal averaged over the whole brain.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "p-data",
+    "title": "Part 1: data and programs",
+    "steps": [
+      {
+        "screen": "Divider.",
+        "say": "Part one: where the data came from, and what the analysis ran on."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "databases",
+    "title": "Four open databases",
+    "steps": [
+      {
+        "screen": "A table of the four databases: source, people, recording, condition, how each arrived cleaned, what it was used for.",
+        "say": "Four open databases. NeuroBOLT, from Hugging Face: 22 people and 29 scans of 1,207.5 seconds with eyes closed. Its fMRI arrives with head motion already removed, and it provides no motion values and no white matter signal, which limits how far I can clean it. gradCPT, from OpenNeuro: 28 people with three runs of 380 seconds each, eyes closed, eyes open and a flickering checkerboard. Here I built the motion, white matter, fluid and heartbeat signals myself. NatView: 22 people and 40 rest recordings of 604.8 seconds; its regions arrive already cleaned and its EEG has stretches cut out, which I come back to. PsiConnect: EEG and fMRI on separate occasions, so it serves as the control that should score zero."
+      },
+      {
+        "screen": "Three further open datasets that were found but not used.",
+        "say": "Three more datasets recorded together at rest are open but not yet used. The largest, with 33 people at rest and asleep, is raw only and 312.9 gigabytes, which does not fit on the disk I have."
+      }
+    ],
+    "terms": [
+      [
+        "OpenNeuro",
+        "",
+        "A public archive for brain imaging data. Datasets carry numbers such as ds006040.",
+        ""
+      ],
+      [
+        "Multi-echo fMRI",
+        "",
+        "fMRI that reads the signal at several echo times per image, which helps separate noise.",
+        ""
+      ],
+      [
+        "Raw data",
+        "",
+        "Data as it came off the scanner and amplifier, before any cleaning.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "programs",
+    "title": "MATLAB and SPM",
+    "steps": [
+      {
+        "screen": "Two panels: MATLAB and SPM, with versions.",
+        "say": "Every analysis in this work was run from MATLAB, release R2026a. SPM, version 25, prepared the fMRI where needed, supplies the textbook blood response curve, and fitted the spectral DCMs."
+      }
+    ],
+    "terms": [
+      [
+        "SPM",
+        "S-P-M",
+        "Statistical Parametric Mapping: free software for analysing brain images.",
+        "25.01.02"
+      ],
+      [
+        "DCM",
+        "D-C-M",
+        "Dynamic causal modelling: a model of how brain regions influence each other.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "code",
+    "title": "What was run, in order",
+    "steps": [
+      {
+        "screen": "Seven stages, each with its scripts: get the data, prepare, body signals, model, test, timing, report.",
+        "say": "The code has seven stages, each a small script. Download the data. Prepare each recording into band power at Pz and region signals on one clock. Build the body signals. Fit the model and freeze it. Test it: apply the frozen model, clean, and run the chance check. Time the response. And report."
+      },
+      {
+        "screen": "A note on the outputs.",
+        "say": "Every run writes a report in plain words beside its table of numbers and one figure, so each result can be read without the code."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "p-method",
+    "title": "Part 2: the method",
+    "steps": [
+      {
+        "screen": "Divider.",
+        "say": "Part two: the method, step by step."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "features",
+    "title": "Band power at one electrode",
+    "steps": [
+      {
+        "screen": "The head with Pz highlighted, four processing steps and the ten bands.",
+        "say": "Step one turns the EEG into ten numbers every half second. One electrode, Pz. Windows one second long with a Hann taper, moved every half second. Power averaged in ten bands from 1 to 45 hertz; the bands are the ones on screen. Then the logarithm, clipping of extreme values, and standardising within each recording. This follows the EEG fingerprint method of Meir-Hasson and colleagues."
+      }
+    ],
+    "terms": [
+      [
+        "Hann taper",
+        "han",
+        "A smooth weighting of each window that fades its edges to zero.",
+        ""
+      ],
+      [
+        "Band power",
+        "",
+        "How strong one rhythm is over a short window.",
+        ""
+      ],
+      [
+        "Standardise",
+        "",
+        "Subtract the mean and divide by the spread.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "model",
+    "title": "240 weights per target",
+    "steps": [
+      {
+        "screen": "The equation and five facts about the model.",
+        "say": "Step two is the model. The estimate at each fMRI image is a weighted sum of band power over the preceding 12 seconds: 24 half-second delays times 10 bands, 240 weights. The weights are fitted by ridge regression on NeuroBOLT, with the penalty strength chosen inside the training data only. There are four targets: the whole-brain signal, which is primary, and posterior cingulate, calcarine and Heschl's gyrus. Each fMRI target is detrended and low-passed at 0.15 hertz. The fitted weights are saved once and never refitted on test data."
+      },
+      {
+        "screen": "A heat map of the fitted weights: bands down the side, seconds before the image along the bottom.",
+        "say": "These are the fitted weights for the whole-brain signal, measured, not a drawing. Each column is a delay before the image, each row a band. Warm colours mean more power goes with a higher signal, cool colours with a lower one. This is a weighting pattern, not a blood curve: its sign and scale are not individually meaningful."
+      }
+    ],
+    "terms": [
+      [
+        "Ridge regression",
+        "",
+        "A weighted sum fitted to data with a penalty that keeps the weights small.",
+        ""
+      ],
+      [
+        "Low-pass",
+        "",
+        "A filter that keeps slow changes and removes fast ones.",
+        "0.15 Hz"
+      ],
+      [
+        "Calcarine",
+        "KAL-ka-rine",
+        "Primary visual cortex.",
+        ""
+      ],
+      [
+        "Heschl's gyrus",
+        "HESH-ulz JY-rus",
+        "Primary auditory cortex.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "cleaning",
+    "title": "Body signals removed from both sides",
+    "steps": [
+      {
+        "screen": "Three groups of body signals: head motion, white matter and fluid, heartbeat.",
+        "say": "Step three is cleaning. Three groups of body signals. Head motion: six movement values and their rates of change. White matter and cerebrospinal fluid: their mean signals, which carry no neural activity of interest. And heartbeat: position in the cardiac cycle and heart rate at four delays."
+      },
+      {
+        "screen": "Four rules for how the cleaning is done.",
+        "say": "Each body signal is filtered exactly like the fMRI targets, and then fitted out of both the EEG estimate and the measured fMRI. That makes the score a partial correlation: what the two share once the body signals are gone. Heartbeat is used only when the beat detection is plausible; people without every step are left out and named in the report."
+      }
+    ],
+    "terms": [
+      [
+        "Partial correlation",
+        "",
+        "A correlation after other signals have been fitted out of both series.",
+        ""
+      ],
+      [
+        "Cerebrospinal fluid",
+        "",
+        "The fluid around and inside the brain.",
+        ""
+      ],
+      [
+        "Cardiac cycle",
+        "",
+        "One heartbeat, from one beat to the next.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "chance",
+    "title": "Slide the fMRI away and score again",
+    "steps": [
+      {
+        "screen": "One person's prediction held still while their measured fMRI is slid past it; each shift adds a dot to a plot of chance scores.",
+        "say": "Step four is the chance check. Two slow signals correlate by accident, so a raw correlation means little. The measured fMRI is slid round against the estimate by at least 60 seconds and scored again, a thousand times. On screen is the real series from one gradCPT person: the estimate stays still, the measured signal slides, and each shift drops a dot. The orange line is the unshifted score. This shows the procedure only. One person is never evidence; the test is on the group mean."
+      }
+    ],
+    "terms": [
+      [
+        "Time-shift surrogate",
+        "",
+        "A copy of a series moved in time, used to measure what chance alone produces.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "clock",
+    "title": "NatView: rebuilding the clock",
+    "steps": [
+      {
+        "screen": "The problem, and a chart of every recording: where the fMRI run sits on the EEG clock.",
+        "say": "Step five applies to NatView only, and it took the most work. The authors cut bad stretches out of the cleaned EEG. The lengths recorded for those cuts are wrong by up to 1.7 seconds, so adding them up puts the fMRI in the wrong place. For a study of delays, that is fatal."
+      },
+      {
+        "screen": "The fix: two marker trains.",
+        "say": "The fix uses two trains of markers that run through every file: one every 2.1 seconds and one every 1.0 second. They coincide once every 21 seconds, like a vernier scale. A piece of EEG is trusted only if it fits both trains within 0.03 seconds."
+      },
+      {
+        "screen": "The result in numbers.",
+        "say": "That places 32 of 40 recordings on the fMRI clock, with a marker error of 0.020 seconds at the median and 0.030 at worst. Twenty-five recordings from 18 people have at least 120 usable images. The chart shows each recording: the thick bar is the fMRI run, the thin line is the EEG that could be placed."
+      }
+    ],
+    "terms": [
+      [
+        "Marker",
+        "",
+        "A time stamp written into the EEG file by the scanner or the stimulus computer.",
+        ""
+      ],
+      [
+        "Vernier",
+        "VER-nee-er",
+        "Two scales with slightly different spacing that line up only at certain points, which fixes position precisely.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "p-tracking",
+    "title": "Part 3: does EEG track fMRI?",
+    "steps": [
+      {
+        "screen": "Divider.",
+        "say": "Part three: the results on tracking."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "first-stage",
+    "title": "Seven first experiments",
+    "steps": [
+      {
+        "screen": "A table of seven experiments with their scores and a one-line reading.",
+        "say": "The first seven experiments, in the order they were run. The first, a comparison of connectivity models, was left unfinished. The next two used PsiConnect, where EEG and fMRI were recorded apart, and found nothing. That is what pushed the work to simultaneous data. On NeuroBOLT the fingerprint tracked the fMRI within each scan, and for posterior cingulate it beat two simpler baselines. One shared model then carried over to people left out, and the frozen model carried over to a second dataset, gradCPT, at about 0.22 for the whole-brain signal. Finally the same model scored 0.22 on recordings made together and 0.01 on recordings made apart. All seven were scored as recorded, before cleaning."
+      }
+    ],
+    "terms": [
+      [
+        "Null",
+        "",
+        "A test that found no effect.",
+        ""
+      ],
+      [
+        "Baseline",
+        "",
+        "A simpler method that a new method has to beat.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "together-apart",
+    "title": "Together it tracks. Apart it does not.",
+    "steps": [
+      {
+        "screen": "Bars for four targets, recorded together.",
+        "say": "The same frozen model and the same scoring, on 28 people recorded together. Whole-brain 0.22, auditory cortex 0.30, visual cortex 0.17, posterior cingulate 0.07."
+      },
+      {
+        "screen": "The recorded-apart bars appear, all close to zero, with the reading on the right.",
+        "say": "And on 28 people whose EEG and fMRI were recorded on separate occasions: all close to zero. If the score came from slow signals merely resembling each other, it would show up here too. It does not. The one exception is posterior cingulate, where the difference between together and apart is not reliable."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "survives",
+    "title": "What survives cleaning",
+    "steps": [
+      {
+        "screen": "Two panels, both eyes closed: NeuroBOLT and gradCPT, as recorded against cleaned.",
+        "say": "Now the body signals are removed from both sides. Eyes closed, NeuroBOLT: the whole-brain score moves from 0.36 to 0.33. gradCPT: from 0.22 to 0.13, still clearly above chance. So the primary test passes in both. But in gradCPT, posterior cingulate falls to zero. The link is brain-wide, not a signature of the default mode network."
+      },
+      {
+        "screen": "Two more panels: gradCPT eyes open and checkerboard, and the summary line.",
+        "say": "With eyes open the whole-brain link is gone after cleaning. I read that with caution: the model was fitted on eyes-closed EEG, so the drop may reflect a change of input and not a loss of coupling. During the checkerboard the visual score holds at 0.15, but that is a shared cause: the flicker drives both the EEG band and the visual cortex."
+      }
+    ],
+    "terms": [
+      [
+        "Default mode network",
+        "",
+        "The set of regions most active at rest, with posterior cingulate as a hub.",
+        ""
+      ],
+      [
+        "Shared cause",
+        "",
+        "Something that drives both signals, so they correlate without one following the other.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "models",
+    "title": "How much model does it take?",
+    "steps": [
+      {
+        "screen": "A table of five models from simplest to largest, with four score columns.",
+        "say": "How much model is needed? Five models, from hand-set weights on five bands with a textbook blood curve, up to the trained model with 240 free weights. As recorded, the large model leads: 0.225 on gradCPT against 0.16 to 0.18."
+      },
+      {
+        "screen": "Two readings appear below the table.",
+        "say": "After cleaning the order changes. Ten fitted band weights passed through a textbook curve score 0.22, while the 240-weight model falls to 0.13 on all 28, or from 0.23 to 0.15 on the 23 people with every cleaning step. The differences between models are not reliable, so the fair statement is that the simple model does as well. The fitted weights say: more slow and very fast power goes with a higher whole-brain signal, more alpha and beta with a lower one."
+      }
+    ],
+    "terms": [
+      [
+        "Paired test",
+        "",
+        "A comparison of two methods on the same people, person by person.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "example",
+    "title": "One recording, second by second",
+    "steps": [
+      {
+        "screen": "One person's measured whole-brain fMRI and the estimate from their EEG, drawn over five minutes.",
+        "say": "This is what it looks like for one person: the measured whole-brain signal in orange and the estimate from the EEG in cyan. This is an above-average person, chosen so the result is visible. The group mean is 0.22 and people range from slightly negative to 0.54. I show it with a warning. During this work one prediction scored up to 0.30 against other people's fMRI, and 0.46 when the best of 31 shifts was picked. A single trace settles nothing."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "p-timing",
+    "title": "Part 4: the delay, in seconds",
+    "steps": [
+      {
+        "screen": "Divider.",
+        "say": "Part four: timing."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "per-person",
+    "title": "Most people peak later than 5 seconds",
+    "steps": [
+      {
+        "screen": "One dot per person at their best-fitting peak, for gradCPT and NeuroBOLT, with the textbook 5 s marked.",
+        "say": "The first way to time the response: keep the textbook curve but move its peak, and ask which peak fits each person best. Each dot is one person with a clear response. In gradCPT the typical best peak is 8.0 seconds; in NeuroBOLT 7.2. Almost everyone sits to the right of the textbook 5 seconds."
+      },
+      {
+        "screen": "A caution card.",
+        "say": "Read with care: each peak is picked from that person's own data, so this describes people; it does not test anything. Only 11 of 28 and 14 of 22 people show a clear response at all, and with eyes open only 3 of 28."
+      }
+    ],
+    "terms": [
+      [
+        "Middle half",
+        "",
+        "The range that holds the central 50% of people.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "all-datasets",
+    "title": "Rise and fall after an EEG change",
+    "steps": [
+      {
+        "screen": "One row per dataset: when the response starts, is half way up, peaks, is half way down, returns to zero, and dips.",
+        "say": "The second way assumes no shape. One weight is fitted for each delay from 0 to 30 seconds. The top row is the textbook curve for comparison. NeuroBOLT: the rise starts at 2.8 seconds, peaks at 8.0, has fallen to half by 10.9, is back to zero at 14.7, and then dips to 49 percent of the rise. gradCPT eyes closed: starts at 3.5, peaks at 8.0, half by 11.5, zero at 14.5, dip 45 percent. Eyes open: no clear response, so no times."
+      },
+      {
+        "screen": "The summary line.",
+        "say": "Two independent eyes-closed datasets agree on a peak at 8 seconds, three seconds later than the textbook, followed by a dip almost half the size of the rise. NatView peaks at 10 seconds, but EEG and fMRI barely track there, r of 0.03, so I treat that row as weak."
+      }
+    ],
+    "terms": [
+      [
+        "Half way up",
+        "",
+        "The time at which the response reaches half its peak height.",
+        ""
+      ],
+      [
+        "Dip",
+        "",
+        "How far the response falls below its starting level after the peak, as a share of the rise.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "beside-others",
+    "title": "Our 8 seconds among published lags",
+    "steps": [
+      {
+        "screen": "Published lags from earlier studies on one axis from 0 to 12 seconds.",
+        "say": "How does our delay compare with what others found? On one axis: thalamic correlations at about 2.5 seconds in Feige's study, the 4.4-second rise-time constant of the first human BOLD signals, the textbook peak at 5 seconds, a peak near 6 seconds in monkey visual cortex, 6 to 8 seconds for gamma activity against the whole-brain signal in resting monkeys, and about 8 seconds for alpha against deoxygenated haemoglobin in resting humans."
+      },
+      {
+        "screen": "Our three datasets are added in colour, with an analysis note.",
+        "say": "Now ours: 8 seconds in NeuroBOLT and in gradCPT, and 10 seconds in NatView, which I show faded because the tracking there is near zero. Our 8 seconds sits with the studies that measured spontaneous rhythms at rest, not with the 5-second textbook peak. That is my reading, and a limited one: the quantities are different, so this is agreement in range, not proof of a shared mechanism."
+      }
+    ],
+    "terms": [
+      [
+        "Lag",
+        "",
+        "The time by which one signal trails the other.",
+        "seconds"
+      ]
+    ]
+  },
+  {
+    "id": "other-clocks",
+    "title": "Two checks that do not use the EEG",
+    "steps": [
+      {
+        "screen": "Left: peak times from fitted resting-state models. Right: block timing in visual cortex during the checkerboard.",
+        "say": "Is the extra delay in the blood vessels? Two checks without the EEG. On the left, the blood response stored in fitted resting-state models, fMRI alone: the typical peak is 4.5 to 5.4 seconds in every group. On the right, the checkerboard: visual cortex is half way up 5.5 seconds after the start, against 5.3 for the textbook curve, and half way down 7.1 seconds after the stop, against 5.1."
+      },
+      {
+        "screen": "An analysis note under both panels.",
+        "say": "My reading, and it is an interpretation: the blood response itself looks ordinary. So the 8-second delay after an EEG change may not be slow blood flow. It may be a slow change of state, such as drifting alertness, which the EEG index registers first. One caution on the left panel: those models start from a textbook-like curve and are allowed to move only a little, so their agreement with 5 seconds is partly built in."
+      }
+    ],
+    "terms": [
+      [
+        "Spectral DCM",
+        "",
+        "A model of resting fMRI that estimates connections between regions and each region's blood response.",
+        ""
+      ],
+      [
+        "Block design",
+        "",
+        "A stimulus that is on for a stretch and off for a stretch, repeated.",
+        "35 s on, 15 s off"
+      ]
+    ]
+  },
+  {
+    "id": "p-holds",
+    "title": "Part 5: what holds",
+    "steps": [
+      {
+        "screen": "Divider.",
+        "say": "Part five: what holds, and how firmly."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "formal",
+    "title": "What the estimator is, proved",
+    "steps": [
+      {
+        "screen": "Six properties of the estimator, and what a proof does and does not settle.",
+        "say": "One separate check concerns the algebra, not the brain. The estimator was written as a mathematical object and its properties were proved by a machine-checked proof: inputs add, inputs scale, a delay in means the same delay out, only the last 12 seconds matter, the future never matters, and if the weights factor into a band profile and a time curve, the estimate is exactly one EEG index passed through one curve. The project's proof report records 21 of 21 declarations proved. What this settles is that the method is what I say it is. What it cannot settle is whether any set of weights predicts any brain."
+      }
+    ],
+    "terms": [
+      [
+        "Linear",
+        "",
+        "Inputs add and scale: the response to a sum is the sum of the responses.",
+        ""
+      ],
+      [
+        "Time invariant",
+        "",
+        "Shifting the input in time shifts the output by the same amount and changes nothing else.",
+        ""
+      ],
+      [
+        "Causal",
+        "",
+        "The output depends only on the present and the past.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "verdicts",
+    "title": "What holds, and how firmly",
+    "steps": [
+      {
+        "screen": "Four verdicts: delay, different response, prediction, control.",
+        "say": "Against the criteria set in advance. A delay: supported. The response peaks 8 seconds after the EEG change in both eyes-closed datasets. A different response: supported as a description. It is wider than the textbook curve, returns to zero only at about 14.5 seconds, dips by nearly half the rise, and its best peak varies from 4.5 to 11 seconds between people. Prediction: weak and narrow. Frozen weights do beat chance on a dataset they never saw after cleaning, but at an r of 0.13, about 2 percent of the variance; it is not specific to a region, it is gone with eyes open, and it is near zero on NatView. The control passed: recorded apart, everything scores about zero. In one sentence: at rest with eyes closed, a brain-wide part of the fMRI signal follows the EEG at Pz by about 8 seconds; the link is real, small, and not a general EEG to fMRI converter."
+      }
+    ],
+    "terms": [
+      [
+        "Variance explained",
+        "",
+        "The square of r: the share of one signal's ups and downs that the other accounts for.",
+        "0.13 squared is about 0.02"
+      ]
+    ]
+  },
+  {
+    "id": "limits",
+    "title": "What this does not show",
+    "steps": [
+      {
+        "screen": "Five limits.",
+        "say": "The limits. One electrode and one index: a late peak can be a slow change of state and not slow blood flow. One image every two seconds: nothing here is timed to better than about a second. The eyes-open drop is confounded. Per-person peaks describe; they do not test. And the people differ between runs, so run-to-run differences are not paired."
+      },
+      {
+        "screen": "What is still open.",
+        "say": "Still open. The strongest next test is the one that could fail: the frozen model, cleaned and chance-checked, on NatView. That script is written and has not been run. Beyond that: the sleep dataset, other electrodes, and a design with short spaced events, which these data do not contain."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "references",
+    "title": "References: methods and literature",
+    "steps": [
+      {
+        "screen": "The reference list.",
+        "say": "Every source was checked against its DOI on Crossref on 2 October 2026."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "software",
+    "title": "Data and software",
+    "steps": [
+      {
+        "screen": "Dataset references, then the software references.",
+        "say": "The datasets, each with its published description, and the software: SPM 25 and MATLAB."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "glossary",
+    "title": "Glossary",
+    "steps": [
+      {
+        "screen": "Twelve terms.",
+        "say": "This slide is for reference during questions."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "end",
+    "title": "Thank you",
+    "steps": [
+      {
+        "screen": "Closing slide.",
+        "say": "Thank you. I am happy to take questions."
+      }
+    ],
+    "terms": []
+  }
+]

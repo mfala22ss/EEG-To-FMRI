@@ -1,0 +1,7 @@
+CONFIRMATION ON GALLEGO-RUDOLF (untouched by the band choice): alpha/beta at Pz -> whole-brain BOLD later
+14 people; TR 2.0 s; NeuroBOLT band edges; composite 10-12, 15-18, 19-22 Hz
+mean curve: 0s -0.013  2s -0.020  4s -0.041  6s -0.067  8s -0.106  10s -0.120  12s -0.118  14s -0.112  16s -0.097  18s -0.069  20s -0.052
+summary (8 and 10 s): mean -0.113, 13/14 negative, sign test p 0.00092; t(13) = -3.79, p 0.0022
+trough at 10 s (-0.120)
+RULE (summary < 0, sign test p < 0.01): PASS
+per person: sub-001 -0.135, sub-006 -0.063, sub-007 -0.154, sub-009 -0.091, sub-010 -0.048, sub-011 -0.044, sub-012 +0.085, sub-013 -0.089, sub-014 -0.090, sub-015 -0.367, sub-016 -0.250, sub-017 -0.232, sub-018 -0.022, sub-020 -0.082

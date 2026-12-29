@@ -1,0 +1,1625 @@
+{
+ "10.1007/BF01797193": {
+  "authors": [
+   "Berger"
+  ],
+  "year": 1929,
+  "title": "Über das Elektrenkephalogramm des Menschen",
+  "journal": "Archiv für Psychiatrie und Nervenkrankheiten",
+  "volume": "87",
+  "page": "527-570",
+  "type": "journal-article"
+ },
+ "10.1093/brain/57.4.355": {
+  "authors": [
+   "ADRIAN",
+   "MATTHEWS"
+  ],
+  "year": 1934,
+  "title": "THE BERGER RHYTHM: POTENTIAL CHANGES FROM THE OCCIPITAL LOBES IN MAN",
+  "journal": "Brain",
+  "volume": "57",
+  "page": "355-385",
+  "type": "journal-article"
+ },
+ "10.1136/jnnp.74.1.9": {
+  "authors": [
+   "Haas"
+  ],
+  "year": 2003,
+  "title": "Hans Berger (1873-1941), Richard Caton (1842-1926), and electroencephalography",
+  "journal": "Journal of Neurology, Neurosurgery &amp; Psychiatry",
+  "volume": "74",
+  "page": "9-9",
+  "type": "journal-article"
+ },
+ "10.1038/nrn3241": {
+  "authors": [
+   "Buzsáki",
+   "Anastassiou",
+   "Koch"
+  ],
+  "year": 2012,
+  "title": "The origin of extracellular fields and currents — EEG, ECoG, LFP and spikes",
+  "journal": "Nature Reviews Neuroscience",
+  "volume": "13",
+  "page": "407-420",
+  "type": "journal-article"
+ },
+ "10.1016/j.tins.2017.02.004": {
+  "authors": [
+   "Cohen"
+  ],
+  "year": 2017,
+  "title": "Where Does EEG Come From and What Does It Mean?",
+  "journal": "Trends in Neurosciences",
+  "volume": "40",
+  "page": "208-218",
+  "type": "journal-article"
+ },
+ "10.1113/jphysiol.1890.sp000321": {
+  "authors": [
+   "Roy",
+   "Sherrington"
+  ],
+  "year": 1890,
+  "title": "On the Regulation of the Blood‐supply of the Brain",
+  "journal": "The Journal of Physiology",
+  "volume": "11",
+  "page": "85-158",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.22.4.210": {
+  "authors": [
+   "Pauling",
+   "Coryell"
+  ],
+  "year": 1936,
+  "title": "The Magnetic Properties and Structure of Hemoglobin, Oxyhemoglobin and Carbonmonoxyhemoglobin",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "22",
+  "page": "210-216",
+  "type": "journal-article"
+ },
+ "10.1038/242190a0": {
+  "authors": [
+   "LAUTERBUR"
+  ],
+  "year": 1973,
+  "title": "Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance",
+  "journal": "Nature",
+  "volume": "242",
+  "page": "190-191",
+  "type": "journal-article"
+ },
+ "10.1088/0022-3719/10/3/004": {
+  "authors": [
+   "Mansfield"
+  ],
+  "year": 1977,
+  "title": "Multi-planar image formation using NMR spin echoes",
+  "journal": "Journal of Physics C: Solid State Physics",
+  "volume": "10",
+  "page": "L55-L58",
+  "type": "journal-article"
+ },
+ "10.1016/0304-4165(82)90333-6": {
+  "authors": [
+   "Thulborn",
+   "Waterton",
+   "Matthews",
+   "Radda"
+  ],
+  "year": 1982,
+  "title": "Oxygenation dependence of the transverse relaxation time of water protons in whole blood at high field",
+  "journal": "Biochimica et Biophysica Acta (BBA) - General Subjects",
+  "volume": "714",
+  "page": "265-270",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.87.24.9868": {
+  "authors": [
+   "Ogawa",
+   "Lee",
+   "Kay",
+   "Tank"
+  ],
+  "year": 1990,
+  "title": "Brain magnetic resonance imaging with contrast dependent on blood oxygenation.",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "87",
+  "page": "9868-9872",
+  "type": "journal-article"
+ },
+ "10.1126/science.1948051": {
+  "authors": [
+   "Belliveau",
+   "Kennedy",
+   "McKinstry",
+   "Buchbinder",
+   "Weisskoff",
+   "Cohen",
+   "Vevea",
+   "Brady",
+   "Rosen"
+  ],
+  "year": 1991,
+  "title": "Functional Mapping of the Human Visual Cortex by Magnetic Resonance Imaging",
+  "journal": "Science",
+  "volume": "254",
+  "page": "716-719",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.89.12.5675": {
+  "authors": [
+   "Kwong",
+   "Belliveau",
+   "Chesler",
+   "Goldberg",
+   "Weisskoff",
+   "Poncelet",
+   "Kennedy",
+   "Hoppel",
+   "Cohen",
+   "Turner"
+  ],
+  "year": 1992,
+  "title": "Dynamic magnetic resonance imaging of human brain activity during primary sensory stimulation.",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "89",
+  "page": "5675-5679",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.89.13.5951": {
+  "authors": [
+   "Ogawa",
+   "Tank",
+   "Menon",
+   "Ellermann",
+   "Kim",
+   "Merkle",
+   "Ugurbil"
+  ],
+  "year": 1992,
+  "title": "Intrinsic signal changes accompanying sensory stimulation: functional brain mapping with magnetic resonance imaging.",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "89",
+  "page": "5951-5955",
+  "type": "journal-article"
+ },
+ "10.1002/mrm.1910250220": {
+  "authors": [
+   "Bandettini",
+   "Wong",
+   "Hinks",
+   "Tikofsky",
+   "Hyde"
+  ],
+  "year": 1992,
+  "title": "Time course EPI of human brain function during task activation",
+  "journal": "Magnetic Resonance in Medicine",
+  "volume": "25",
+  "page": "390-397",
+  "type": "journal-article"
+ },
+ "10.1002/mrm.1910340409": {
+  "authors": [
+   "Biswal",
+   "Zerrin Yetkin",
+   "Haughton",
+   "Hyde"
+  ],
+  "year": 1995,
+  "title": "Functional connectivity in the motor cortex of resting human brain using echo‐planar mri",
+  "journal": "Magnetic Resonance in Medicine",
+  "volume": "34",
+  "page": "537-541",
+  "type": "journal-article"
+ },
+ "10.1523/JNEUROSCI.16-13-04207.1996": {
+  "authors": [
+   "Boynton",
+   "Engel",
+   "Glover",
+   "Heeger"
+  ],
+  "year": 1996,
+  "title": "Linear Systems Analysis of Functional Magnetic Resonance Imaging in Human V1",
+  "journal": "The Journal of Neuroscience",
+  "volume": "16",
+  "page": "4207-4221",
+  "type": "journal-article"
+ },
+ "10.1006/nimg.1997.0306": {
+  "authors": [
+   "Friston",
+   "Fletcher",
+   "Josephs",
+   "Holmes",
+   "Rugg",
+   "Turner"
+  ],
+  "year": 1998,
+  "title": "Event-Related fMRI: Characterizing Differential Responses",
+  "journal": "NeuroImage",
+  "volume": "7",
+  "page": "30-40",
+  "type": "journal-article"
+ },
+ "10.1002/hbm.460010207": {
+  "authors": [
+   "Friston",
+   "Jezzard",
+   "Turner"
+  ],
+  "year": 1994,
+  "title": "Analysis of functional MRI time‐series",
+  "journal": "Human Brain Mapping",
+  "volume": "1",
+  "page": "153-171",
+  "type": "journal-article"
+ },
+ "10.1006/nimg.1998.0419": {
+  "authors": [
+   "Glover"
+  ],
+  "year": 1999,
+  "title": "Deconvolution of Impulse Response in Event-Related BOLD fMRI1",
+  "journal": "NeuroImage",
+  "volume": "9",
+  "page": "416-429",
+  "type": "journal-article"
+ },
+ "10.1002/mrm.1910390602": {
+  "authors": [
+   "Buxton",
+   "Wong",
+   "Frank"
+  ],
+  "year": 1998,
+  "title": "Dynamics of blood flow and oxygenation changes during brain activation: The balloon model",
+  "journal": "Magnetic Resonance in Medicine",
+  "volume": "39",
+  "page": "855-864",
+  "type": "journal-article"
+ },
+ "10.1006/nimg.1998.0369": {
+  "authors": [
+   "Aguirre",
+   "Zarahn",
+   "D'Esposito"
+  ],
+  "year": 1998,
+  "title": "The Variability of Human, BOLD Hemodynamic Responses",
+  "journal": "NeuroImage",
+  "volume": "8",
+  "page": "360-369",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2003.11.029": {
+  "authors": [
+   "Handwerker",
+   "Ollinger",
+   "D'Esposito"
+  ],
+  "year": 2004,
+  "title": "Variation of BOLD hemodynamic responses across subjects and brain regions and their effects on statistical analyses",
+  "journal": "NeuroImage",
+  "volume": "21",
+  "page": "1639-1651",
+  "type": "journal-article"
+ },
+ "10.1038/35084005": {
+  "authors": [
+   "Logothetis",
+   "Pauls",
+   "Augath",
+   "Trinath",
+   "Oeltermann"
+  ],
+  "year": 2001,
+  "title": "Neurophysiological investigation of the basis of the fMRI signal",
+  "journal": "Nature",
+  "volume": "412",
+  "page": "150-157",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.98.2.676": {
+  "authors": [
+   "Raichle",
+   "MacLeod",
+   "Snyder",
+   "Powers",
+   "Gusnard",
+   "Shulman"
+  ],
+  "year": 2001,
+  "title": "A default mode of brain function",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "98",
+  "page": "676-682",
+  "type": "journal-article"
+ },
+ "10.1016/0013-4694(93)90156-P": {
+  "authors": [
+   "Ives",
+   "Warach",
+   "Schmitt",
+   "Edelman",
+   "Schomer"
+  ],
+  "year": 1993,
+  "title": "Monitoring the patient's EEG during echo planar MRI",
+  "journal": "Electroencephalography and Clinical Neurophysiology",
+  "volume": "87",
+  "page": "417-420",
+  "type": "journal-article"
+ },
+ "10.1006/nimg.1998.0361": {
+  "authors": [
+   "Allen",
+   "Polizzi",
+   "Krakow",
+   "Fish",
+   "Lemieux"
+  ],
+  "year": 1998,
+  "title": "Identification of EEG Events in the MR Scanner: The Problem of Pulse Artifact and a Method for Its Subtraction",
+  "journal": "NeuroImage",
+  "volume": "8",
+  "page": "229-239",
+  "type": "journal-article"
+ },
+ "10.1006/nimg.2000.0599": {
+  "authors": [
+   "Allen",
+   "Josephs",
+   "Turner"
+  ],
+  "year": 2000,
+  "title": "A Method for Removing Imaging Artifact from Continuous EEG Recorded during Functional MRI",
+  "journal": "NeuroImage",
+  "volume": "12",
+  "page": "230-239",
+  "type": "journal-article"
+ },
+ "10.1097/01.wnr.0000047685.08940.d0": {
+  "authors": [
+   "Goldman",
+   "Stern",
+   "Engel",
+   "Cohen"
+  ],
+  "year": 2002,
+  "title": "Simultaneous EEG and fMRI of the alpha rhythm",
+  "journal": "NeuroReport",
+  "volume": "13",
+  "page": "2487-2492",
+  "type": "journal-article"
+ },
+ "10.1016/S1053-8119(03)00286-6": {
+  "authors": [
+   "Laufs",
+   "Kleinschmidt",
+   "Beyerle",
+   "Eger",
+   "Salek-Haddadi",
+   "Preibisch",
+   "Krakow"
+  ],
+  "year": 2003,
+  "title": "EEG-correlated fMRI of human alpha activity",
+  "journal": "NeuroImage",
+  "volume": "19",
+  "page": "1463-1476",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.1831638100": {
+  "authors": [
+   "Laufs",
+   "Krakow",
+   "Sterzer",
+   "Eger",
+   "Beyerle",
+   "Salek-Haddadi",
+   "Kleinschmidt"
+  ],
+  "year": 2003,
+  "title": "Electroencephalographic signatures of attentional and cognitive default modes in spontaneous brain activity fluctuations at rest",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "100",
+  "page": "11053-11058",
+  "type": "journal-article"
+ },
+ "10.1016/S1053-8119(03)00344-6": {
+  "authors": [
+   "Moosmann",
+   "Ritter",
+   "Krastel",
+   "Brink",
+   "Thees",
+   "Blankenburg",
+   "Taskin",
+   "Obrig",
+   "Villringer"
+  ],
+  "year": 2003,
+  "title": "Correlates of alpha rhythm in functional magnetic resonance imaging and near infrared spectroscopy",
+  "journal": "NeuroImage",
+  "volume": "20",
+  "page": "145-158",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2007.01.022": {
+  "authors": [
+   "de Munck",
+   "Gonçalves",
+   "Huijboom",
+   "Kuijer",
+   "Pouwels",
+   "Heethaar",
+   "Lopes da Silva"
+  ],
+  "year": 2007,
+  "title": "The hemodynamic response of the alpha rhythm: An EEG/fMRI study",
+  "journal": "NeuroImage",
+  "volume": "35",
+  "page": "1142-1151",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.0700668104": {
+  "authors": [
+   "Mantini",
+   "Perrucci",
+   "Del Gratta",
+   "Romani",
+   "Corbetta"
+  ],
+  "year": 2007,
+  "title": "Electrophysiological signatures of resting state networks in the human brain",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "104",
+  "page": "13170-13175",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuron.2010.11.044": {
+  "authors": [
+   "Scheeringa",
+   "Fries",
+   "Petersson",
+   "Oostenveld",
+   "Grothe",
+   "Norris",
+   "Hagoort",
+   "Bastiaansen"
+  ],
+  "year": 2011,
+  "title": "Neuronal Dynamics Underlying High- and Low-Frequency EEG Oscillations Contribute Independently to the Human BOLD Signal",
+  "journal": "Neuron",
+  "volume": "69",
+  "page": "572-583",
+  "type": "journal-article"
+ },
+ "10.1073/pnas.0913110107": {
+  "authors": [
+   "Schölvinck",
+   "Maier",
+   "Ye",
+   "Duyn",
+   "Leopold"
+  ],
+  "year": 2010,
+  "title": "Neural basis of global resting-state fMRI activity",
+  "journal": "Proceedings of the National Academy of Sciences",
+  "volume": "107",
+  "page": "10238-10243",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2013.07.057": {
+  "authors": [
+   "Wong",
+   "Olafsson",
+   "Tal",
+   "Liu"
+  ],
+  "year": 2013,
+  "title": "The amplitude of the resting-state fMRI global signal is related to EEG vigilance measures",
+  "journal": "NeuroImage",
+  "volume": "83",
+  "page": "983-990",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2013.11.004": {
+  "authors": [
+   "Meir-Hasson",
+   "Kinreich",
+   "Podlipsky",
+   "Hendler",
+   "Intrator"
+  ],
+  "year": 2014,
+  "title": "An EEG Finger-Print of fMRI deep regional activation",
+  "journal": "NeuroImage",
+  "volume": "102",
+  "page": "128-141",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2005.06.067": {
+  "authors": [
+   "Niazy",
+   "Beckmann",
+   "Iannetti",
+   "Brady",
+   "Smith"
+  ],
+  "year": 2005,
+  "title": "Removal of FMRI environment artifacts from EEG data using optimal basis sets",
+  "journal": "NeuroImage",
+  "volume": "28",
+  "page": "720-737",
+  "type": "journal-article"
+ },
+ "10.1016/j.neubiorev.2006.06.008": {
+  "authors": [
+   "Ritter",
+   "Villringer"
+  ],
+  "year": 2006,
+  "title": "Simultaneous EEG–fMRI",
+  "journal": "Neuroscience &amp; Biobehavioral Reviews",
+  "volume": "30",
+  "page": "823-838",
+  "type": "journal-article"
+ },
+ "10.1038/s41597-026-06616-6": {
+  "authors": [
+   "Cha",
+   "Lee",
+   "Ji",
+   "Han",
+   "Min",
+   "Kim",
+   "Cho",
+   "Lee",
+   "Park",
+   "Moon"
+  ],
+  "year": 2026,
+  "title": "Sustained Attention Task (gradCPT) Dataset using simultaneous EEG-fMRI and DTI",
+  "journal": "Scientific Data",
+  "volume": "13",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.1038/s41597-023-02458-8": {
+  "authors": [
+   "Telesford",
+   "Gonzalez-Moreira",
+   "Xu",
+   "Tian",
+   "Colcombe",
+   "Cloud",
+   "Russ",
+   "Falchier",
+   "Nentwich",
+   "Madsen",
+   "Parra",
+   "Schroeder",
+   "Milham",
+   "Franco"
+  ],
+  "year": 2023,
+  "title": "An open-access dataset of naturalistic viewing using simultaneous EEG-fMRI",
+  "journal": "Scientific Data",
+  "volume": "10",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.1016/j.dib.2023.109059": {
+  "authors": [
+   "Gu",
+   "Sainburg",
+   "Han",
+   "Liu"
+  ],
+  "year": 2023,
+  "title": "Simultaneous EEG and functional MRI data during rest and sleep from humans",
+  "journal": "Data in Brief",
+  "volume": "48",
+  "page": "109059",
+  "type": "journal-article"
+ },
+ "10.1016/j.dib.2016.03.001": {
+  "authors": [
+   "van der Meer",
+   "Pampel",
+   "van Someren",
+   "Ramautar",
+   "van der Werf",
+   "Gomez-Herrero",
+   "Lepsien",
+   "Hellrung",
+   "Hinrichs",
+   "Möller",
+   "Walter"
+  ],
+  "year": 2016,
+  "title": "“Eyes Open – Eyes Closed” EEG/fMRI data set including dedicated “Carbon Wire Loop” motion detection channels",
+  "journal": "Data in Brief",
+  "volume": "7",
+  "page": "990-994",
+  "type": "journal-article"
+ },
+ "10.1016/j.dib.2023.109661": {
+  "authors": [
+   "Gallego-Rudolf",
+   "Corsi-Cabrera",
+   "Concha",
+   "Ricardo-Garcell",
+   "Pasaye-Alcaraz"
+  ],
+  "year": 2023,
+  "title": "Simultaneous and independent electroencephalography and magnetic resonance imaging: A multimodal neuroimaging dataset",
+  "journal": "Data in Brief",
+  "volume": "51",
+  "page": "109661",
+  "type": "journal-article"
+ },
+ "10.1038/s41467-023-38972-x": {
+  "authors": [
+   "Li",
+   "Liu",
+   "Lei",
+   "He",
+   "Wu",
+   "Yan",
+   "Zhou",
+   "Tian",
+   "Peng",
+   "Huang",
+   "Li",
+   "Wang",
+   "Sun",
+   "Yan",
+   "Zhang",
+   "He",
+   "Han",
+   "Wang",
+   "Liu"
+  ],
+  "year": 2023,
+  "title": "Hierarchical fluctuation shapes a dynamic flow linked to states of consciousness",
+  "journal": "Nature Communications",
+  "volume": "14",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.1038/s41597-024-03106-5": {
+  "authors": [
+   "Dzianok",
+   "Kublik"
+  ],
+  "year": 2024,
+  "title": "PEARL-Neuro Database: EEG, fMRI, health and lifestyle data of middle-aged people at risk of dementia",
+  "journal": "Scientific Data",
+  "volume": "11",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.1038/s41597-026-07312-1": {
+  "authors": [
+   "Novelli",
+   "Stoliker",
+   "Barta",
+   "Greaves",
+   "Chopra",
+   "Jackson",
+   "Kwee",
+   "Pang",
+   "Williams",
+   "Razi"
+  ],
+  "year": 2026,
+  "title": "PsiConnect: Multimodal Neuroimaging of Context-Dependent Brain and Behaviour Dynamics under Psilocybin",
+  "journal": "Scientific Data",
+  "volume": "",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.1371/journal.pone.0154968": {
+  "authors": [
+   "Meir-Hasson",
+   "Keynan",
+   "Kinreich",
+   "Jackont",
+   "Cohen",
+   "Podlipsky-Klovatch",
+   "Hendler",
+   "Intrator"
+  ],
+  "year": 2016,
+  "title": "One-Class FMRI-Inspired EEG Model for Self-Regulation Training",
+  "journal": "PLOS ONE",
+  "volume": "11",
+  "page": "e0154968",
+  "type": "journal-article"
+ },
+ "10.1038/sdata.2016.110": {
+  "authors": [
+   "Poldrack",
+   "Congdon",
+   "Triplett",
+   "Gorgolewski",
+   "Karlsgodt",
+   "Mumford",
+   "Sabb",
+   "Freimer",
+   "London",
+   "Cannon",
+   "Bilder"
+  ],
+  "year": 2016,
+  "title": "A phenome-wide examination of neural and cognitive function",
+  "journal": "Scientific Data",
+  "volume": "3",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.1080/00401706.1970.10488634": {
+  "authors": [
+   "Hoerl",
+   "Kennard"
+  ],
+  "year": 1970,
+  "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+  "journal": "Technometrics",
+  "volume": "12",
+  "page": "55-67",
+  "type": "journal-article"
+ },
+ "10.1002/1522-2594(200007)44:1<162::AID-MRM23>3.0.CO;2-E": {
+  "authors": [
+   "Glover",
+   "Li",
+   "Ress"
+  ],
+  "year": 2000,
+  "title": "Image-based method for retrospective correction of physiological motion effects in fMRI: RETROICOR",
+  "journal": "Magnetic Resonance in Medicine",
+  "volume": "44",
+  "page": "162-167",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2008.09.029": {
+  "authors": [
+   "Chang",
+   "Cunningham",
+   "Glover"
+  ],
+  "year": 2009,
+  "title": "Influence of heart rate on the BOLD signal: The cardiac response function",
+  "journal": "NeuroImage",
+  "volume": "44",
+  "page": "857-869",
+  "type": "journal-article"
+ },
+ "10.1002/mrm.1910350312": {
+  "authors": [
+   "Friston",
+   "Williams",
+   "Howard",
+   "Frackowiak",
+   "Turner"
+  ],
+  "year": 1996,
+  "title": "Movement‐Related effects in fMRI time‐series",
+  "journal": "Magnetic Resonance in Medicine",
+  "volume": "35",
+  "page": "346-355",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2007.04.042": {
+  "authors": [
+   "Behzadi",
+   "Restom",
+   "Liau",
+   "Liu"
+  ],
+  "year": 2007,
+  "title": "A component based noise correction method (CompCor) for BOLD and perfusion based fMRI",
+  "journal": "NeuroImage",
+  "volume": "37",
+  "page": "90-101",
+  "type": "journal-article"
+ },
+ "10.1109/TAU.1967.1161901": {
+  "authors": [
+   "Welch"
+  ],
+  "year": 1967,
+  "title": "The use of fast Fourier transform for the estimation of power spectra: A method based on time averaging over short, modified periodograms",
+  "journal": "IEEE Transactions on Audio and Electroacoustics",
+  "volume": "15",
+  "page": "70-73",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2013.12.009": {
+  "authors": [
+   "Friston",
+   "Kahan",
+   "Biswal",
+   "Razi"
+  ],
+  "year": 2014,
+  "title": "A DCM for resting state fMRI",
+  "journal": "NeuroImage",
+  "volume": "94",
+  "page": "396-407",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2007.07.040": {
+  "authors": [
+   "Stephan",
+   "Weiskopf",
+   "Drysdale",
+   "Robinson",
+   "Friston"
+  ],
+  "year": 2007,
+  "title": "Comparing hemodynamic models with DCM",
+  "journal": "NeuroImage",
+  "volume": "38",
+  "page": "387-401",
+  "type": "journal-article"
+ },
+ "10.1016/j.physrep.2018.06.001": {
+  "authors": [
+   "Lancaster",
+   "Iatsenko",
+   "Pidde",
+   "Ticcinelli",
+   "Stefanovska"
+  ],
+  "year": 2018,
+  "title": "Surrogate data for hypothesis testing of physical systems",
+  "journal": "Physics Reports",
+  "volume": "748",
+  "page": "1-60",
+  "type": "journal-article"
+ },
+ "10.1038/s41586-020-2649-2": {
+  "authors": [
+   "Harris",
+   "Millman",
+   "van der Walt",
+   "Gommers",
+   "Virtanen",
+   "Cournapeau",
+   "Wieser",
+   "Taylor",
+   "Berg",
+   "Smith",
+   "Kern",
+   "Picus",
+   "Hoyer",
+   "van Kerkwijk",
+   "Brett",
+   "Haldane",
+   "del Río",
+   "Wiebe",
+   "Peterson",
+   "Gérard-Marchant",
+   "Sheppard",
+   "Reddy",
+   "Weckesser",
+   "Abbasi",
+   "Gohlke",
+   "Oliphant"
+  ],
+  "year": 2020,
+  "title": "Array programming with NumPy",
+  "journal": "Nature",
+  "volume": "585",
+  "page": "357-362",
+  "type": "journal-article"
+ },
+ "10.1038/s41592-019-0686-2": {
+  "authors": [
+   "Virtanen",
+   "Gommers",
+   "Oliphant",
+   "Haberland",
+   "Reddy",
+   "Cournapeau",
+   "Burovski",
+   "Peterson",
+   "Weckesser",
+   "Bright",
+   "van der Walt",
+   "Brett",
+   "Wilson",
+   "Millman",
+   "Mayorov",
+   "Nelson",
+   "Jones",
+   "Kern",
+   "Larson",
+   "Carey",
+   "Polat",
+   "Feng",
+   "Moore",
+   "VanderPlas",
+   "Laxalde",
+   "Perktold",
+   "Cimrman",
+   "Henriksen",
+   "Quintero",
+   "Harris",
+   "Archibald",
+   "Ribeiro",
+   "Pedregosa",
+   "van Mulbregt",
+   "SciPy 1.0 Contributors",
+   "Vijaykumar",
+   "Bardelli",
+   "Rothberg",
+   "Hilboll",
+   "Kloeckner",
+   "Scopatz",
+   "Lee",
+   "Rokem",
+   "Woods",
+   "Fulton",
+   "Masson",
+   "Häggström",
+   "Fitzgerald",
+   "Nicholson",
+   "Hagen",
+   "Pasechnik",
+   "Olivetti",
+   "Martin",
+   "Wieser",
+   "Silva",
+   "Lenders",
+   "Wilhelm",
+   "Young",
+   "Price",
+   "Ingold",
+   "Allen",
+   "Lee",
+   "Audren",
+   "Probst",
+   "Dietrich",
+   "Silterra",
+   "Webber",
+   "Slavič",
+   "Nothman",
+   "Buchner",
+   "Kulick",
+   "Schönberger",
+   "de Miranda Cardoso",
+   "Reimer",
+   "Harrington",
+   "Rodríguez",
+   "Nunez-Iglesias",
+   "Kuczynski",
+   "Tritz",
+   "Thoma",
+   "Newville",
+   "Kümmerer",
+   "Bolingbroke",
+   "Tartre",
+   "Pak",
+   "Smith",
+   "Nowaczyk",
+   "Shebanov",
+   "Pavlyk",
+   "Brodtkorb",
+   "Lee",
+   "McGibbon",
+   "Feldbauer",
+   "Lewis",
+   "Tygier",
+   "Sievert",
+   "Vigna",
+   "Peterson",
+   "More",
+   "Pudlik",
+   "Oshima",
+   "Pingel",
+   "Robitaille",
+   "Spura",
+   "Jones",
+   "Cera",
+   "Leslie",
+   "Zito",
+   "Krauss",
+   "Upadhyay",
+   "Halchenko",
+   "Vázquez-Baeza"
+  ],
+  "year": 2020,
+  "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+  "journal": "Nature Methods",
+  "volume": "17",
+  "page": "261-272",
+  "type": "journal-article"
+ },
+ "10.25080/Majora-92bf1922-00a": {
+  "authors": [
+   "McKinney"
+  ],
+  "year": 2010,
+  "title": "Data Structures for Statistical Computing in Python",
+  "journal": "Proceedings of the Python in Science Conference",
+  "volume": "",
+  "page": "56-61",
+  "type": "proceedings-article"
+ },
+ "10.1109/MCSE.2007.55": {
+  "authors": [
+   "Hunter"
+  ],
+  "year": 2007,
+  "title": "Matplotlib: A 2D Graphics Environment",
+  "journal": "Computing in Science &amp; Engineering",
+  "volume": "9",
+  "page": "90-95",
+  "type": "journal-article"
+ },
+ "10.3389/fninf.2014.00014": {
+  "authors": [
+   "Abraham",
+   "Pedregosa",
+   "Eickenberg",
+   "Gervais",
+   "Mueller",
+   "Kossaifi",
+   "Gramfort",
+   "Thirion",
+   "Varoquaux"
+  ],
+  "year": 2014,
+  "title": "Machine learning for neuroimaging with scikit-learn",
+  "journal": "Frontiers in Neuroinformatics",
+  "volume": "8",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.21105/joss.08103": {
+  "authors": [
+   "Tierney",
+   "Alexander",
+   "Ashburner",
+   "Avila",
+   "Balbastre",
+   "Barnes",
+   "Bezsudnova",
+   "Brudfors",
+   "Eckstein",
+   "Flandin",
+   "Friston",
+   "Jafarian",
+   "Kowalczyk",
+   "Litvak",
+   "Medrano",
+   "Mellor",
+   "O’Neill",
+   "Parr",
+   "Razi",
+   "Timms",
+   "Zeidman"
+  ],
+  "year": 2025,
+  "title": "SPM 25: open source neuroimaging analysis software",
+  "journal": "Journal of Open Source Software",
+  "volume": "10",
+  "page": "8103",
+  "type": "journal-article"
+ },
+ "10.1007/978-3-030-79876-5_37": {
+  "authors": [
+   "Moura",
+   "Ullrich"
+  ],
+  "year": 2021,
+  "title": "The Lean 4 Theorem Prover and Programming Language",
+  "journal": "Lecture Notes in Computer Science",
+  "volume": "",
+  "page": "625-635",
+  "type": "book-chapter"
+ },
+ "10.1145/3372885.3373824": {
+  "authors": [
+   "The mathlib Community"
+  ],
+  "year": 2020,
+  "title": "The lean mathematical library",
+  "journal": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
+  "volume": "",
+  "page": "367-381",
+  "type": "proceedings-article"
+ },
+ "10.1016/j.jneumeth.2003.10.009": {
+  "authors": [
+   "Delorme",
+   "Makeig"
+  ],
+  "year": 2004,
+  "title": "EEGLAB: an open source toolbox for analysis of single-trial EEG dynamics including independent component analysis",
+  "journal": "Journal of Neuroscience Methods",
+  "volume": "134",
+  "page": "9-21",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2011.09.015": {
+  "authors": [
+   "Jenkinson",
+   "Beckmann",
+   "Behrens",
+   "Woolrich",
+   "Smith"
+  ],
+  "year": 2012,
+  "title": "FSL",
+  "journal": "NeuroImage",
+  "volume": "62",
+  "page": "782-790",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2012.01.021": {
+  "authors": [
+   "Fischl"
+  ],
+  "year": 2012,
+  "title": "FreeSurfer",
+  "journal": "NeuroImage",
+  "volume": "62",
+  "page": "774-781",
+  "type": "journal-article"
+ },
+ "10.1016/S1388-2457(00)00527-7": {
+  "authors": [
+   "Oostenveld",
+   "Praamstra"
+  ],
+  "year": 2001,
+  "title": "The five percent electrode system for high-resolution EEG and ERP measurements",
+  "journal": "Clinical Neurophysiology",
+  "volume": "112",
+  "page": "713-719",
+  "type": "journal-article"
+ },
+ "10.1152/jn.00721.2004": {
+  "authors": [
+   "Feige",
+   "Scheffler",
+   "Esposito",
+   "Di Salle",
+   "Hennig",
+   "Seifritz"
+  ],
+  "year": 2005,
+  "title": "Cortical and Subcortical Correlates of Electroencephalographic Alpha Rhythm Modulation",
+  "journal": "Journal of Neurophysiology",
+  "volume": "93",
+  "page": "2864-2872",
+  "type": "journal-article"
+ },
+ "10.1002/hbm.20580": {
+  "authors": [
+   "Shmuel",
+   "Leopold"
+  ],
+  "year": 2008,
+  "title": "Neuronal correlates of spontaneous fluctuations in fMRI signals in monkey visual cortex: Implications for functional connectivity at rest",
+  "journal": "Human Brain Mapping",
+  "volume": "29",
+  "page": "751-761",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2005.09.062": {
+  "authors": [
+   "Gonçalves",
+   "de Munck",
+   "Pouwels",
+   "Schoonhoven",
+   "Kuijer",
+   "Maurits",
+   "Hoogduin",
+   "Van Someren",
+   "Heethaar",
+   "Lopes da Silva"
+  ],
+  "year": 2006,
+  "title": "Correlating the alpha rhythm to BOLD using simultaneous EEG/fMRI: Inter-subject variability",
+  "journal": "NeuroImage",
+  "volume": "30",
+  "page": "203-213",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2010.05.053": {
+  "authors": [
+   "Wu",
+   "Eichele",
+   "Calhoun"
+  ],
+  "year": 2010,
+  "title": "Reactivity of hemodynamic responses and functional connectivity to different states of alpha synchrony: A concurrent EEG-fMRI study",
+  "journal": "NeuroImage",
+  "volume": "52",
+  "page": "1252-1260",
+  "type": "journal-article"
+ },
+ "10.1523/JNEUROSCI.3286-05.2005": {
+  "authors": [
+   "Debener",
+   "Ullsperger",
+   "Siegel",
+   "Fiehler",
+   "von Cramon",
+   "Engel"
+  ],
+  "year": 2005,
+  "title": "Trial-by-Trial Coupling of Concurrent Electroencephalogram and Functional Magnetic Resonance Imaging Identifies the Dynamics of Performance Monitoring",
+  "journal": "The Journal of Neuroscience",
+  "volume": "25",
+  "page": "11730-11737",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2017.06.020": {
+  "authors": [
+   "Mullinger",
+   "Cherukara",
+   "Buxton",
+   "Francis",
+   "Mayhew"
+  ],
+  "year": 2017,
+  "title": "Post-stimulus fMRI and EEG responses: Evidence for a neuronal origin hypothesised to be inhibitory",
+  "journal": "NeuroImage",
+  "volume": "157",
+  "page": "388-399",
+  "type": "journal-article"
+ },
+ "10.3988/jcn.2022.18.5.535": {
+  "authors": [
+   "Lee",
+   "Bae",
+   "Byun",
+   "Kwon",
+   "Oh",
+   "Kim"
+  ],
+  "year": 2022,
+  "title": "Clinical Usefulness of Simultaneous Electroencephalography and Functional Magnetic Resonance Imaging in Children With Focal Epilepsy",
+  "journal": "Journal of Clinical Neurology",
+  "volume": "18",
+  "page": "535",
+  "type": "journal-article"
+ },
+ "10.1523/JNEUROSCI.0447-12.2012": {
+  "authors": [
+   "Huster",
+   "Debener",
+   "Eichele",
+   "Herrmann"
+  ],
+  "year": 2012,
+  "title": "Methods for Simultaneous EEG-fMRI: An Introductory Review",
+  "journal": "The Journal of Neuroscience",
+  "volume": "32",
+  "page": "6053-6060",
+  "type": "journal-article"
+ },
+ "10.3389/fnhum.2018.00029": {
+  "authors": [
+   "Abreu",
+   "Leal",
+   "Figueiredo"
+  ],
+  "year": 2018,
+  "title": "EEG-Informed fMRI: A Review of Data Analysis Methods",
+  "journal": "Frontiers in Human Neuroscience",
+  "volume": "12",
+  "page": "29",
+  "type": "journal-article"
+ },
+ "10.1090/S0025-5718-1965-0178586-1": {
+  "authors": [
+   "Cooley",
+   "Tukey"
+  ],
+  "year": 1965,
+  "title": "An algorithm for the machine calculation of complex Fourier series",
+  "journal": "Mathematics of Computation",
+  "volume": "19",
+  "page": "297-301",
+  "type": "journal-article"
+ },
+ "10.1109/PROC.1978.10837": {
+  "authors": [
+   "Harris"
+  ],
+  "year": 1978,
+  "title": "On the use of windows for harmonic analysis with the discrete Fourier transform",
+  "journal": "Proceedings of the IEEE",
+  "volume": "66",
+  "page": "51-83",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2020.117126": {
+  "authors": [
+   "Dadi",
+   "Varoquaux",
+   "Machlouzarides-Shalit",
+   "Gorgolewski",
+   "Wassermann",
+   "Thirion",
+   "Mensch"
+  ],
+  "year": 2020,
+  "title": "Fine-grain atlases of functional modes for fMRI analysis",
+  "journal": "NeuroImage",
+  "volume": "221",
+  "page": "117126",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2005.06.008": {
+  "authors": [
+   "Kilner",
+   "Mattout",
+   "Henson",
+   "Friston"
+  ],
+  "year": 2005,
+  "title": "Hemodynamic correlates of EEG: A heuristic",
+  "journal": "NeuroImage",
+  "volume": "28",
+  "page": "280-286",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2009.09.011": {
+  "authors": [
+   "Rosa",
+   "Kilner",
+   "Blankenburg",
+   "Josephs",
+   "Penny"
+  ],
+  "year": 2010,
+  "title": "Estimating the transfer function from neuronal activity to BOLD using simultaneous EEG-fMRI",
+  "journal": "NeuroImage",
+  "volume": "49",
+  "page": "1496-1509",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2012.12.024": {
+  "authors": [
+   "Bridwell",
+   "Wu",
+   "Eichele",
+   "Calhoun"
+  ],
+  "year": 2013,
+  "title": "The spatiospectral characterization of brain networks: Fusing concurrent EEG spectra and fMRI maps",
+  "journal": "NeuroImage",
+  "volume": "69",
+  "page": "101-111",
+  "type": "journal-article"
+ },
+ "10.1016/j.jneumeth.2019.02.012": {
+  "authors": [
+   "Labounek",
+   "Bridwell",
+   "Mareček",
+   "Lamoš",
+   "Mikl",
+   "Bednařík",
+   "Baštinec",
+   "Slavíček",
+   "Hluštík",
+   "Brázdil",
+   "Jan"
+  ],
+  "year": 2019,
+  "title": "EEG spatiospectral patterns and their link to fMRI BOLD signal via variable hemodynamic response functions",
+  "journal": "Journal of Neuroscience Methods",
+  "volume": "318",
+  "page": "34-46",
+  "type": "journal-article"
+ },
+ "10.1038/s41467-017-02815-3": {
+  "authors": [
+   "Liu",
+   "de Zwart",
+   "Schölvinck",
+   "Chang",
+   "Ye",
+   "Leopold",
+   "Duyn"
+  ],
+  "year": 2018,
+  "title": "Subcortical evidence for a contribution of arousal to fMRI studies of brain activity",
+  "journal": "Nature Communications",
+  "volume": "9",
+  "page": "395",
+  "type": "journal-article"
+ },
+ "10.3389/fnins.2025.1549172": {
+  "authors": [
+   "Jiricek",
+   "Koudelka",
+   "Mantini",
+   "Marecek",
+   "Hlinka"
+  ],
+  "year": 2025,
+  "title": "Spatial (mis)match between EEG and fMRI signal patterns revealed by spatio-spectral source-space EEG decomposition",
+  "journal": "Frontiers in Neuroscience",
+  "volume": "19",
+  "page": "1549172",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuron.2014.03.020": {
+  "authors": [
+   "Tagliazucchi",
+   "Laufs"
+  ],
+  "year": 2014,
+  "title": "Decoding Wakefulness Levels from Typical fMRI Resting-State Data Reveals Reliable Drifts between Wakefulness and Sleep",
+  "journal": "Neuron",
+  "volume": "82",
+  "page": "695-708",
+  "type": "journal-article"
+ },
+ "10.1038/s42003-019-0659-0": {
+  "authors": [
+   "Özbay",
+   "Chang",
+   "Picchioni",
+   "Mandelkow",
+   "Chappel-Farley",
+   "van Gelderen",
+   "de Zwart",
+   "Duyn"
+  ],
+  "year": 2019,
+  "title": "Sympathetic activity contributes to the fMRI signal",
+  "journal": "Communications Biology",
+  "volume": "2",
+  "page": "421",
+  "type": "journal-article"
+ },
+ "10.3389/fnins.2022.951321": {
+  "authors": [
+   "Gallego-Rudolf",
+   "Corsi-Cabrera",
+   "Concha",
+   "Ricardo-Garcell",
+   "Pasaye-Alcaraz"
+  ],
+  "year": 2022,
+  "title": "Preservation of EEG spectral power features during simultaneous EEG-fMRI",
+  "journal": "Frontiers in Neuroscience",
+  "volume": "16",
+  "page": "951321",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2011.06.094": {
+  "authors": [
+   "Jansen",
+   "White",
+   "Mullinger",
+   "Liddle",
+   "Gowland",
+   "Francis",
+   "Bowtell",
+   "Liddle"
+  ],
+  "year": 2012,
+  "title": "Motion-related artefacts in EEG predict neuronally plausible patterns of activation in fMRI data",
+  "journal": "NeuroImage",
+  "volume": "59",
+  "page": "261-270",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2006.09.037": {
+  "authors": [
+   "Mantini",
+   "Perrucci",
+   "Cugini",
+   "Ferretti",
+   "Romani",
+   "Del Gratta"
+  ],
+  "year": 2007,
+  "title": "Complete artifact removal for EEG recorded during continuous fMRI using independent component analysis",
+  "journal": "NeuroImage",
+  "volume": "34",
+  "page": "598-607",
+  "type": "journal-article"
+ },
+ "10.1016/j.neuroimage.2008.11.014": {
+  "authors": [
+   "Olbrich",
+   "Mulert",
+   "Karch",
+   "Trenner",
+   "Leicht",
+   "Pogarell",
+   "Hegerl"
+  ],
+  "year": 2009,
+  "title": "EEG-vigilance and BOLD effect during simultaneous EEG/fMRI measurement",
+  "journal": "NeuroImage",
+  "volume": "45",
+  "page": "319-332",
+  "type": "journal-article"
+ },
+ "10.3389/fnhum.2014.00186": {
+  "authors": [
+   "Sclocco",
+   "Tana",
+   "Visani",
+   "Gilioli",
+   "Panzica",
+   "Franceschetti",
+   "Cerutti",
+   "Bianchi"
+  ],
+  "year": 2014,
+  "title": "EEG-informed fMRI analysis during a hand grip task: estimating the relationship between EEG rhythms and the BOLD signal",
+  "journal": "Frontiers in Human Neuroscience",
+  "volume": "8",
+  "page": "",
+  "type": "journal-article"
+ },
+ "10.7554/eLife.62376": {
+  "authors": [
+   "Goodale",
+   "Ahmed",
+   "Zhao",
+   "de Zwart",
+   "Özbay",
+   "Picchioni",
+   "Duyn",
+   "Englot",
+   "Morgan",
+   "Chang"
+  ],
+  "year": 2021,
+  "title": "fMRI-based detection of alertness predicts behavioral response variability",
+  "journal": "eLife",
+  "volume": "10",
+  "page": "e62376",
+  "type": "journal-article"
+ },
+ "10.1016/j.jneumeth.2018.09.019": {
+  "authors": [
+   "Moehlman",
+   "de Zwart",
+   "Chappel-Farley",
+   "Liu",
+   "McClain",
+   "Chang",
+   "Mandelkow",
+   "Özbay",
+   "Johnson",
+   "Bieber",
+   "Fernandez",
+   "King",
+   "Zalewski",
+   "Brewer",
+   "van Gelderen",
+   "Duyn",
+   "Picchioni"
+  ],
+  "year": 2019,
+  "title": "All-night functional magnetic resonance imaging sleep studies",
+  "journal": "Journal of Neuroscience Methods",
+  "volume": "316",
+  "page": "83-98",
+  "type": "journal-article"
+ }
+}

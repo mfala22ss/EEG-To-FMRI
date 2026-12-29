@@ -1,0 +1,5 @@
+/* Latin subsets only, to keep the single-file build small. */
+@font-face {
+  font-family: "Azeret Mono Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("@fontsource-variable/azeret-mono/files/azeret-mono-latin-wght-normal.woff2") format("woff2-variations");
+}

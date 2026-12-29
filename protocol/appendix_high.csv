@@ -1,0 +1,619 @@
+predict fmri from eeg,Miwakeichi 2008,core,"PARAFAC space-time-frequency EEG atoms used as inputs; BOLD modelled by AR, ARX with EEG input, and nonlinear ARNX to test EEG effect.",10.1007/978-3-540-69158-7_83
+predict fmri from eeg,Sato 2010,core,Data-driven EEG-to-BOLD transfer function at EEG sampling rate predicted occipital BOLD fluctuations without fixed HRF.,10.1016/j.neuroimage.2010.01.075
+predict fmri from eeg,Meir-Hasson 2013,core,Ridge regression on single-electrode time-frequency EEG predicted amygdala BOLD better than theta/alpha.,10.1016/j.neuroimage.2013.11.004
+predict fmri from eeg,Deligianni 2014,core,sCCA predicting fMRI connectome from EEG band-limited power connectomes outperformed reverse; low-frequency EEG bands resembled rs-fMRI best.,10.3389/fnins.2014.00258
+predict fmri from eeg,Schwab 2015,core,"Six microstate classes in eight frequency bands predicted BOLD strongly in thalamus and large-scale networks; anterior/ventral thalamus beta, medial alpha/beta, pulvinar delta/theta.",10.1016/j.neuroimage.2015.06.001
+predict fmri from eeg,Meir-Hasson 2016,core,Single-electrode time-frequency model predicted amygdala BOLD across most subjects; NF down-regulation vs sham.,10.1371/journal.pone.0154968
+predict fmri from eeg,Keynan 2016,core,Amyg-EFP reliably predicted amygdala BOLD; EFP-NF facilitated amygdala downregulation.,10.1016/j.biopsych.2015.12.024
+predict fmri from eeg,Tewarie 2016,related,"Multivariate Taylor-series model with phase and amplitude metrics, nonlinear and cross-frequency terms significantly improved fMRI network prediction.",10.1016/j.neuroimage.2016.01.053
+predict fmri from eeg,Carmichael 2017,related,High gamma only band co-localised with fMRI; principal components of whole ECoG spectrogram best predicted fMRI at rest and task.,10.1101/237198
+predict fmri from eeg,Schirner 2017,core,"EEG-driven simulations predicted individual resting fMRI time series and network topologies, and explained slow oscillations, E-I balance, pulsed inhibition and power-law scaling.",10.1101/157263
+predict fmri from eeg,Krylova 2018,core,EEG microstate time courses predict CAP and RSN BOLD time series; CAPs predicted better; accuracy improves with delay modelled.,-
+predict fmri from eeg,Cury 2019,core,"Sparse regression on EEG predicted NF-fMRI scores, improving correlation with bimodal NF over NF-EEG alone.",10.3389/fnins.2019.01451
+predict fmri from eeg,Liu 2019,core,Coupled CNNs transcode EEG to fMRI and back via shared source space without prior HRF or leadfield.,10.1109/ner.2019.8716994
+predict fmri from eeg,Simões 2020,core,"Random forest with source-space linear and nonlinear features, ICA, multiple HRF lags raised BOLD reconstruction correlation from 20% to 56%.",10.1088/1741-2552/ab9a98
+predict fmri from eeg,Abreu 2020,core,"Four canonical microstates predicted fMRI dFC states with 90% accuracy via random forest, outperforming spectral power.",10.1007/s10548-020-00805-1
+predict fmri from eeg,Liu 2020,core,"Transcodes EEG to fMRI and back on unseen data without prior HRF or lead field, recovering latent sources.",-
+predict fmri from eeg,Shaw 2021,core,EEG features classified three fMRI-defined brain networks with up to 75% accuracy.,10.1101/2021.06.18.449078
+predict fmri from eeg,Rudnev 2021,core,Ridge regression on Stockwell-transformed EEG reconstructed motor-region BOLD in all five individuals.,10.15540/nr.8.3.162
+predict fmri from eeg,Shaw 2021,core,"Machine learning pipeline derived EEG signatures predicting DMN, CEN and SN activation; found flaws in microstate assumptions; CEN-SN synchrony predicted intervention response.",10.71548/24620
+predict fmri from eeg,Sirpal 2021,related,LSTM-CNN sequence-to-sequence autoencoder predicted fNIRS from EEG; gamma band dominated prediction; connectivity of reconstructions matched experimental fNIRS.,10.1007/s12021-021-09538-3
+predict fmri from eeg,Mann-Krzisnik 2022,core,"Canonical polyadic decomposition of impulse-response tensor extracts spatial distribution of EEG time-frequency features and region-specific HRFs, constructing BOLD estimates and revealing inter-subject coupling variability.",10.1002/hbm.25902
+predict fmri from eeg,Or-Borichev 2022,core,rIFG-EFP NF engaged rIFG BOLD; EFP model predicted rIFG-BOLD more precisely than other EFP models; training reduced risk taking.,10.1016/j.neuroimage.2022.119822
+predict fmri from eeg,Al Zoubi 2022,core,"Microstate transitions negatively associated with BOLD in somatomotor, visual, attention networks, limited in DMN; RNN modelled BOLD from MS dynamics.",10.1088/1741-2552/ac4595
+predict fmri from eeg,Kovalev 2022,core,Up to 60% correlation between actual subcortical BOLD and EEG-derived twin; recovers spatial and time-frequency EEG patterns predictive of subcortical haemodynamics.,10.48550/arxiv.2211.02024
+predict fmri from eeg,Liu 2022,core,"Cyclic convolutional transcoder maps EEG to fMRI and back without HRF or lead field priors, recovering latent sources.",10.48550/arxiv.2212.02226
+predict fmri from eeg,Singer 2023,core,Ventral striatum electrical fingerprint from EEG spectro-temporal features predicted VS BOLD better than other-region model; generalised to monetary reward.,10.1016/j.neuroimage.2023.120183
+predict fmri from eeg,Dang 2023,core,Optimized forward variable selection decoder decoded saliency-network FC time course from EEG with higher accuracy than classical methods.,10.1109/apsipaasc58517.2023.10317275
+predict fmri from eeg,Calhas 2023,core,Attentional graph models of electrode relationships significantly outperformed prior state of the art for EEG-to-fMRI regression at rest and task.,-
+predict fmri from eeg,Calhas 2023,core,"EEG-to-fMRI synthesized hemodynamics classified schizophrenia with AUC 0.77; frontal, left temporal, cerebellar patterns.",10.1101/2023.08.07.23293748
+predict fmri from eeg,Liu 2023,core,,10.1007/978-3-031-43075-6_28
+predict fmri from eeg,Liu 2023,core,,10.1007/978-3-031-43075-6_6
+predict fmri from eeg,Li 2023,core,"SIREN encoder-decoder predicts regional (including subcortical) fMRI from multichannel EEG, outperforming prior state of the art.",10.48550/arxiv.2311.04234
+predict fmri from eeg,Calhas 2023,core,Open-source Python package EEG-to-fMRI for cross-modal synthesis of fMRI from EEG and vice versa.,10.25080/gerudo-f2bc6f59-007
+predict fmri from eeg,Calhas 2023,core,"Autoencoders, GANs and pairwise learning show feasibility of mapping EEG to fMRI.",10.62036/isd.2023.26
+predict fmri from eeg,Carmichael 2024,related,High gamma was only band co-localised with fMRI; principal components of whole ECoG spectrogram best predicted fMRI across states.,10.3390/bioengineering11030224
+predict fmri from eeg,Li 2024,core,"SIREN plus encoder-decoder predicted regional incl. subcortical fMRI from multichannel EEG, outperforming a recent state-of-the-art model.",10.1117/12.3007677
+predict fmri from eeg,Dagaev 2024,core,"Predicts resting BOLD of seven bilateral subcortical structures from multichannel EEG significantly above chance, exceeding prior single-structure accuracy.",10.3233/faia241030
+predict fmri from eeg,Li 2024,core,"NeuroBOLT transformer reconstructs unseen resting fMRI signals in sensory, high-level cognitive and deep subcortical regions with state-of-the-art accuracy, generalising across conditions and sites.",10.48550/arxiv.2410.05341
+predict fmri from eeg,Semenkov 2024,core,Lightweight network predicted relative BOLD of 7 bilateral subcortical structures above chance; sensorimotor EEG most informative; thalamus smallest delay.,10.1101/2024.11.20.624528
+predict fmri from eeg,Lanzino 2024,core,NT-ViT synthesizes fMRI from EEG; 10x RMSE reduction and 3.14x SSIM increase on Oddball dataset vs prior state of the art.,10.48550/arxiv.2409.11836
+predict fmri from eeg,Pinte 2024,core,Automatic EEG electrode localization in MRI; LSTM and CNN models predicting fMRI NF scores from EEG; Euclidean alignment to reduce inter-subject variability.,10.70675/be44bd21z8c06z4a34z96f8z2b1d2611c5aa
+predict fmri from eeg,Elahi 2024,core,,10.1109/idap64064.2024.10710881
+predict fmri from eeg,Pinte 2024,core,"Genetic-algorithm-tuned CNN/LSTM predicted fMRI NF scores from EEG, improving match to bimodal scores but imprecise.",-
+predict fmri from eeg,Frank 2024,core,"Claims EEG imaging of networks with higher spatiotemporal resolution than fMRI, as fMRI alternative.",10.7554/elife.100123.1
+predict fmri from eeg,Afrasiyabi 2024,core,Unified latent space achieves translation and representations that classify stimuli.,-
+predict fmri from eeg,He 2025,core,"Spec2VolCAMU-Net SSIM 0.693 NODDI, 0.725 Oddball, 0.788 CN-EPFL (14.5-16.9% gains); single-volume, not yet time series.",10.1088/1741-2552/ae15bf
+predict fmri from eeg,Donoso 2025,core,fMRI increase/decrease and values in Harvard-Oxford regions predictable from EEG by both trained networks and pretrained LLMs.,10.3389/fsysb.2025.1715692
+predict fmri from eeg,Roos 2025,core,"Same title and abstract as ref08927 (E2fNet), listed under different first author; SOTA SSIM for EEG-to-fMRI synthesis.",10.1109/embc58623.2025.11253321
+predict fmri from eeg,Yao 2025,core,"CATD diffusion framework generates BOLD from EEG; brain state prediction accuracy 69.8% (+9.13%), disorder diagnosis 99.55%.",10.1109/tmi.2025.3550206
+predict fmri from eeg,Sun 2025,core,"Diffusion-model EEG-to-fMRI generation improved SSIM, RMSE and PSNR of generated fMRI images.",10.3390/electronics14224432
+predict fmri from eeg,Stabile 2025,core,"R-EEGNet predicting SMN fMRI from 15 s EEG matched Group Lasso on spectral features, both beat naive rhythm model.",10.23919/eusipco63237.2025.11226693
+predict fmri from eeg,Amit 2025,core,Hippocampus not reliably predicted from EEG in visual dataset; other regions more predictable; CNN-transformer beat classical ML where predictable.,10.1109/icassp49660.2025.10890237
+predict fmri from eeg,Lanzino 2025,core,"NT-ViT EEG-to-fMRI synthesis, 10x RMSE reduction and 3.14x SSIM on Oddball dataset.",10.1007/978-3-031-91907-7_4
+predict fmri from eeg,Feo 2025,core,Clusters of highly predictable time series reach Pearson r=0.43 but cross-subject generalisation limited (r=0.24); cosine clustering metric preferred over Pearson.,10.1101/2025.05.20.654907
+predict fmri from eeg,Donoso 2025,core,fMRI increase/decrease and values predictable from EEG with ML/DL models and with pretrained LLMs via chain-of-thought.,10.1101/2025.05.06.652346
+predict fmri from eeg,Pakniyat 2025,core,Reviewed study uses Random Forest on 196 EEG features (28 channels x 7 bands) to predict four DMN region BOLD signals.,10.32388/3sd7a9
+predict fmri from eeg,Grover 2025,core,E2fNet synthesises fMRI from EEG and outperforms CNN and transformer baselines on SSIM.,10.48550/arxiv.2502.08025
+predict fmri from eeg,Sasikumar 2025,core,,10.1007/978-3-031-98728-1_9
+predict fmri from eeg,Peng 2025,core,,10.1109/ner61569.2025.11588980
+predict fmri from eeg,Tamano 2026,core,dFC biomarker state proportion correlated with SCZ-BM (rho 0.77-0.86); EEG prediction significant AUC in 19/21 participants.,10.1088/2057-1976/ae7804
+predict fmri from eeg,Herzog 2026,core,Convolutional autoencoder predicted ventral striatum BOLD from EEG (mean r = 0.323 vs 0.213 linear); theta-beta features.,10.1162/imag.a.1160
+predict fmri from eeg,Zhang 2026,core,Hierarchical Temporal Attention Network achieved group mean scan-wise Pearson r 0.82 +/- 0.02 (subjects 0.80-0.86).,10.1002/cpe.70860
+predict fmri from eeg,Zhang 2026,related,,10.1007/978-981-95-8978-4_27
+predict fmri from eeg,Liu 2026,core,MEL lag-channel-frequency tokenization anchored to preceding EEG history improved prediction over NeuroBOLT baselines; gains not from leakage or capacity.,10.48550/arxiv.2608.29304
+predict fmri from eeg,Li 2026,related,,10.1007/978-3-032-38239-9_12
+predict fmri from eeg,Zheng 2026,core,,10.1007/978-3-032-38239-9_17
+predict fmri from eeg,Li 2026,core,,-
+predict fmri from eeg,Ma 2026,core,"Generated fMRI SSIM 0.809, PSNR 24.04; FC of generated vs real r = 0.53.",10.1145/3778067.3778084
+eeg informed fmri rest,Goldman 2001,core,,10.1016/s1053-8119(01)92605-9
+eeg informed fmri rest,Goldman 2002,core,"Increased alpha power correlated with decreased BOLD in occipital, superior temporal, inferior frontal, cingulate cortex and increased BOLD in thalamus and insula.",10.1097/01.wnr.0000047685.08940.d0
+eeg informed fmri rest,Moosmann 2003,core,Alpha inversely related to occipital BOLD; NIRS deoxyHb positively cross-correlated with alpha peaking at about 8 s shift.,10.1016/s1053-8119(03)00344-6
+eeg informed fmri rest,Laufs 2003,core,Strong negative correlation of parietal and frontal BOLD with alpha power; only sparse nonsystematic positive correlation.,10.1016/s1053-8119(03)00286-6
+eeg informed fmri rest,Feige 2004,core,Alpha amplitude linked to occipital BOLD decrease; positive thalamic and mesencephalic correlation with about 2.5 s mean delay.,10.1152/jn.00721.2004
+eeg informed fmri rest,Ritter 2004,core,"Posterior alpha negatively correlated with occipital BOLD (confirmed by NIRS), positively with thalamus; mu 10 and 20 Hz have distinct representations; vigilance monitoring needed.",10.1055/s-2004-832141
+eeg informed fmri rest,Gonçalves 2005,core,"Alpha-BOLD correlation highly variable between and within subjects; 3 subjects negative widespread, one only positive.",10.1016/j.neuroimage.2005.09.062
+eeg informed fmri rest,Szaflarski 2005,core,,-
+eeg informed fmri rest,Laufs 2006,core,Alpha decreases associated with either visual or attentional fMRI patterns depending on relative theta vs beta power across sessions.,10.1016/j.neuroimage.2006.02.002
+eeg informed fmri rest,Munck 2006,core,"Signal processing innovations (artefact removal, demodulation, reference extraction, pulse/breathing-corrected correlation) applied to alpha generators.",10.1109/isbi.2006.1625105
+eeg informed fmri rest,Pmt 2006,core,"Signal processing innovations (artefact removal, EEG demodulation, reference, pulse/breathing-corrected correlation) applied to alpha generators.",-
+eeg informed fmri rest,Wan 2006,core,,10.1016/j.clinph.2006.06.545
+eeg informed fmri rest,Dees 2007,core,Both BOLD and alpha (8-12 Hz) amplitude envelope (<0.2 Hz) inter-hemispheric visual synchronization increased in descent to stage 1.,10.1186/1471-2202-8-s2-p136
+eeg informed fmri rest,Difrancesco 2008,core,"Occipital alpha positively correlated with dorsal thalamus, ACC, cerebellum; negatively with fusiform/visual association.",10.1097/wnp.0b013e3181879d56
+eeg informed fmri rest,Ben-Simon 2008,core,Two alpha components: induced (paradigm-related) mapping to left lateral temporal and hippocampus; spontaneous mapping to prefrontal cortex and thalamus.,10.1371/journal.pone.0003984
+eeg informed fmri rest,Goncalves 2008,core,"BOLD clustering consistent across subjects but alpha-BOLD correlation maps highly variable, attributed to EEG variability.",-
+eeg informed fmri rest,Goncalves 2008,core,Hierarchical BOLD clustering gave consistent regions incl. DMN and alpha/mu networks; clusters more consistent across subjects than voxelwise alpha-BOLD maps.,10.1109/isbi.2008.4541069
+eeg informed fmri rest,Goncalves 2008,core,Hierarchical clustering of BOLD gave consistent DMN and alpha/mu generating networks; alpha-BOLD map variability attributed to individual EEG variation.,10.1109/jstsp.2008.2009082
+eeg informed fmri rest,Borisov 2008,core,,10.1016/j.ijpsycho.2008.05.036
+eeg informed fmri rest,de Munck 2009,core,Band power fluctuations are mutually highly correlated; SPMs of other bands resemble alpha; multi-frequency model required; free HRFs for nuisance bands kill power.,10.1016/j.neuroimage.2009.04.029
+eeg informed fmri rest,Yang 2009,core,Investigated spatial and temporal correlation of alpha modulation with BOLD and other involved networks.,10.1109/iembs.2009.5333923
+eeg informed fmri rest,Omata 2009,core,,10.1016/j.neures.2009.09.636
+eeg informed fmri rest,Ritter 2009,core,,-
+eeg informed fmri rest,Musso 2009,core,,10.1016/s1053-8119(09)70597-x
+eeg informed fmri rest,Wu 2010,core,Alpha-deconvolved hemodynamic responses widespread and FC high in EC; EO abolished many responses and lowered FC.,10.1016/j.neuroimage.2010.05.053
+eeg informed fmri rest,Ritter 2010,core,,-
+eeg informed fmri rest,Kan 2010,core,,10.1016/s1388-2457(10)60890-5
+eeg informed fmri rest,Ritter 2010,core,,-
+eeg informed fmri rest,Ritter 2010,core,Gradient artefact correction evaluated; alpha and Rolandic alpha/beta amplitudes negatively correlated with BOLD in their generator cortices; evoked theory supported over phase reset.,10.17169/refubium-11587
+eeg informed fmri rest,Ben-Simon 2011,core,,-
+eeg informed fmri rest,Pastorello 2011,core,"Alpha power negatively correlated with BOLD in occipital, parietal, frontal lobes; patients showed positive thalamus/insula alpha correlation; theta-based lateralization matched clinical side.",-
+eeg informed fmri rest,Scheeringa 2011,core,Power increases below 30 Hz relate to BOLD decreases; above 40 Hz to BOLD increases; low and high frequencies contribute independently.,-
+eeg informed fmri rest,Lüchinger 2012,core,EEG and BOLD amplitudes decrease with age but coupling largely unchanged; no thalamocortical EEG-BOLD coupling in children.,10.1016/j.neuroimage.2012.01.031
+eeg informed fmri rest,Liu 2012,core,Posterior alpha negatively correlated with pulvinar/visual thalamus and positively with anterior and mediodorsal nuclei.,10.1016/j.neuroimage.2012.08.025
+eeg informed fmri rest,Zhan 2013,core,"Alpha correlated with visual and attention network BOLD mainly in LFO band, especially 0.01-0.027 Hz.",10.1016/j.brainres.2013.11.016
+eeg informed fmri rest,Liu 2013,core,Regional spontaneous fMRI signals and inter-regional synchronization have characteristic EEG spectral signatures that parcellate the brain into functional subdivisions.,10.1093/cercor/bht164
+eeg informed fmri rest,Omata 2013,core,"Slow alpha power fluctuation (0-0.04 Hz) correlated with brainstem, medial thalamus, ACC; fast (0.04-0.167 Hz) with lateral thalamus, ACC.",10.1371/journal.pone.0066869
+eeg informed fmri rest,Allen 2013,core,,-
+eeg informed fmri rest,Cotič 2015,core,,-
+eeg informed fmri rest,Marcias 2015,core,,-
+eeg informed fmri rest,Grooms 2015,core,Significant stationary and dynamic correlations between infraslow (<0.1 Hz) EEG and BOLD; networks appear the unit of coupling.,-
+eeg informed fmri rest,Rusiniak 2015,core,"No group thalamic alpha activation; three subgroups: left MD decrease, positive thalamic activation, none.",10.17430/894573
+eeg informed fmri rest,hoshino 2015,core,,10.15083/00009089
+eeg informed fmri rest,Keinänen 2016,core,,-
+eeg informed fmri rest,Brueggen 2016,core,Occipital alpha power positively correlated with DMN BOLD and negatively with occipital/frontal; high inter-individual variability.,10.1016/j.jalz.2016.06.1067
+eeg informed fmri rest,Brueggen 2016,core,Occipital alpha power positively correlated with DMN BOLD in AD/HC first-level analysis.,10.1016/j.jalz.2016.06.047
+eeg informed fmri rest,Mareček 2016,core,"VB-PARAFAC spatial-temporal-spectral patterns stable across time and subjects, stably linked to fMRI networks (unlike standard bands); DMN-related pattern stronger in TLE.",-
+eeg informed fmri rest,Portnova 2017,core,Delta power strongest positive BOLD correlate; alpha/beta not reliable; alpha peak frequency and Higuchi FD (2-20 Hz) correlated with BOLD.,10.3389/fnhum.2017.00654
+eeg informed fmri rest,Mayhew 2017,core,16 s sliding-window alpha-BOLD correlations vary strongly; static network fully represented in ~10% of epochs; coupling depends on instantaneous alpha power.,10.1016/j.neuroimage.2017.04.051
+eeg informed fmri rest,Vaudano 2017,core,"Photosensitive GGE had greater alpha power and smaller alpha-related BOLD decreases in occipital, sensorimotor, ACC, SMA; abnormal visual thalamus connectivity.",10.1093/brain/awx009
+eeg informed fmri rest,Martynova 2017,core,,10.1016/j.clinph.2017.07.321
+eeg informed fmri rest,Huang 2018,core,fMRI global signal positively correlated with EEG global gamma (30-45 Hz) power and negatively with 4-20 Hz.,10.1016/j.jneumeth.2018.09.017
+eeg informed fmri rest,Wan 2018,core,BNM-visual cortex FC increase EC to EO correlated with alpha reactivity; leukoaraiosis reduced alpha reactivity.,10.1002/hbm.24395
+eeg informed fmri rest,Lamoš 2018,core,Three EEG spectral patterns relate to between-network connectivity dynamics; theta/low-alpha pattern related to visual and default mode network.,10.1088/1741-2552/aab66b
+eeg informed fmri rest,Babu Henry Samuel 2018,core,"Spontaneous alpha frequency fluctuations, not alpha power, inversely associated with visual cortex BOLD.",10.1016/j.neuroimage.2018.08.063
+eeg informed fmri rest,Jaime 2019,related,,10.1093/cercor/bhx310
+eeg informed fmri rest,Wang 2020,core,"Alpha-BOLD correlations with thalamus and frontal reduced in elderly; increased in frontal, insula, cingulate.",10.1016/j.clinph.2020.05.025
+eeg informed fmri rest,Zoubi 2020,core,"Microstate activity and transition regressors mostly anticorrelated with somatomotor, visual, attention networks; no DMN overlap.",10.1101/2020.08.14.251066
+eeg informed fmri rest,Michels 2021,core,Thalamo-cortical alpha-fMRI coupling only in controls; MCI aberrant coupling incl. DMN with PCC anticorrelation; amyloid linked to disrupted coupling in hippocampus/parahippocampus.,10.3389/fnagi.2021.631172
+eeg informed fmri rest,Jacob 2021,core,Aperiodic and periodic EEG power minimally associated with DMN; aperiodic power linked to auditory-salience-cerebellar (up) and prefrontal (down).,10.1016/j.neuroimage.2021.118705
+eeg informed fmri rest,Snyder 2021,core,,10.1016/j.biopsych.2021.02.829
+eeg informed fmri rest,Jacob 2021,core,"Aperiodic and periodic EEG minimally associated with DMN; aperiodic power increases with auditory-salience-cerebellar network, decreases with prefrontal; alpha/beta desync with visual/sensorimotor.",10.1101/2021.01.30.427861
+eeg informed fmri rest,Jiříček 2022,core,Source-space spatio-spectral EEG patterns stable and explain BOLD similarly to electrode-space and occipital alpha; no significant spatiotemporal match to BOLD ICs.,-
+eeg informed fmri rest,Marsh 2023,core,"After spatial deconvolution, alpha-BOLD negative correlations strongest in superficial and deep layers, suggesting top-down.",10.58530/2022/2196
+eeg informed fmri rest,Jiříček 2024,core,Five robust source-space spatio-spectral EEG patterns (beyond occipital alpha) with weak but significant BOLD spatial similarity; little relation to classical RSNs.,10.1101/2024.07.26.605087
+eeg informed fmri rest,Figueiredo 2024,core,High-amplitude BOLD cofluctuation events associated with higher delta and lower alpha power at ~6 s EEG-BOLD delay.,10.58530/2023/1030
+eeg informed fmri rest,Phadikar 2025,core,"Spatially dynamic networks (sliding-window scICA) correlate with time-varying EEG power; visual network volume with alpha; Pz alpha, theta, delta localized to visual, cerebellar, temporal networks.",10.3389/fnins.2025.1484954
+eeg informed fmri rest,Feige 2025,core,"IRDA/IRTA events correlated with 11 consensus areas (5 increased e.g. BA43, BA4; 6 decreased e.g. BA39, BA10, BA23); salience-like fronto-centro-temporal activity.",10.1016/j.bpsgos.2025.100661
+eeg informed fmri rest,Marsh 2025,core,"Negative alpha-BOLD correlation in visual cortex in 9/10; after deveining weaker in middle depths than deep and superficial, not seen with boxcar.",10.1101/2025.09.09.674189
+eeg informed fmri rest,Hampejs 2025,core,"Internal vs external thought classified (fMRI 65.4%, EEG 62.5%); alpha power negatively correlated with parietal/occipital BOLD.",10.1101/2025.10.31.684884
+eeg informed fmri rest,Jiricek 2026,core,"Alpha-BOLD coupling negative in sensory, positive in association cortex; VIP L6, excitatory L5 and GRIN2C maps explain R2=0.312 of spatial variance.",10.64898/2026.04.14.718407
+eeg informed fmri rest,Kucyi 2026,core,,10.82901/nemar.on007216.v1.0.0
+eeg informed fmri rest,Goncalves 2026,core,"BOLD clusters constant across subjects while alpha-BOLD SPMs highly variable, attributed to EEG.",10.1201/9781003759805-43
+rsn dmn,Laufs 2003,core,"Alpha power negatively correlated with lateral frontoparietal attention areas; 17-23 Hz beta positively correlated with retrosplenial, temporo-parietal and dorsomedial prefrontal (DMN-like) areas.",10.1073/pnas.1831638100
+rsn dmn,Scheeringa 2007,core,"Frontal theta (ICA component, 2-9 Hz) power negatively correlated with DMN; no positive correlations.",10.1016/j.ijpsycho.2007.05.017
+rsn dmn,Mantini 2007,core,Six RSNs from fMRI ICA; each network's BOLD correlated with a specific combination of delta-gamma EEG power (electrophysiological signature).,10.1073/pnas.0700668104
+rsn dmn,Mantini 2007,core,,-
+rsn dmn,Jann 2009,core,BOLD correlates of global alpha synchronisation (GFS) located in RSN areas including the DMN.,10.1016/j.neuroimage.2009.01.001
+rsn dmn,Jann 2010,core,All RSNs showed significant EEG covariance maps across broad frequencies; clustering recovered standard bands; maps differed between RSNs by band.,10.1371/journal.pone.0012945
+rsn dmn,Hlinka 2010,core,"EEG band powers explained 70% of DMN FC variance; delta r=-0.73, beta r=0.53; SEF95 correlated with DMN FC.",10.1016/j.neuroimage.2010.06.002
+rsn dmn,Musso 2010,core,EEG microstate occurrence/duration convolved with HRF gave BOLD maps resembling RSNs incl. DMN; cross-validated by BOLD ICA correlations.,10.1016/j.neuroimage.2010.01.093
+rsn dmn,Britz 2010,core,Four EEG microstate time courses convolved with HRF mapped onto four RSNs; no EEG correlate of the default mode network found.,10.1016/j.neuroimage.2010.02.052
+rsn dmn,Pasquale 2010,related,"MEG correlates of dorsal attention and default mode networks; RSNs manifest as synchronous band-limited power modulation mainly in theta, alpha, beta.",10.1073/pnas.0913863107
+rsn dmn,Hlinka 2010,related,Head motion inflates low-frequency fluctuations; electrophysiological correlate of DMN synchronisation; nonlinear FC contributions negligible.,-
+rsn dmn,Knyazev 2011,related,Only alpha band spatial patterns overlapped the DMN and correlated with DMN-related outcomes; self-referential thought enhanced posterior DMN alpha.,10.1016/j.brainres.2011.05.052
+rsn dmn,Zhan 2011,core,Shift from alpha- to theta-dominant state decreased DMN activity and increased other RSNs.,10.1109/iccme.2011.5876738
+rsn dmn,Meyer 2012,core,Electrophysiological correlation patterns of RSNs show large inter-subject variability and temporal fluctuations within subjects.,10.1007/s10548-012-0235-0
+rsn dmn,Mo 2012,core,Visual alpha power positively correlated with DMN BOLD only with eyes open; no correlation eyes closed.,10.1016/j.neuroimage.2012.11.058
+rsn dmn,Yuan 2012,core,"Thirteen microstates and ten RSNs; each RSN tied to one or several microstates, including the default mode network.",10.1016/j.neuroimage.2012.02.031
+rsn dmn,Duncan 2013,related,"Low coherence, mutual information and gamma-power coherence between DMN nodes, not stronger than to control area: no iEEG support for fMRI DMN.",10.1016/j.clinph.2013.03.028
+rsn dmn,Meyer 2013,core,Three methods incl. RSN timelines as regressors support that low-frequency EEG power to BOLD RSN correlation is unstable over time in eyes-open rest.,10.3389/fnhum.2013.00315
+rsn dmn,Hiltunen 2014,core,Infra-slow (0.01-0.1 Hz) fbEEG independent components selectively correlated with specific task-positive and task-negative RSNs.,10.1523/jneurosci.0276-13.2014
+rsn dmn,Neuner 2014,core,ACC delta linked to left parahippocampal BOLD; PCC beta-1 to right SMA; beta-2 PCC/precuneus to right frontal.,10.1371/journal.pone.0088214
+rsn dmn,Florin 2014,related,Sub-second neural events generate transient functional networks; RSNs split at higher temporal resolution; better neurovascular coupling models needed.,10.1016/j.conb.2014.10.006
+rsn dmn,Bridwell 2014,core,,10.1007/978-3-642-33045-2_9
+rsn dmn,Erdogan 2014,core,,10.7490/f1000research.1096534.1
+rsn dmn,Razavi 2014,core,Patients show slower EEG driving frequency of RSNs than controls.,10.7892/boris.60164
+rsn dmn,Schläpfer 2014,core,"Pre-stimulus DMN positively correlated with retention theta in low load, negatively at frontal-midline in high load (TANOVA p<0.05).",-
+rsn dmn,Fomina 2015,related,Theta and alpha (4-16 Hz) band power modulation pattern consistent with fMRI/PET DMN.,10.1109/embc.2015.7320143
+rsn dmn,Yuan 2015,core,Data-driven EEG-derived large-scale networks had spatially and temporally specific correspondence to fMRI RSNs.,10.1089/brain.2014.0336
+rsn dmn,Foster 2015,related,HFB co-activation during episodic retrieval; slow (<1 Hz) HFB fluctuations correlated at rest/sleep and matched rs-fMRI connectivity.,10.1016/j.neuron.2015.03.018
+rsn dmn,Nishida 2015,related,"Spatially delimited theta and whole/local alpha most promising qEEG correlates of DMN, frontoparietal and salience networks; time-domain methods add information.",10.1159/000363342
+rsn dmn,Bowman 2015,core,"Two DMN components sharing PCC voxels had opposite alpha correlations: PCC-mediofrontal positive (p=0.0052), PCC-parietal negative (p=0.0153).",10.1212/wnl.84.14_supplement.p6.021
+rsn dmn,Han 2016,core,Compares time-course-based and spatial-pattern-based approaches to find electrophysiological correlates of fMRI RSNs.,10.1109/embc.2016.7590639
+rsn dmn,Mattar 2016,core,"Regional FC variability negatively correlated with BOLD amplitude and positively with alpha power in simultaneously acquired EEG; DMN variability altered in autism, ADHD, schizophrenia.",10.1093/brain/aww151
+rsn dmn,Bänninger 2016,core,At rest DMN differently integrated via delta and beta common-phase synchronisation; reduced DMN-dAN anticorrelation and altered FM-theta coupling during WM.,10.7892/boris.92024
+rsn dmn,Bänninger 2016,core,Duplicate of ref07756.,10.24442/boristheses.867
+rsn dmn,Bowman 2017,core,"Of six alpha-related ICs, four contained DMN regions: one positively, others negatively correlated; overlapping mPFC/PCC with opposite signs.",10.1097/wnp.0000000000000411
+rsn dmn,Chuang 2017,related,"Source-space ICA reconstructed RSN spatial, temporal, spectral features better than sensor-space ICA.",10.1109/embc.2017.8037637
+rsn dmn,Grooms 2017,core,DC EEG-BOLD correlations resembled RSNs and varied substantially over time; consistent with quasiperiodic patterns.,10.1089/brain.2017.0492
+rsn dmn,Shah 2017,core,"DMN fMRI activation correlated positively with FDG SUV; EEG source differences dorsal DMN vs sensorimotor in delta, theta, alpha, beta-1.",10.1038/s41598-017-05484-w
+rsn dmn,Kyathanahally 2017,core,Parallel ICA without EEG downsampling revealed high-frequency (<100 ms periods) electrical substrates of RSNs incl. DMN.,10.3389/fninf.2017.00074
+rsn dmn,Mareček 2017,core,"PARAFAC spatial-temporal-spectral patterns stable over time and subgroups; some pattern power fluctuations correspond to large-scale network haemodynamics, unlike standard bands.",10.1162/neco_a_00933
+rsn dmn,Baenninger 2017,core,"DMN activation negatively associated with GFS delta and positively with GFS beta in patients, opposite in controls; extrastriate inversely related to GFS alpha1 in controls.",10.1089/brain.2016.0456
+rsn dmn,Katharina 2017,core,"DMN activation negatively coupled to GFS delta and positively to GFS beta in patients, opposite in controls.",10.7892/boris.91073
+rsn dmn,Brueggen 2017,core,,10.1016/j.clinph.2017.06.220
+rsn dmn,Katharina 2017,core,,-
+rsn dmn,Kucyi 2018,related,"Positive reproducible spatial correlation of fMRI FC with ECoG FC from slow (<1 Hz) fluctuations of 70-170 Hz broadband power, at rest and sleep; low-frequency bands less specific.",10.1523/jneurosci.0217-18.2018
+rsn dmn,Hunyadi 2018,core,HMM of fast EEG transient states yielded reproducible fMRI correlates resembling RSNs.,10.1016/j.neuroimage.2018.09.082
+rsn dmn,Rusiniak 2018,core,Alpha bursting segments more on DMN source channels; PCC-ABS regressor increased BOLD in precuneus and prefrontal cortex.,10.21307/ane-2018-010
+rsn dmn,Prestel 2018,core,"EEG IC band power (delta, theta, beta, gamma) maps spatially correlated with DMN (0.234<|r|<0.346); eye-movement component also; partly stable.",10.3389/fnhum.2018.00478
+rsn dmn,Keinänen 2018,core,"Fluctuations in infraslow fbEEG-BOLD correlation depend on RSN (DMN) connectivity strength and proximity to pial surface, not mean signal or motion.",10.1002/jnr.24257
+rsn dmn,Mazzonetto 2018,core,"Distinct DMN subcomponent-specific spatial-frequency EEG-fMRI correlation patterns; 64 channels adequate for cortical sources, deep regions poor.",-
+rsn dmn,Rizkallah 2019,related,PLV core networks correlate more with fMRI networks than PLI (zero-lag removal) networks.,10.1109/embc.2019.8857331
+rsn dmn,Marino 2019,core,EEG source-derived DMN alpha activity correlated with BOLD map overlapping DMN more than other bands.,10.3389/fnins.2019.01060
+rsn dmn,Kumral 2019,related,Older adults lower BOLD variability and lower 1-12 Hz amplitude variability mostly in DMN; beta 15-25 Hz variability increased; no significant EEG-fMRI variability correlation.,10.1101/646273
+rsn dmn,Bridwell 2019,core,,10.1007/978-3-030-00087-5_9
+rsn dmn,Bridwell 2019,core,,10.1007/978-3-319-62657-4_9-1
+rsn dmn,Bridwell 2019,core,,10.1007/9783030000875_9
+rsn dmn,Mash 2020,related,TD children showed consistently positive EEG alpha power-regional BOLD power relations; weak or negative in ASD; ASD reduced parieto-occipital alpha and thalamocortical overconnectivity.,10.1089/brain.2019.0693
+rsn dmn,Abreu 2020,core,EEG source RSNs overlapped fMRI RSNs with mean Dice 0.4; EEG and fMRI dFC states matched.,10.3389/fnins.2020.00323
+rsn dmn,Jacob 2020,core,,-
+rsn dmn,Mazzonetto 2020,core,Spatio-spectral analysis across all EEG bands and scalp topography revealed sub-component-specific EEG-fMRI correlation patterns within the DMN.,-
+rsn dmn,Glomb 2020,related,SC predicts EEG-FC beyond distance; SC-based smoothing increased resemblance between EEG-FC and fMRI-FC in correlation and community structure.,10.1162/netn_a_00147
+rsn dmn,Das 2020,related,"Greater intra-DMN slow-wave (<4 Hz) phase synchronisation, higher in memory; DMN causal outflow hub.",10.1101/2020.07.24.220566
+rsn dmn,Samogin 2020,related,"Within-RSN interactions characterised by node-position-dependent combinations of alpha (8-13 Hz), beta (13-30 Hz), gamma (30-80 Hz).",10.1002/hbm.25184
+rsn dmn,Teipel 2021,core,Anteriorised microstates in AD with reduced DMN expression; microstate time courses associated with rs-fMRI network time courses; anterior-posterior negative correlations reduced in AD.,10.3389/fneur.2021.637542
+rsn dmn,Daniel Arzate-Mena 2021,core,"Predictor from fluctuations around stationary EEG correlation pattern detected core DMN, executive control and salience nodes with high specificity.",10.1016/j.neuroimage.2021.118763
+rsn dmn,Rabuffo 2021,core,Neuronal cascades in connectome model produce BOLD co-activation bursts shaping RSN dynamics; supported by EEG-fMRI.,10.1523/eneuro.0283-21.2021
+rsn dmn,Qin 2021,core,"Increased alpha-BOLD covariation in thalamus and cortex; high alpha inhibited dFC in controls but enhanced dFC in thalamus, caudate, DMN in IGE.",10.1109/tbme.2020.3026055
+rsn dmn,Clancy 2021,core,Alpha-tACS augmented alpha and strengthened fMRI and source alpha connectivity within DMN core; alpha increase mediated DMN enhancement.,10.1101/2021.06.11.447939
+rsn dmn,Zhong 2022,related,rs-fMRI fluctuation frequency higher in older adults and men; not mediated by EEG frequency but linked to EEG entropy; fMRI-EEG amplitude ratio higher in young.,10.1002/hbm.25823
+rsn dmn,Clancy 2022,core,Alpha-tACS augmented alpha and strengthened DMN fMRI and alpha connectivity; alpha increase mediated DMN enhancement.,10.1073/pnas.2110868119
+rsn dmn,Das 2022,related,Intra-DMN phase synchronisation greater in slow-wave (<4 Hz); DMN cross-network interactions higher in beta and gamma; DMN causal outflow hub.,10.1016/j.neuroimage.2022.118927
+rsn dmn,Zhang 2023,core,MEG-ALFF increased in EC at parietal sensors alpha-beta; sensorimotor MEG-ALFF overlapped fMRI EC-EO differences at slow-3 (0.073-0.198 Hz); fMRI-ALFF may reflect ALFF of neural activity.,10.1093/cercor/bhac124
+rsn dmn,Tripathi 2023,related,Stronger DMN-DAN anticorrelation associated with higher alpha and beta peak frequencies; higher alpha peak linked to stronger within-network DMN/DAN connectivity; stronger in females.,10.1101/2023.02.19.529136
+rsn dmn,Ingram 2024,core,HMMs on each modality distinguished EO/EC; EEG states' BOLD correlates resembled alpha-BOLD maps; some state time courses correlated across modalities.,10.1002/hbm.26746
+rsn dmn,Lopez 2024,related,Positive association between posterior alpha and thalamus-visual network rs-fMRI connectivity only in Amy-/Edu+ subgroup (interaction p < 0.05).,10.1016/j.neurobiolaging.2024.02.008
+rsn dmn,Meier 2024,core,Open BIDS dataset with personalized TVB models predicting fMRI dynamic FC and EEG alpha bimodality.,10.1101/2024.04.17.589718
+rsn dmn,Xavier 2024,core,"Consistent RSN-EEG band power correlations across subjects and datasets, varying with RSN, band and HRF delay but not EEG space.",10.1101/2024.05.22.595342
+rsn dmn,Xie 2024,core,"rsfMRI network state dynamics associated with EEG events at DMN: SO-coupled spindles, gamma events, slow oscillations.",10.58530/2024/3414
+rsn dmn,Jiricek 2025,core,Source-space spatio-spectral EEG patterns reproducible; weak but significant spatial similarity to BOLD signatures; no significant relation to ICA RSNs.,10.3389/fnins.2025.1549172
+rsn dmn,Xavier 2025,core,"Consistent RSN-band correlations across HRF delays 2-10 s: negative delta-DMN, positive alpha-DMN, negative alpha-visual/DAN, positive delta-visual/somatomotor; not dependent on EEG space.",10.1162/imag.a.37
+rsn dmn,Ma 2025,core,Alpha tACS tightened coupling between alpha power fluctuations and posterior DMN (PCC-angular) connectivity; no change for other bands/networks.,10.1101/2025.01.27.635137
+rsn dmn,Ma 2025,core,Alpha tACS tightened dynamic coupling between alpha power and posterior DMN connectivity (PCC-angular gyrus); no change for other bands/networks.,10.1523/eneuro.0449-24.2025
+rsn dmn,Zhong 2025,related,Duplicate preprint: macrovascular correction strengthens EEG-rs-fMRI links; sex modulates; EEG complexity relates to RSFA.,10.1101/2025.06.06.658306
+rsn dmn,Bs 2025,core,"DMN BOLD corresponds to multiple EEG band powers especially at midline; DMN similar in rest and light sleep, deviates in N2 and largely in N3.",10.32388/9l3l83
+rsn dmn,Phadikar 2025,core,"Group jICA found 45 resting components; DMN active in alpha and theta, somatomotor in alpha; older adults stronger FC.",10.1109/icip55913.2025.11084549
+rsn dmn,Shareef-Trudeau 2026,core,BIDS EEG-fMRI dataset ~1.33 h per person for rest-state experience and cross-session reliability.,10.64898/2026.02.04.703882
+rsn dmn,Phadikar 2026,core,gjICA identified 63 multimodal components; depression showed widespread multimodal connectivity and reduced EEG with increased fMRI component expression.,10.1002/hbm.70599
+rsn dmn,Cha 2026,core,Public multimodal dataset including eyes-closed rest simultaneous EEG-fMRI.,10.1038/s41597-026-06616-6
+rsn dmn,Zhong 2026,related,Macrovascular correction strengthens EEG-rs-fMRI associations; sex modulates associations; EEG complexity relates to RSFA.,10.1162/imag.a.1092
+rsn dmn,Cruz 2026,core,LOSO-validated three-state fusion HMM: dominant backbone state plus two transient alternatives with differing BOLD-EEG structure.,10.64898/2026.04.04.716444
+rsn dmn,Kucyi 2026,core,Simultaneous EEG-fMRI gradCPT and rest with experience sampling.,10.18112/openneuro.ds007216.v1.0.0
+rsn dmn,Kucyi 2026,core,"Rest and gradCPT EEG-fMRI with carbon wire loops, ECG, surveys; supports test-retest of EEG-fMRI relationships.",10.82901/nemar.on007216
+rsn dmn,Cha 2026,core,"gradCPT, rest EO/EC, checkerboard EEG-fMRI+DWI, n=28.",10.82901/nemar.on006040
+rsn dmn,Cha 2026,core,"n=28 (16 female, 19-42 y), 64-ch EEG, 3T, includes resting state.",10.82901/nemar.on006040.v1.0.0
+rsn dmn,Hampejs 2026,core,"Inward vs outward experience classified (fMRI 65.4%, EEG 62.5%); resting alpha power negatively correlated with parietal and occipital BOLD.",10.1038/s41598-026-67013-y
+hrf neurovascular biophysical,Chien ,core,,-
+hrf neurovascular biophysical,Nunez 2000,related,"EEG and fMRI arise from generally distinct cell groups within synaptic action fields, which may or may not overlap; caution for co-registration.",10.1023/a:1026683200895
+hrf neurovascular biophysical,Kang 2003,core,"Patient-specific HRFs gave larger or similar activated areas and additional areas in 5 patients, mostly concordant with EEG/MRI localisation.",10.1016/s1053-8119(03)00290-8
+hrf neurovascular biophysical,Stefanovic 2005,core,CMRO2-CBF coupling slope 0.46+/-0.05 for motor task; IED-induced coupling 0.48+/-0.17 in two cases; preserved coupling.,10.1016/j.neuroimage.2005.05.038
+hrf neurovascular biophysical,Riera 2005,related,Mesoscopic dynamic equations with observation equations for EEG and fMRI; parameter estimation for activation and effective connectivity in neural masses.,10.1098/rstb.2005.1646
+hrf neurovascular biophysical,Fukunaga 2005,core,"Rest fluctuations 0.01-0.1 Hz, strongest in early NREM sleep; BOLD/perfusion ratio indicates metabolic component (rest 1.80 vs breath-hold 2.82).",10.1038/sj.jcbfm.9591524.0345
+hrf neurovascular biophysical,Wan 2006,core,Source power and neuronal efficacy (Friston 2000 hemodynamic model) linearly correlated; neurovascular coupling acts as power transducer.,10.1016/j.neuroimage.2006.03.040
+hrf neurovascular biophysical,Lu 2006,core,"Deconvolution detected larger volumes, extra activations in some subjects and higher adjusted R2 than fixed HRFs.",10.1016/j.neuroimage.2005.11.040
+hrf neurovascular biophysical,Lu 2006,core,Voxel-specific HRF estimated on training data gave higher adjusted R2 than fixed-HRF GLM in 18 of 21.,10.1016/j.neuroimage.2006.08.023
+hrf neurovascular biophysical,Babajani 2006,related,Extended neural mass model of minicolumns drives extended Balloon model to generate fMRI with MEG/EEG.,10.1109/tbme.2006.873748
+hrf neurovascular biophysical,Riera 2006,related,Couples canonical neural mass (three subpopulations) with electrovascular coupling and extended balloon model for EEG-fMRI fusion; recursive optimisation for inference.,10.1002/hbm.20230
+hrf neurovascular biophysical,Deneux 2006,related,Nonlinear hemodynamic models fitted by energy minimization with adapted Fisher test; method to estimate cortical activity from simultaneous fMRI-EEG on synthetic data; blood flow nonlinear in synaptic activity.,-
+hrf neurovascular biophysical,Riera 2007,core,Local linearization filter estimated states/parameters of local electrovascular coupling model from EEG and fMRI.,10.1002/hbm.20278
+hrf neurovascular biophysical,Jacobs 2007,core,"HRF peak times longer in 0-2 years; HRF amplitude decreased with spike frequency, violating GLM assumptions.",10.1016/j.neuroimage.2007.11.056
+hrf neurovascular biophysical,Sotero 2007,related,Model driven by number of active synapses produces realistic EPs and BOLD; reproduces alpha rhythm and alpha-BOLD correlations; explores negative BOLD.,10.1016/j.neuroimage.2007.08.001
+hrf neurovascular biophysical,de Munck 2007,core,Data-driven alpha response function: thalamus mainly positive and peaks earlier than occipital/parietal; cortical ARF peak pattern like travelling wave.,10.1016/j.neuroimage.2007.01.022
+hrf neurovascular biophysical,Martuzzi 2008,related,"BOLD corresponded with eLFP gamma (44-78 Hz) in V1, plus <14 Hz and >100 Hz; extrastriate correspondence included additional frequencies.",10.1152/jn.90335.2008
+hrf neurovascular biophysical,Uludaǧ 2008,core,,10.1016/j.clinph.2008.04.039
+hrf neurovascular biophysical,Rauch 2008,related,"BP554 reduced MUA without affecting LFP or BOLD, indicating efferent spiking adds little metabolic burden; LFP better BOLD predictor.",10.1073/pnas.0800312105
+hrf neurovascular biophysical,Yeşilyurt 2009,related,"N2 VEP (~80 ms) co-varies with BOLD approximately linearly, deviates at zero N2; stimulus IRF and intrinsic resting IRF have different dynamics.",10.1038/jcbfm.2009.224
+hrf neurovascular biophysical,Rosa 2009,core,"BOLD changes associated with spectral profile changes, notably relative power of high vs low frequencies, not one band.",10.1016/j.neuroimage.2009.09.011
+hrf neurovascular biophysical,Daunizeau 2009,related,"Reviews biophysical plausibility and statistical inversion of DCM for fMRI and EEG/MEG; proposes stochastic, plastic and field DCMs.",10.1016/j.neuroimage.2009.11.062
+hrf neurovascular biophysical,Babajani-Feremi 2010,related,VBEM inversion of multi-area ENMM (integrated fMRI/EEG/MEG model) validated across SNRs.,10.1016/j.mbs.2010.10.009
+hrf neurovascular biophysical,Bojak 2010,related,Cortical mean field model with realistic head model simultaneously predicts EEG and BOLD.,10.1007/s10548-010-0140-3
+hrf neurovascular biophysical,Liu 2010,related,Neural response nonlinear only for ISI<0.2 s; BOLD nonlinearity vascular (refractory) for 0.25<ISI<4.2 s; strong linear relation between BOLD effect size and integrated power of event-related synaptic current after modelling refra,10.1016/j.neuroimage.2010.01.017
+hrf neurovascular biophysical,Whittingstall 2010,related,EEG LORETA source correlated with visual contrast in V1; impulse response function between V1 current density and BOLD resembled primate intracortical-fMRI IRF.,10.1016/j.mri.2010.03.042
+hrf neurovascular biophysical,Grouiller 2010,core,Optimised gamma-function HRFs changed activation patterns dramatically; canonical HRF cannot be assumed in epilepsy.,10.1002/hbm.20925
+hrf neurovascular biophysical,Kilner 2010,core,,10.1007/978-3-540-87919-0_22
+hrf neurovascular biophysical,Voges 2010,core,Simulated BOLD shows sub- and supra-linearity depending on spike frequency; negative BOLD needs strong deactivation after excitatory peak.,-
+hrf neurovascular biophysical,Rosa 2011,core,"BOLD depends on synaptic and spiking activity; at low firing synaptic input dominates, at high firing both required.",10.1371/journal.pcbi.1002070
+hrf neurovascular biophysical,Bojak 2011,related,Neural population model on cortical mesh predicts EEG and BOLD simultaneously from same neural activity.,10.1098/rsta.2011.0080
+hrf neurovascular biophysical,Yuan 2011,core,Positive BOLD correlated with single-trial alpha (8-13 Hz) and beta (13-30 Hz) decreases in contralateral sensorimotor cortex; negative BOLD ipsilateral showed no EEG correlation.,10.1523/jneurosci.5312-10.2011
+hrf neurovascular biophysical,Duru 2011,core,Nonlinear relationship between mean EEG source power and neuronal efficacy driving BOLD estimated with extended Balloon model.,10.1109/iembs.2011.6091622
+hrf neurovascular biophysical,Voges 2011,related,"Simulated BOLD to spikes sub- and supra-linear depending on early/late part, spike frequency and excitation; negative BOLD requires long strong excitatory undershoot.",10.1007/s10548-011-0190-1
+hrf neurovascular biophysical,Pouliot 2011,core,Significant Volterra nonlinearities in all patients and modalities; in one patient nonlinearities enabled focus identification that linear analysis missed.,10.1016/j.jneumeth.2011.11.016
+hrf neurovascular biophysical,Deneux 2011,core,,-
+hrf neurovascular biophysical,Conner 2011,related,"Mid-gamma (60-120 Hz) power correlated positively (r2=0.16), beta negatively (r2=0.09) with BOLD; 22% variance explained, 28% with lobe.",10.1523/jneurosci.1457-11.2011
+hrf neurovascular biophysical,Daunizeau 2012,core,Neural fluctuations inferred by stochastic DCM for fMRI explain changes in concurrent EEG frequency spectrum; fMRI activation associated with EEG frequency modulation.,10.3389/fncom.2012.00103
+hrf neurovascular biophysical,Musall 2012,related,"EEG power explained by linear combination of LFP power and inter-electrode synchrony, strongest in gamma; synchrony can raise EEG while LFP falls.",10.1093/cercor/bhs389
+hrf neurovascular biophysical,Biessmann 2012,core,Non-separable spatiotemporal deconvolution improves decoding of neural signals from fMRI vs separable HRF models.,10.1016/j.neuroimage.2012.04.015
+hrf neurovascular biophysical,Rosa 2012,core,Compares coupling functions linking fMRI to EEG spectral features; Bayesian PPMs; biophysical model of synaptic vs spiking contributions to haemodynamics.,-
+hrf neurovascular biophysical,Leopold 2012,related,"Reviews simultaneous fMRI-electrophysiology identifying neural correlates of rs-FC, coherence across cortex, laminae and hemispheres, and limits of fMRI correlation.",10.1016/j.neuroimage.2011.10.059
+hrf neurovascular biophysical,Palva 2012,related,"Electrophysiological ISFs (0.01-0.1 Hz) correlate with BOLD ISFs, amplitude ISFs of fast activity and behavioural ISFs; likely same phenomenon.",10.1016/j.neuroimage.2012.02.060
+hrf neurovascular biophysical,Storti 2013,core,Individual-based HRF outperformed four standard HRFs; same HRF across patients biases activation maps.,10.1016/j.clinph.2013.05.024
+hrf neurovascular biophysical,Mullinger 2013,core,"Poststimulus BOLD amplitude and sign in contra- and ipsilateral sensorimotor cortex depend on poststimulus 8-13 Hz synchrony, with concordant CBF and metabolism changes.",10.1073/pnas.1221287110
+hrf neurovascular biophysical,Leite 2013,core,EEG-BOLD transfer function metrics from EEG ICA outperformed boxcar approach; frequency-weighted metrics beat power-only metrics.,10.3389/fneur.2013.00001
+hrf neurovascular biophysical,Karahanoğlu 2013,core,"Total activation regularization deconvolves BOLD into activity-inducing signals, recovers RSNs, localizes epileptogenic regions with EEG-fMRI.",10.5075/epfl-thesis-5858
+hrf neurovascular biophysical,Sclocco 2014,core,Model of spectral profile changes preserving rhythm distinction better captured BOLD correlations; including non-task rhythms improved.,10.3389/fnhum.2014.00186
+hrf neurovascular biophysical,Proulx 2014,core,HRF variability larger between subjects than regions; task-derived subject-specific HRF increased sensitivity for BOLD responses to EEG epileptiform activity.,10.1016/j.neuroimage.2014.02.018
+hrf neurovascular biophysical,Sanz‐Leon 2014,related,"Generalized large-scale brain network model simulating simultaneous EEG, MEG and fMRI outputs; neuroinformatics platform.",10.70675/95aa5361zb69ez4251z8f52zdb68cf9af526
+hrf neurovascular biophysical,Wu 2015,core,Procedure retrieves resting-state HRF; typical rest HRF shape presented and modified by eyes open vs closed and propofol.,10.1109/embc.2015.7319771
+hrf neurovascular biophysical,Becker 2015,related,SJ3D model: inverse relation of cortical firing and alpha LFP explains negative alpha-BOLD; tonic/burst modes critical.,10.1371/journal.pcbi.1004352
+hrf neurovascular biophysical,Beers 2015,core,IED-related HRFs varied by patient and spike location and deviated from canonical HRF; recommends flexible HRF models.,10.1002/hbm.23008
+hrf neurovascular biophysical,Wu 2015,core,Procedure retrieves resting-state HRF; HRF shape changes between eyes open and closed.,10.7287/peerj.preprints.1317v1
+hrf neurovascular biophysical,Wu 2015,core,Resting-state HRF retrieval; HRF shape changes eyes open vs closed.,10.7287/peerj.preprints.1317
+hrf neurovascular biophysical,Havlíček 2015,related,,10.1016/j.neuroimage.2015.07.078
+hrf neurovascular biophysical,Murta 2016,core,"Of IED amplitude, width, slope, energy, extent, only sharp-wave width explained additional BOLD variance.",10.1016/j.neuroimage.2016.08.001
+hrf neurovascular biophysical,Ma 2016,related,"Resting haemodynamics modelled by convolving excitatory neural activity with deconvolved/gamma-variate HRFs; coupling fast in awake, slower under urethane.",10.1073/pnas.1525369113
+hrf neurovascular biophysical,Murta 2016,core,"BOLD positively with gamma, negatively with alpha, beta and PAC beta-gamma; PAC explained unique BOLD variance.",10.1016/j.neuroimage.2016.08.036
+hrf neurovascular biophysical,Feige 2016,core,BOLD increases commonly precede EEG power increases by seconds; zero-lag correlations mostly negative.,10.1016/j.neuroimage.2016.09.027
+hrf neurovascular biophysical,Song 2016,related,High LFP bands contributed more to CBF in epileptogenic cortex; larger functional hyperaemia coefficient and higher baseline oxygen metabolism.,10.1109/tbme.2015.2461496
+hrf neurovascular biophysical,Friston 2016,related,Introduces DCM with biophysical neuronal and haemodynamic models; neural-mass DCM for EEG evoked responses.,10.1007/978-1-4939-5611-1_8
+hrf neurovascular biophysical,Keles 2016,related,Confirmed delayed alpha (8-16 Hz) modulation of posterior hemodynamics; beta modulation likely from alpha-beta coupling; inferior sites dominated by muscle.,10.1016/j.neuroimage.2016.05.058
+hrf neurovascular biophysical,Gonçalves Murta 2016,related,Low-frequency phase-high gamma amplitude coupling explains BOLD variance beyond band powers.,-
+hrf neurovascular biophysical,Wu 2016,related,,10.1098/rsta.2015.0190
+hrf neurovascular biophysical,Mullinger 2017,core,"Post-stimulus BOLD/CBF undershoot amplitude depended on post-stimulus alpha power; CMRO2-CBF coupling differs between phases; neural, likely inhibitory.",10.1016/j.neuroimage.2017.06.020
+hrf neurovascular biophysical,Murphy 2017,related,Both imaging signals correlate better with MUA than LFP; calcium-haemodynamic delays increase by 600 ms posteriorly; haemodynamic FC differs from calcium FC.,10.1016/j.neuroimage.2017.12.070
+hrf neurovascular biophysical,Lachert 2017,related,Hemodynamic delay relative to EEG on average 2.8 s; HbO negatively correlated with alpha (r2 = -0.69) and beta (r2 = -0.54); HbR positive (r2 = 0.5).,10.1038/s41598-017-15770-2
+hrf neurovascular biophysical,Croce 2017,related,Bayesian sequential Monte Carlo on combined data improved reconstruction of both electrical and haemodynamic activity.,10.1088/1741-2552/aa7321
+hrf neurovascular biophysical,Eyndhoven 2017,core,,-
+hrf neurovascular biophysical,Schirner 2017,related,Restricted-access data underlying hybrid brain model; no results in abstract.,10.17605/osf.io/mndt8
+hrf neurovascular biophysical,Friston 2017,related,"Replaces Taylor approximation with laminar canonical microcircuit, enabling fusion of haemodynamic and electrophysiological responses and testing neurovascular coupling hypotheses.",10.1016/j.neuroimage.2017.02.045
+hrf neurovascular biophysical,Pang 2018,related,"Alpha and BOLD do not cause one another; both arise from high/low-frequency components of same activity, anticorrelated via corticothalamic and intrathalamic feedback strength.",10.1016/j.neuroimage.2018.07.031
+hrf neurovascular biophysical,Prando 2018,related,Investigates how modelling endogenous fluctuations affects resting EC estimates.,10.1016/j.ifacol.2018.09.206
+hrf neurovascular biophysical,Frassle 2018,related,"Reviews DCM for fMRI and M/EEG, clinical applications, methodological challenges and advances.",10.1002/wcs.1460
+hrf neurovascular biophysical,Valdes-Hernandez 2018,core,"Five NBR mechanisms; NDA and ANC classifiable from BOLD alone; LCI, ABS, VBB may need extra modalities; parameter estimators accurate.",10.1101/392290
+hrf neurovascular biophysical,Prokopiou 2019,core,CSC-detected EEG events gave activation maps concordant with RT-based maps and consistent FIR HRFs.,10.1109/embc.2019.8857311
+hrf neurovascular biophysical,Labounek 2019,core,EEG spatiospectral pattern time courses related to LSBNs; derived HRF peaks earlier than canonical.,10.1016/j.jneumeth.2019.02.012
+hrf neurovascular biophysical,Wu 2019,core,EEG delta amplitude peaks in N3 while fMRI fluctuation amplitude peaks in N2; cross-state mismatch suggests nonlinear neurovascular relation.,10.1007/s41105-019-00232-1
+hrf neurovascular biophysical,Schirner 2019,core,Biophysical brain network models constrained by multimodal data and linked to simultaneous EEG-fMRI to reverse-engineer neural dynamics.,10.17169/refubium-1775
+hrf neurovascular biophysical,Jafarian 2020,related,"fMRI localises sources, M/EEG DCM generates neuronal drive functions that feed a neurovascular model fitted to fMRI; Bayesian model comparison of coupling hypotheses; code in SPM.",10.1016/j.neuroimage.2020.116734
+hrf neurovascular biophysical,Li 2020,related,Alpha and beta band EEG regressors gave higher sensitivity and specificity than canonical boxcar; HbR slightly outperformed HbO.,10.1109/tbme.2020.2971679
+hrf neurovascular biophysical,Prokopiou 2020,core,EEG-detected events via convolutional sparse coding explain slow BOLD oscillations and yield consistent HRFs across subjects in rest and task.,10.1101/2020.09.09.290296
+hrf neurovascular biophysical,Prokopiou 2020,core,"BOLD described as convolution of linear combination of band power profiles with HRF; beta dominates task, all bands at rest; HRF varies, negative in parietal/occipital.",10.1101/2020.06.29.178483
+hrf neurovascular biophysical,Sitnikova 2020,core,Network-specific HDR to spontaneous EEG state transitions; DMN HDR associated with cerebrovascular marker and predicted memory-linked EEG changes.,10.1101/2020.05.05.079749
+hrf neurovascular biophysical,Mierzwinski 2020,core,Occipital haemodynamic changes not explained by local EEG (local decoupling); frontal eye field EEG could explain them via network interactions.,-
+hrf neurovascular biophysical,Suarez 2021,core,Windkessel model with neuronal and O2 dynamics classifies four mechanisms of negative BOLD responses; GLM suffices to represent the four NBR types.,10.3389/fneur.2021.659081
+hrf neurovascular biophysical,Prokopiou 2022,core,"Source-space block-structured models: resting BOLD adequately linear; band contribution region-specific; sensorimotor positive HRF, lateral occipital and parietal negative HRF.",10.1007/s10548-022-00898-w
+hrf neurovascular biophysical,Elshahabi 2022,core,"Band- and RSN-specific lags: positive EEG-BOLD correlations at ~6-8 s BOLD delay, negative at ~20-26 s; canonical global HRF insufficient.",10.1101/2022.08.28.505586
+hrf neurovascular biophysical,Schirner 2022,related,Fitted brain network models can jointly predict EEG and fMRI and infer unobservable neural activity such as firing.,10.1007/978-3-031-07121-8_30
+hrf neurovascular biophysical,Hermes 2022,core,,10.1007/978-3-031-07121-8_25
+hrf neurovascular biophysical,Jacob 2023,core,Proposes metabolism is 'invoked' by non-local regions as well as locally evoked; combining EEG with fMRI needed to probe flexible neurovascular coupling during rest.,10.3389/fnhum.2023.976036
+hrf neurovascular biophysical,Guthrie 2023,core,DMN neurovascular coupling reduced in ACEI group vs controls; ARB group like controls.,10.1002/alz.075882
+hrf neurovascular biophysical,Wu 2024,related,GSD algorithm reduces DCM computation time by over 50% with comparable parameter estimation.,10.1016/j.neuroimage.2024.120954
+hrf neurovascular biophysical,Kung 2024,core,EOEC: negative PAC between EEG alpha and visual fMRI; rest: AAC between Oz gamma and 0.15-0.25 Hz visual fMRI; state-dependent coupling.,10.1016/j.neuroimage.2024.120535
+hrf neurovascular biophysical,Jacob 2025,core,"Alpha-BOLD coupling lag diverse in DMN: early (0-2 s) posterior DMN, thalamus, brainstem; canonical (4-6 s) anterior DMN; lag greater with stress and in SZ.",10.1101/2025.01.14.25320216
+hrf neurovascular biophysical,Jacob 2025,core,"Alpha-BOLD coupling early (0-2 s) in posterior DMN, thalamus, brainstem; anterior DMN at 4-6 s; lags longer in schizophrenia and with stress.",10.1016/j.bpsc.2025.11.002
+hrf neurovascular biophysical,Wang 2025,core,Fusiform NVMC (CBF/FCS) differed between faces and scrambled (P<0.001); whole-brain NVMC decreased with face regularity/familiarity.,10.3934/era.2025107
+hrf neurovascular biophysical,Van de Steen 2025,related,"Reviews DCM for task and resting fMRI, neural mass DCM for M/EEG, multimodal M/EEG-fMRI fusion to infer neurovascular coupling, variational Bayes and PEB.",10.1007/978-1-0716-4438-6_8
+hrf neurovascular biophysical,Zhong 2025,related,EEG theta and alpha fractional power and coherence associated with CMRO2; CMRO2 primary but partial mediator of EEG-fMRI associations; sex differences.,10.1101/2025.11.04.686568
+hrf neurovascular biophysical,Cai 2025,core,Whole-brain epilepsy HRF library with four shape groups; HRF varies with anatomy and pathology.,10.64898/2025.12.16.694757
+hrf neurovascular biophysical,Sirpal 2026,core,"Stroke delayed, attenuated BOLD; EEG LFO (0.1-1.5 Hz)-BOLD lag shifted; ipsilesional coupling scaled with Fugl-Meyer; robust across HRF models.",10.1016/j.nicl.2026.103989
+hrf neurovascular biophysical,Knutsson 2026,related,"Balloon/Windkessel model family reviewed incl. DCM, stochastic state-space and EEG-fMRI generative frameworks; limits: neurovascular coupling uncertainty and identifiability.",10.1016/j.mri.2026.110775
+hrf neurovascular biophysical,Long 2026,core,Beta bursts elicited positive contralateral motor HRF during movement but negative at rest; other regions negative in both.,10.1162/imag.a.1255
+hrf neurovascular biophysical,Zhong 2026,related,"CMRO2 only partially mediated EEG-fMRI relationships; EEG-CMRO2 association varies across networks, bands and sex.",10.1177/0271678x261479952
+hrf neurovascular biophysical,Chien 2026,core,,-
+hrf neurovascular biophysical,Soliman 2026,core,Will test whether psilocybin alters HRF using EEG as vascularly unmediated reference.,10.17605/osf.io/hba3y
+vigilance arousal,Olbrich 2007,core,EEG vigilance stages (2 s segments) associated with widespread BOLD increases/decreases; frontal alpha anteriorisation linked to stronger occipital BOLD decreases.,10.1055/s-2007-991877
+vigilance arousal,Tyvaert 2008,core,"Alpha: positive BOLD thalami/putamen, negative occipital/parietal/frontal; theta negative parietal/temporal/frontal; spindles positive thalami/putamen; rhythms explained >=5% variance in 6.8+/-8.9% of grey matter voxels.",10.1016/j.clinph.2008.07.284
+vigilance arousal,Olbrich 2008,core,"Declining EEG-vigilance stages (A2-B3 vs A1) linked to BOLD increases in occipital, ACC, frontal, parietal, temporal and decreases in thalamus.",10.1016/j.neuroimage.2008.11.014
+vigilance arousal,Formaggio 2008,core,"No alpha power difference eyes closed; eyes open alpha increased inside magnet, attributed to wakefulness change not field effect.",10.1177/197140090802100504
+vigilance arousal,Olbrich 2008,core,"Computer-based EEG-vigilance stages as regressors linked to occipital, parietal, frontal BOLD; borderline patients faster vigilance decline.",10.1055/s-2008-1072979
+vigilance arousal,Larson‐Prior 2009,core,,10.1073/pnas.0900924106
+vigilance arousal,Sadaghiani 2010,core,"Upper alpha (10-12 Hz) GFP positively correlated with cingulo-insular-thalamic network, negatively with dorsal attention network.",10.1523/jneurosci.1004-10.2010
+vigilance arousal,Tagliazucchi 2012,core,FC between 20 ICA cortical regions and bilateral thalamus classifies sleep stages with accuracies over 0.8 for 60 s epochs; generalises to two datasets.,10.1016/j.neuroimage.2012.06.036
+vigilance arousal,Laufs 2012,core,"50% of subjects left wakefulness by minute 5; vigilance switches up to 1/min; RSN-based sleep stage classifier 87%, <70% without thalamus.",10.1055/s-0032-1301533
+vigilance arousal,Wong 2013,core,"Global signal amplitude negatively correlated with EEG vigilance across subjects; caffeine raised vigilance, lowered GS amplitude, increased DMN-TPN anticorrelation.",10.1016/j.neuroimage.2013.07.057
+vigilance arousal,Ly 2013,core,,-
+vigilance arousal,Kinreich 2014,core,"Before theta/alpha crossover, alpha modulation linked to decreased medial thalamus activity; after, decreased anterior salience and theta-related posterior salience variance.",10.1016/j.neuroimage.2014.04.044
+vigilance arousal,Tagliazucchi 2014,related,,10.1016/j.neuron.2014.03.020
+vigilance arousal,Sämann 2015,core,Predicts vigilance fluctuations from fMRI to exclude sleepy subjects or low-vigilance windows before FC analysis.,10.1055/s-0035-1557992
+vigilance arousal,Sämann 2015,core,Duplicate: SVM vigilance prediction applied to rs-fMRI N>225.,10.1055/s-0035-1558032
+vigilance arousal,Chang 2016,related,fMRI arousal template expression over time closely approximates electrophysiological arousal measured by LFP.,10.1073/pnas.1520613113
+vigilance arousal,Wen 2016,core,"Broadband scale-free EEG power coupled with global fMRI signal, hemodynamics lagging ~5 s; arousal-dependent.",10.1523/jneurosci.0187-16.2016
+vigilance arousal,Marawar 2017,core,Temporal theta and delta power correlated with BOLD in almost mutually exclusive distributions.,10.1097/wnp.0000000000000309
+vigilance arousal,Allen 2017,core,"Dynamic FNC states replicated; thalamocortical anticorrelation state linked to reduced alpha, increased delta/theta (drowsiness), more common eyes closed.",10.1007/s10548-017-0546-2
+vigilance arousal,Falahpour 2017,core,"EC showed stronger negative vigilance correlations in DMN and positive in thalamus/insula than EO; fMRI template vigilance estimates correlated with EEG vigilance, beat global signal.",10.1101/234179
+vigilance arousal,Haimovici 2017,core,Coarse-grained dynamic connectivity states map onto wakefulness and sleep; drowsiness may explain reported metastable states.,10.1038/s41598-017-06389-4
+vigilance arousal,Falahpour 2018,core,Template-based fMRI vigilance estimates correlated with EEG vigilance and outperformed global signal; EC stronger DMN negative correlation.,10.1016/j.neuroimage.2018.03.012
+vigilance arousal,Xu 2018,core,GSR impact on dFC spatially heterogeneous; windowed GS magnitude associated with EEG power; DMN anticorrelation states unaffected.,10.1016/j.neuroimage.2018.02.036
+vigilance arousal,Falahpour 2018,core,"GSR positively shifts BOLD-vigilance correlations: fewer negative (visual cortex), new positive (cingulate), consistent with temporal censoring.",10.1089/brain.2018.0645
+vigilance arousal,Falahpour 2018,core,"GSR positively shifts BOLD-vigilance correlations, reducing negative visual cortex correlations and creating positive cingulate correlations, consistent with temporal censoring.",10.1101/433912
+vigilance arousal,Chand 2018,core,"High vs low vigilance activated thalamus, ACC, midbrain, LC; SVM predicted vigilance at 70.2369% (global signal 70.2562%).",-
+vigilance arousal,Kanupriya 2018,core,Occipital alpha-V1 BOLD correlation significantly negative in wake and less negative in N2; alpha-pulvinar correlation positive in N2.,-
+vigilance arousal,Liu 2018,related,"Widespread fMRI transients co-occur with LFP spectral shifts toward low frequencies; cortical positive transients with basal forebrain negative transients, indicating arousal drops.",10.1038/s41467-017-02815-3
+vigilance arousal,Knaut 2019,core,Light sleep: parieto-occipital BOLD increases; wake: thalamus increases; multispectral EEG index revealed hippocampal changes.,10.1016/j.clinph.2019.04.715
+vigilance arousal,Mayeli 2019,core,,10.1016/j.biopsych.2019.03.581
+vigilance arousal,Mayeli 2019,core,"Frontal-occipital beta power correlated with pupil size (r=0.306), heart rate (r=0.255), and anti-correlated network regions.",-
+vigilance arousal,Mayeli 2019,core,Automated OBS/AAS+ICA pipeline matched manual; frontal-occipital beta power correlated with pupil (r=0.306) and heart rate (r=0.255).,-
+vigilance arousal,Gu 2019,related,,10.3389/fnins.2019.01190
+vigilance arousal,Chen 2020,related,Low EEG vigilance associated with high fNIRS global signal amplitude (<0.05 Hz); negative temporal correlation epoch to epoch; body position affected 0.05-0.1 Hz.,10.3389/fnins.2020.560878
+vigilance arousal,Mayeli 2020,core,Frontal-occipital beta power correlated with pupil size (r = 0.306) and HR (r = 0.255) and with anticorrelated network regions.,10.1089/brain.2019.0731
+vigilance arousal,Krylova 2020,core,"Microstate C duration, contribution and transitions positively associated with vigilance, reversed for A and B; Granger-causal effects of vigilance on microstate sequence.",10.1016/j.neuroimage.2020.117393
+vigilance arousal,Hawes 2020,core,Sleep-onset fMRI maps intrude during task with reduced pupil and slower RT; emerge from basal forebrain.,10.1101/2020.06.04.133603
+vigilance arousal,Liu 2020,related,,10.3389/fnins.2020.00321
+vigilance arousal,Goodale 2021,core,fMRI alertness marker in pre-stimulus interval predicted trial-to-trial behaviour and EEG responses using few voxels; accounting for alertness improved task detection.,10.7554/elife.62376
+vigilance arousal,Poudel 2021,related,RoWDI detected sleep-like events via fMRI template; ~20% pupil reduction and slower RT; thalamocortical activity.,10.1088/1741-2552/ac2bb9
+vigilance arousal,González-Castillo 2021,related,"Fourth ventricle ~0.05 Hz fluctuations mark drowsiness, explain half of global signal increase; DMN front-back disconnection visible only after regressing them; 71% accuracy at 60 s.",10.1101/2021.07.08.451677
+vigilance arousal,Soon 2021,related,"Microsleep onset/termination produce large widespread BOLD changes tied to respiration and heart rate; RSFC altered, not removed by GSR.",10.1016/j.neuroimage.2021.118129
+vigilance arousal,Gonzalez-Castillo 2022,related,"~0.05 Hz fourth ventricle fluctuations mark drowsiness, explain half the global signal increase; DMN frontal-posterior disconnection only after regressing them; 71% accuracy predicting drowsy segments.",10.1016/j.neuroimage.2022.119424
+vigilance arousal,Gu 2022,core,"Recurrent fMRI cascade with brief salience/DMN/thalamus decreases then biphasic global sensory-motor dominant change, with EEG and autonomic arousal changes; removing it reduced rsfMRI correlations with physiological signals.",10.1016/j.neuroimage.2022.119720
+vigilance arousal,Grieder 2022,related,Supine with acoustic noise had lower power in all bands and altered spatial distribution; extreme vigilance stages more dominant when supine.,10.1007/s10548-022-00933-w
+vigilance arousal,Zhang 2022,core,"Unsupervised GMM clusters of low-dimensional single-frame fMRI aligned with EEG- and behaviour-defined vigilance; anti-correlation patterns at high vigilance, uniform activity at low.",10.1016/j.neuroimage.2022.119818
+vigilance arousal,Gu 2022,core,"Recurrent fMRI, EEG and autonomic pattern at intermittent arousal: brief reductions in salience, DMN and thalamus then biphasic global change; neural and autonomic co-vary.",10.1101/2022.02.05.479238
+vigilance arousal,Wang 2023,core,"Lag of peak correlation between EEG vigilance and thalamic BOLD, and spectral slope and ACC BOLD, changed across sleep inertia.",10.21203/rs.3.rs-3165554/v1
+vigilance arousal,Ono 2023,related,"Before eye closure alpha augmentation occipital and frontal; after closure alpha connectivity strengthened via IFOF and posterior callosum, high-gamma weakened; supports idling alpha.",10.1093/braincomms/fcad111
+vigilance arousal,Pourmotabbed 2024,core,"Low vigilance: neuromodulatory nuclei show stronger global correlation and thalamus/precuneus/sensorimotor connectivity; alert: salience, DMN, auditory.",10.1101/2024.11.11.623092
+vigilance arousal,Wang 2024,core,"Lag of peak correlation between EEG alpha-vigilance and thalamus BOLD, and spectral slope and ACC, changed over sleep inertia.",10.1038/s41598-024-51694-4
+vigilance arousal,Pourmotabbed 2024,core,"Temporal ICA, not autoencoder, isolated a vigilance-related component (EEG alpha/theta) separate from global signal; both related moderately to physiology.",10.1117/12.3005182
+vigilance arousal,Jacob 2025,core,fMRI power up to 1.3 Hz increased in NREM; high-frequency fMRI correlated with alpha and delta; EEG alpha/delta decodable from fMRI in held-out subjects.,10.1101/2025.10.13.681720
+vigilance arousal,Tong 2025,core,"Arousal produces inverted U-shaped global FC peaking at middle arousal, correlating with behaviour; causally driven by LC-NE.",10.1038/s41467-025-66436-x
+vigilance arousal,Jacob 2025,core,"Alpha (8-12 Hz) and delta (1-4 Hz) power predicted from fMRI in held-out subjects; alpha info separable in arousal and visual networks, delta diffuse.",10.1371/journal.pcbi.1013497
+vigilance arousal,Jacob 2025,core,Alpha and delta power predicted from fMRI in held-out subjects.,10.1101/2024.01.29.577429
+vigilance arousal,Pourmotabbed 2025,core,"Low vigilance: arousal nuclei show stronger global correlation and connectivity to thalamus, precuneus, sensorimotor cortex; alert: strongest connectivity to salience, DMN, auditory networks; robust to vascular denoising.",10.1162/imag.a.91
+vigilance arousal,Boulakis 2025,core,"Mind blanking linked to anticorrelated connectivity, low vigilance to overall positive connectivity; hyperconnected pattern correlated with EEG slow-wave-like activity.",10.1101/2025.10.14.681984
+vigilance arousal,YILDIRIM 2025,core,"Drowsy state: HR coupled more with ACC and visual cortex, PPG amplitude with sensory regions, RV with DMN, reduced connectivity.",10.58530/2025/3714
+vigilance arousal,Kumar 2026,core,"With decreasing alertness, passive listening increased thalamocortical and parietal synchronisation; active task increased frontoparietal and auditory synchronisation.",10.1162/imag.a.1336
+vigilance arousal,Li 2026,core,EEG foundation model to fMRI knowledge distillation at 10.5 s (5 frames) improved fMRI-only vigilance classification.,10.1117/12.3083583
+vigilance arousal,Li 2026,core,CBrain predicted vigilance from fMRI alone at 10-frame granularity with 81.07% mF1 on unseen subjects; generalized across sites.,10.1007/978-3-032-04927-8_11
+physiological confounds,Liston 2005,core,24.6 +/- 10.9% of grey matter voxels had significant cardiac effects; TAP model improved efficiency by 18.5 +/- 4.8% in those voxels without loss elsewhere.,10.1016/j.neuroimage.2005.10.025
+physiological confounds,de Munck 2007,core,Higher alpha power coincides with higher heart rate; heart rate regressors strongly coupled to fMRI; including HR confounds hardly affects alpha-fMRI correlations.,10.1109/isbi.2007.356882
+physiological confounds,de Munck 2008,core,"Heart rate correlated substantially with fMRI in areas distinct from DMN, with non-canonical responses; heart beat interval negatively correlated with alpha; HR confounders had negligible effect on alpha-fMRI maps.",10.1016/j.neuroimage.2008.04.244
+physiological confounds,van Houdt 2010,core,Variation in pulse height regressor explained large fMRI variance and reduced alpha-related activated voxels by 30% in healthy volunteers.,10.1002/hbm.20866
+physiological confounds,Jansen 2011,core,HRF-convolved EEG predictors including motion spikes and band power correlated with T2* signal; band regressors contain motion noise even after correction.,10.1016/j.neuroimage.2011.06.094
+physiological confounds,Diukova 2012,core,Caffeine reduced visual/motor BOLD with unchanged VEP (vascular effect); CBF reduced 19%; frontal oddball BOLD increased.,10.1016/j.neuroimage.2012.04.041
+physiological confounds,Yuan 2013,core,Alpha GFP correlated with respiration esp. eyes closed; similar BOLD maps; regressing physiology reduced alpha-BOLD correlation.,10.1016/j.neuroimage.2013.04.068
+physiological confounds,Peng 2013,related,,10.1016/j.mri.2012.06.013
+physiological confounds,Nikulin 2014,related,MUSO (0.07-0.14 Hz) in 8 of 10; unaffected by tilt; coherent with NIRS and blood pressure; likely extraneuronal vasomotion origin.,10.1016/j.neuroimage.2014.04.008
+physiological confounds,Abreu 2016,core,ECG-derived respiration via EMD explained BOLD variance beyond cardiac; P-PNM improved epileptic and DMN mapping.,10.1016/j.neuroimage.2016.08.008
+physiological confounds,Fellner 2016,core,Low-frequency EEG (<20 Hz) strongly correlated with in-scanner movement; motion <0.2 mm induced spurious theta and theta-BOLD correlations.,10.1016/j.neuroimage.2016.03.031
+physiological confounds,Kasper 2016,related,,10.1016/j.jneumeth.2016.10.019
+physiological confounds,Özbay 2018,core,"PPG amplitude drops (vasoconstriction) in N1/N2 strongly covary with BOLD, often more than HR/RV; WM negative at 0 lag, GM positive at ~6 s.",10.1093/sleep/zsy061.136
+physiological confounds,Özbay 2019,core,"Widespread fMRI signal changes co-occur with EEG K-complexes and drops in finger skin vascular tone, implicating sympathetic activity in fMRI signal.",10.1038/s42003-019-0659-0
+physiological confounds,Tong 2019,related,,10.3389/fnins.2019.00787
+physiological confounds,Shams 2020,related,Significant EEG-RVT relationships in multiple bands across all regions; two regimes (EEG leads RVT or RVT leads EEG); treating RVT purely as noise questionable.,10.1101/2020.10.01.322800
+physiological confounds,Shams 2021,related,"EEG-RVT significantly related in multiple bands in all regions; two regimes: EEG leads RVT positively, RVT leads EEG negatively; RVT not simply noise.",10.1016/j.neuroimage.2021.117783
+physiological confounds,Helakari 2022,core,"NREM sleep reduced spectral entropy and increased vasomotor (<=0.1 Hz), respiratory and cardiac pulsations; EEG slow oscillation power overlapped spatially.",10.1523/jneurosci.0934-21.2022
+physiological confounds,Nair 2022,core,Low-frequency haemodynamics and CSF movement strongly coupled in wake and light NREM; systemic physiology influences LFOs in both states.,10.1101/2022.10.31.514639
+physiological confounds,Esteves 2023,core,"EEG band power did not explain significantly more grey-matter BOLD variance than PetCO2, so breath-hold BOLD reflects cerebrovascular reactivity.",10.58530/2022/1674
+physiological confounds,Gold 2024,core,fMRI-autonomic covariation strengthens as vigilance falls; low-frequency EEG power linked to both; removing autonomic variance attenuates FC increase.,10.1162/imag_a_00287
+physiological confounds,Nair 2024,core,Strong positive peripheral-cerebral low-frequency hemodynamic coupling in all stages except NREM3.,10.1117/12.3037260
+physiological confounds,Xifra‐Porxas 2024,core,Systemic physiology explains much more global signal variance than EEG; GSR reduces HR/breathing-related connectivity but preserves alpha/beta-related connectivity.,10.1101/2024.04.18.590163
+physiological confounds,Esteves 2024,core,EDR-based physiological regressors explained BOLD similarly to concurrently acquired respiratory signals.,10.58530/2023/2548
+physiological confounds,Bolt 2025,core,"Low-frequency (0.01-0.1 Hz) cofluctuations link global fMRI signal, EEG and autonomic signals; persist under end-tidal CO2 suppression; global signal is a component of arousal.",10.1038/s41593-025-01945-y
+physiological confounds,Xifra-Porxas 2025,core,Systemic physiology explains more global signal variance than EEG; GSR removes HR/breathing connectivity but preserves alpha and beta EEG-related connectivity.,10.3389/fnimg.2025.1653206
+physiological confounds,Esteves 2025,core,"ECG-derived respiration, especially HRV-based, gave physiological regressors comparable to measured respiration.",10.1038/s41598-025-23131-7
+physiological confounds,Esteves 2025,core,HRV-based ECG-derived respiration gives regressors comparable to measured respiration.,10.21203/rs.3.rs-7046365/v1
+physiological confounds,Miedema 2026,core,"BOLD-cardiac/respiratory couplings similar in autonomic and motor regions; CAP states link vigilance drops with HR, respiration, motion.",10.64898/2026.07.30.741873
+crossmodal connectivity,Meltzer 2007,related,Load-dependent frontal theta increase correlated negatively across subjects with BOLD in mPFC and other default mode areas; parietal-occipital alpha also negative.,10.1016/j.clinph.2007.07.023
+crossmodal connectivity,Scheeringa 2012,core,Higher posterior alpha reduced V1-occipital connectivity and weakened negative coupling of visual cortex with thalamus and vmPFC; alpha-specific.,10.1089/brain.2012.0088
+crossmodal connectivity,Wang 2012,related,"Low-frequency (<20 Hz) oscillations, not gamma, predominantly contributed to interareal BOLD correlations; they modulated local gamma.",10.1016/j.neuron.2012.09.033
+crossmodal connectivity,Sadaghiani 2012,core,Fluctuations in global upper alpha phase synchrony correlated positively with fronto-parietal network activity; no other band equivalent.,10.1523/jneurosci.1358-12.2012
+crossmodal connectivity,Tagliazucchi 2012,core,Alpha (8-12 Hz) and beta (15-30 Hz) power related to decreased BOLD connectivity; gamma (30-60 Hz) to increased; vigilance changes alter patterns.,10.3389/fnhum.2012.00339
+crossmodal connectivity,Schölvinck 2013,related,Electrophysiological fluctuations show correlational structure across scales corresponding partly to fMRI networks; FC concept blurred by diverse methods and mechanisms.,10.1016/j.neuroimage.2013.04.010
+crossmodal connectivity,Biazoli 2013,core,Time-varying EEG partial directed coherence combined with BOLD decomposed RSN nodes by band and directed flow.,10.1089/brain.2012.0135
+crossmodal connectivity,Lei 2013,core,Alcohol raised frontal theta (4-8 Hz); higher theta associated with greater DAN-frontal DMN anticorrelation.,10.1002/hbm.22418
+crossmodal connectivity,Chang 2013,core,Alpha power inversely related to DMN-DAN connectivity strength and covaried with extent of DMN-DAN anticorrelation.,10.1016/j.neuroimage.2013.01.049
+crossmodal connectivity,Keilholz 2014,related,Simultaneous imaging-electrophysiology links electrical brain states to rsMRI network dynamics; apparent dynamics can arise in signals sharing no temporal information.,10.1089/brain.2014.0250
+crossmodal connectivity,Tagliazucchi 2015,core,"Simultaneous fMRI with electrophysiology helps interpret dynamic functional connectivity during rest, task, wakefulness and other states.",10.3389/fneur.2015.00010
+crossmodal connectivity,Garces 2016,related,"Strong similarities SC-fMRI, SC-MEG (theta to gamma), fMRI-MEG in alpha and beta; DMN and motor nodes most similar; not explained by distance alone.",10.1002/hbm.22995
+crossmodal connectivity,Tan 2016,core,,10.5353/th_991022012859703414
+crossmodal connectivity,Ridley 2017,core,"Positive inter-modal connectivity correlation in non-involved zones, strongest low frequencies; absent in epileptic regions.",10.1007/s10548-017-0551-5
+crossmodal connectivity,Wirsich 2018,core,"EEG connectivity in all bands reconfigures at infraslow speed, tracking fMRI connectivity; strongest for DMN connections in faster bands.",10.1101/464438
+crossmodal connectivity,Kumral 2019,related,"Older adults had lower BOLD variability and lower 1-12 Hz amplitude variability, mainly DMN; no significant association between EEG- and fMRI-based variability.",10.1016/j.neuroimage.2019.116373
+crossmodal connectivity,Forsyth 2019,core,ICA denoising changed drug effects; EEG power-envelope connectivity aligned better with BOLD than phase; no relation between drug-induced changes.,10.1002/hbm.24889
+crossmodal connectivity,Wirsich 2019,core,Hybrid connICA found two robust joint components: one linked to ICNs in both modalities across EEG bands; one intra-ICN in fMRI vs inter-ICN in EEG.,10.1101/800797
+crossmodal connectivity,Wirsich 2020,core,"connICA found two hybrid EEG-fMRI connectivity components: one ICN-linked across bands, one intra-ICN fMRI vs inter-ICN EEG.",10.1162/netn_a_00135
+crossmodal connectivity,Nentwich 2020,related,EEG and fMRI FC spatial patterns quite different; both robust across tasks and subject-specific; EEG FC associated with IQ.,10.1016/j.neuroimage.2020.117001
+crossmodal connectivity,Rizkallah 2020,related,Low correlations overall; only PLV (rho = 0.12) and AEC (rho = 0.06) networks significantly correlated with fMRI; zero-lag-removing methods not.,10.1007/s10548-020-00753-w
+crossmodal connectivity,Wirsich 2020,core,"EEG coherence in all bands reconfigured at infraslow speeds with fMRI FC; slow bands visual-somatomotor, fast bands DMN.",10.1016/j.neuroimage.2020.116998
+crossmodal connectivity,Sadaghiani 2020,related,"Across four orders of magnitude in timescale, electrophysiological intrinsic connectivity is spatially similar to fMRI connectome; structural connectivity and cross-frequency coupling proposed mechanisms.",10.1162/netn_a_00114
+crossmodal connectivity,Wirsich 2020,core,"Crossmodal EEG-fMRI connectome correlation r~0.3 reproducible across field strengths, strongest in beta; homotopic and within-ICN connections dominate.",10.1101/2020.06.16.154625
+crossmodal connectivity,Wirsich 2020,core,Connectome data supporting reproducible EEG-fMRI connectome relationship across field strengths.,10.5281/zenodo.3905103
+crossmodal connectivity,Wirsich 2020,core,Connectome data for reproducible EEG-fMRI connectome relationship 1.5T-7T.,10.5281/zenodo.3905102
+crossmodal connectivity,Wirsich 2021,core,"Reproducible crossmodal EEG-fMRI connectome correlation r approx 0.3, strongest in beta; homotopic and within-ICN connections dominate.",10.1016/j.neuroimage.2021.117864
+crossmodal connectivity,Wirsich 2022,core,"EEG-fMRI connectome correlation r~0.3 in controls; increased in rTLE (delta-alpha), decreased in lTLE (beta) linked to DMN.",10.1101/2022.09.01.22279214
+crossmodal connectivity,Wirsich 2024,core,"EEG and fMRI connectomes moderately correlated; increased in rTLE (delta-beta), decreased in lTLE beta, linked to DMN.",10.1162/netn_a_00362
+crossmodal connectivity,Phadikar 2024,core,"Voxel-wise spatially dynamic networks linked to time-varying delta, theta, alpha, beta power; certain network pairs show different EEG spectral powers.",10.1109/isbi56570.2024.10635622
+crossmodal connectivity,Mostame 2024,core,Duplicate of ref07682.,10.7554/elife.98777.1
+crossmodal connectivity,Mostame 2025,core,Connectome states spatially converge across fMRI and all EEG bands but are temporally asynchronous (divergent).,10.7554/elife.98777
+crossmodal connectivity,Mostame 2025,core,Spatial convergence but temporal divergence of EEG and fMRI connectome states across timescales.,10.7554/elife.98777.3
+crossmodal connectivity,Mostame 2025,core,Duplicate of ref07682.,10.7554/elife.98777.4
+crossmodal connectivity,Fornito 2025,core,Resting fluctuations between ventral-dorsal (high-PE) and posterior-anterior (low-PE) connectivity states; these networks oscillate at 3-6 Hz in combined fMRI-EEG.,10.7554/elife.107723.1.sa3
+crossmodal connectivity,Bogdan 2025,core,Duplicate of Bogdan 2025 abstract (3-6 Hz PE networks at rest).,10.7554/elife.107723.1.sa0
+crossmodal connectivity,Bogdan 2025,core,Resting ventral-dorsal and posterior-anterior PE networks oscillate at 3-6 Hz in combined fMRI-EEG.,10.7554/elife.107723.1
+crossmodal connectivity,Bogdan 2025,core,Duplicate of Bogdan 2025 abstract.,10.7554/elife.107723.1.sa1
+crossmodal connectivity,Bogdan 2025,core,Duplicate of Bogdan 2025 abstract.,10.7554/elife.107723.1.sa2
+crossmodal connectivity,Spruyt 2026,related,Reduced fMRI characteristic path length in prodromal AD correlated with EEG delta-band path length; alpha changes unrelated to rs-fMRI.,10.1186/s13195-026-02003-w
+crossmodal connectivity,Rashnavadi 2026,related,"icEEG connectivity associated with static fMRI FC (strongest beta, low gamma) and dynamic FC (alpha, beta, low gamma).",10.1002/hbm.70646
+crossmodal connectivity,Park 2026,related,Bandwidth-aware low-rank fusion in Laplace-Beltrami eigenmode space yielded features predicting age out of sample.,10.64898/2026.05.15.725408
+crossmodal connectivity,Sadaghiani 2026,core,Derived regional BOLD and source-EEG band envelope (delta to gamma) time series shared in MATLAB .mat.,10.13012/b2idb-1727544_v1
+fusion joint methods,Martínez-Montes 2004,core,"N-PLS gave theta, alpha, gamma atoms; only alpha atom correlated with fMRI (parieto-occipital, thalamus, insula), matching Goldman 2002.",10.1016/j.neuroimage.2004.03.038
+fusion joint methods,Deneux 2006,core,Extended Kalman filter with physiological models estimates ongoing cortical activity from EEG and fMRI jointly.,10.1109/isbi.2006.1625106
+fusion joint methods,Daunizeau 2007,core,Joint generative model with shared spatial prior and learned coupling/uncoupling is robust to discordance; validated with intracranial EEG.,10.1016/j.neuroimage.2007.01.044
+fusion joint methods,Liu 2007,related,"Assuming linear neurovascular coupling, voxel fMRI proportional to time integral of local current power; adaptive Wiener filter robust to fMRI false positives/negatives.",10.1016/j.neuroimage.2007.10.003
+fusion joint methods,Valdes-Sosa 2009,related,"Positive alpha-BOLD correlations in frontal cortex and thalamus, negative occipital; neural mass EEG model coupled to metabolic haemodynamic model reproduces them.",10.1002/hbm.20704
+fusion joint methods,Deneux 2010,related,"Kalman filter/smoother fuses EEG and fMRI symmetrically for paradigm-free activity; limited by nonlinearity, sparse activity and computational cost.",10.1162/neco.2009.05-08-793
+fusion joint methods,Yang 2010,core,"EEG IC time courses as fMRI regressors, fMRI maps constrain sources; alpha localized occipital and parieto-occipital sulcus, higher power and synchrony eyes closed.",10.1016/j.clinph.2010.02.153
+fusion joint methods,Purdon 2010,core,Linear state space model with distributed sources and hemodynamic state space enables high-dimensional joint EEG/fMRI estimation.,10.1109/icassp.2010.5494906
+fusion joint methods,Daunizeau 2010,core,,10.1007/978-3-540-87919-0_25
+fusion joint methods,Lenz 2010,core,Nonlinear state-space model with unscented Kalman filter/smoother and EM; fMRI convolution reduces fMRI influence on parameter estimation.,-
+fusion joint methods,Plis 2010,related,"Fusion improves estimation of neural activity and BOLD tracking; stabilizes nonlinear differential equations, fewer computational resources.",10.3389/fninf.2010.00114
+fusion joint methods,Wu 2011,core,Parallel ICA with optimized dynamic neurovascular coupling (extended balloon model) accurately tracked and linked EEG-fMRI sources.,10.1109/iembs.2011.6090703
+fusion joint methods,Lenz 2011,core,Unscented Kalman filter/smoother with EM; fMRI convolution forward model limits parameter estimation and reduces fMRI influence.,10.1088/0967-3334/32/11/s01
+fusion joint methods,Bridwell 2012,core,Deconvolved IRFs: negative associations in two of five alpha components; positive in delta/theta and upper beta/low gamma.,10.1016/j.neuroimage.2012.12.024
+fusion joint methods,Nguyen 2013,core,DCM with single-trial N170 modulators: OFA gatekeeper; OFA-STS strengthened with large N170; EEG modulators improved model fit.,10.1016/j.neuroimage.2013.06.083
+fusion joint methods,Daehne 2013,related,mSPoC relates EEG band power to haemodynamic signals (NIRS/fMRI) with high performance.,10.1109/tmm.2013.2250267
+fusion joint methods,Nguyen 2014,core,N170 negatively correlated with right STS BOLD for upright faces; N170 modulators improved DCM fit; readiness GFP linked to MCC self-connection.,-
+fusion joint methods,Tan 2015,core,Joint common spatial patterns revealed a dynamic pattern shared by EEG alpha power and fMRI signal during eyes-open rest.,10.1109/embc.2015.7318932
+fusion joint methods,Croce 2016,core,Dynamic Bayesian particle filter jointly estimated neural activity from EEG and fMRI with better reconstruction than single modality.,10.1088/1741-2560/13/6/066017
+fusion joint methods,Labounek 2016,core,Different relative EEG spectral filters reveal different task-related networks; effect stronger in oddball; mutual information between maps stable across paradigms.,10.1109/isbi.2016.7493379
+fusion joint methods,Van Eyndhoven 2017,core,"Structured coupled matrix-tensor factorization extracts sources in spatial, temporal, spectral domains and estimates variable neurovascular coupling.",10.23919/eusipco.2017.8081162
+fusion joint methods,Jonmohamadi 2018,core,Constrained lag-based source-space parallel decomposition found frontal theta and posterior alpha components fused with attention (~0.8) and DMN (0.3) fMRI components.,10.1088/1741-2552/aaefda
+fusion joint methods,Tu 2019,core,Linear state-space MVAR on fMRI-defined ROIs with EEG forward model and variational Bayes inferred effective connectivity; ROI accuracy critical.,-
+fusion joint methods,Wei 2020,related,Bayesian fusion with EEG-DCM empirical priors substantially improved fMRI-DCM model evidence; EEG improved haemodynamic parameter estimates (KL information gain).,10.1016/j.neuroimage.2020.116595
+fusion joint methods,Van Eyndhoven 2020,core,Structured CMTF with region-specific Toeplitz HRF localized ictal onset zone in 10/12; HRF-deviance metrics found complementary IOZ in 9/12.,10.1016/j.neuroimage.2020.117652
+fusion joint methods,Philiastides 2021,core,Fusion methods are symmetric or asymmetric; machine learning central; future ultrahigh field and deep learning.,10.1146/annurev-neuro-100220-093239
+fusion joint methods,Abreu 2022,core,MSP with own priors best by model evidence; EBB or MSP with fMRI task/RSN/dFC priors gave best overlap with expected regions.,10.1007/s10548-022-00891-3
+fusion joint methods,Trujillo‐Barreto 2022,core,,10.1007/978-3-031-07121-8_28
+fusion joint methods,Harding 2025,core,Joint source decomposition extracts shared temporal modes of BOLD and EEG spectral power; group differences found.,10.1109/isbi60581.2025.10981013
+fusion joint methods,Bandyopadhyay 2025,core,"Hopf LFO-HFO oscillator model reproduces EEG and fMRI FC, FCD, modularity.",10.1101/2025.07.23.666380
+fusion joint methods,Coronel-Oliveros 2026,core,Inhibitory synaptic plasticity in multi-frequency Jansen-Rit model needed to fit EEG FC across bands; reduced excitability reproduced slow waves and reduced connectivity.,10.1371/journal.pcbi.1013463
+fusion joint methods,Bandyopadhyay 2026,core,"Coupled low- and high-frequency Hopf oscillator clusters with power coupling replicate FC, FCD, modularity; LFO-HFO coupling reflects fMRI-EEG FC correlation.",10.1093/cercor/bhag002
+fusion joint methods,Kim 2026,core,"FSINC source imaging outperformed wMNE and LORETA; band-specific coupling betas negative theta/alpha, positive gamma.",10.64898/2026.01.31.703060
+fusion joint methods,Yue 2026,related,Two-stage digital twin captured multi-scale dynamics; AD deficits linked to E-I imbalance; simulated rTMS restored balance.,10.64898/2026.04.10.717365
+artefact gradient bcg,Allen 1998,core,"Pulse artifact >50 microV in 5 of 6 subjects, largest frontally; average-waveform subtraction over previous 10 s improved spike detection.",10.1006/nimg.1998.0361
+artefact gradient bcg,Müri 1998,core,"Main artefact correlated with heart cycle, amplitude in EEG range; average subtraction works for VEP but not continuous EEG.",10.1002/mrm.1910390105
+artefact gradient bcg,Allen 2000,core,Average artifact subtraction plus adaptive noise cancellation; spectra within 10 to 18% of scanner-off EEG; 99% of added spikes identified; median residual noise 8 microV.,10.1006/nimg.2000.0599
+artefact gradient bcg,Srivastava 2005,core,"ICA consistently gave 5-6 BCG components; removal outperformed averaged-subtraction, usable without ECG.",10.1016/j.neuroimage.2004.09.041
+artefact gradient bcg,Niazy 2005,core,Optimal basis set (temporal PCA) removal of gradient and BCG artifacts outperformed existing methods; feasible at 2048 Hz sampling.,10.1016/j.neuroimage.2005.06.067
+artefact gradient bcg,Debener 2006,core,OBS and OBS-ICA improved N1 SNR; ICA alone reduced N1 SNR and amplitude.,10.1016/j.neuroimage.2006.09.031
+artefact gradient bcg,Mantini 2006,core,"ICA removed BCG, ocular and residual MRI artifacts better than AAS without biasing ERP waveforms.",10.1016/j.neuroimage.2006.09.037
+artefact gradient bcg,Grouiller 2007,core,Most correction methods preserve alpha modulation and spikes; over-filtering degrades EEG; choice depends on fast (>10 Hz) vs slow (<10 Hz) or evoked vs ongoing.,10.1016/j.neuroimage.2007.07.025
+artefact gradient bcg,Ryali 2009,core,"New ICA methods recovered EEG <12.5 Hz with SNR>4; beta SNR approx 1, gamma SNR<0.3 for all methods; conventional ICA <0.1.",10.1016/j.neuroimage.2009.06.072
+artefact gradient bcg,Vanderperren 2010,core,OBS and ICA equally good; OBS more robust; OBS before ICA may help but subject-dependent.,10.1016/j.neuroimage.2010.01.010
+artefact gradient bcg,Glaser 2013,core,FACET modular MATLAB toolbox; its FASTR equal to original FMRIB implementation on all indices.,10.1186/1471-2202-14-138
+artefact gradient bcg,Maggioni 2014,core,"For OBS-ICA, ICA interval length not critical; wavelet-based marking of PA components best balances removal and preservation.",10.1371/journal.pone.0112147
+artefact gradient bcg,van der Meer 2015,core,Carbon-wire loop correction removed helium pump and BCG artifacts; closer to outside-scanner EEG; better alpha-BOLD correlations.,10.1016/j.neuroimage.2015.10.064
+artefact gradient bcg,Krishnaswamy 2015,core,"Reference-free local harmonic regression removed BCG and outperformed reference-based and component methods, especially at low SNR.",10.1016/j.neuroimage.2015.06.088
+artefact gradient bcg,van der Meer 2016,core,"Data with CWL channels, helium pump on/off and outside-scanner reference; EEGLAB plugin for CWL regression.",10.1016/j.dib.2016.03.001
+artefact gradient bcg,Abreu 2016,core,PROJIC family outperformed state-of-art BCG methods depending on trade-off; ERP SE reductions 18-66%.,10.1016/j.neuroimage.2016.03.034
+artefact gradient bcg,Marino 2018,core,"Adaptive OBS estimates beat-to-beat delay and auto-selects BCG components, reducing residuals while preserving signal.",10.1038/s41598-018-27187-6
+artefact gradient bcg,Steyrl 2018,core,Gradient template corrupted by pulse artefact remainders adds residuals; standard 25-epoch AAS template yields substantial residuals.,10.1088/1741-2552/aaec42
+artefact gradient bcg,Jorge 2019,core,"Pulse artefact variability >500 microV^2 at 7T (extrapolated 92 at 3T), linked to head position, respiration and heart rate; OBS and K-means beat AAS.",10.1016/j.neuroimage.2019.02.021
+artefact gradient bcg,Uji 2020,core,Data-driven beamforming reduced BCG without ECG R-peaks and recovered alpha and beta ERD better than AAS.,10.1101/2020.11.27.401851
+artefact gradient bcg,Mayeli 2021,core,APPEAR automatic pipeline (AAS + ICA) gave no significant differences from expert manual correction; open-source.,10.1088/1741-2552/ac1037
+artefact gradient bcg,Bullock 2021,core,"Many artifact methods, few comparisons; recent studies use 1-2 old methods; ~15% fail to describe artifact reduction.",10.3389/fneur.2021.622719
+artefact gradient bcg,Kraljič 2022,core,Methods differed significantly; carbon-wire loop regression best for alpha/beta spectral contrast and VEP recovery; guidelines proposed.,10.3389/fnimg.2022.968363
+artefact gradient bcg,Gallego-Rudolf 2022,core,BCG distorts all bands; residuals after all methods; ICA-based approaches best preserved alpha reactivity and EEG-informed fMRI prediction.,10.3389/fnins.2022.951321
+artefact gradient bcg,Nuttall 2023,core,"Gradient and cardioballistic artefact onsets detected from EEG alone via peak detection with periodicity constraints, matching canonical methods.",10.1016/j.mex.2023.102376
+artefact gradient bcg,Kuroda 2024,core,Microstate metric test-retest ICC used to evaluate noise reduction; ICCs >0.5 after joint decorrelation.,10.1162/imag_a_00272
+artefact gradient bcg,Gülhan 2025,core,"AAS best signal quality, OBS preserves structure, ICA sensitive to frequency-specific dynamic patterns; BCG removal choice alters network topology.",10.3390/s25227036
+artefact gradient bcg,GÜLHAN 2025,core,"AAS best signal quality, OBS structural similarity, ICA frequency sensitivity; artefact removal changes networks.",10.21203/rs.3.rs-7553208/v1
+artefact gradient bcg,Hosseinzadeh 2025,core,"SEFA matched manual cleaning: ERP r=0.91, SNR 6.7 dB vs 6.9 dB manual from ~0.8 dB raw.",10.1109/icbme68496.2025.11392189
+artefact gradient bcg,WANG 2025,core,"BRNet reduced BCG artefacts and preserved eyes-open versus eyes-closed alpha differences, outperforming OBS.",10.58530/2025/2344
+artefact gradient bcg,Shahriar 2025,core,"Denoising autoencoder RMSE 0.0218 +/- 0.0152, SSIM 0.8885, SNR gain 14.63 dB; LOSO RMSE 0.0635, SSIM 0.6658.",-
+artefact gradient bcg,Gülhan 2026,core,Autoencoder architectural components and attention mechanisms strongly affect BCG removal performance.,10.1109/ichora69329.2026.11537040
+sleep,Wehrle 2005,core,"Alpha power correlated with thalamus and cingulate; spindle power with frontal and parietal areas; delta and theta increases with decreased cingulate, thalamus, insula BOLD.",10.1055/s-2005-918867
+sleep,Horovitz 2008,core,Light sleep increased BOLD fluctuation amplitude (visual cortex most); DMN correlations persisted in light sleep.,10.1002/hbm.20428
+sleep,Picchioni 2010,core,Infraslow (<0.1 Hz) EEG power correlated positively with BOLD in subcortical regions and negatively in paramedian heteromodal cortex.,10.1016/j.brainres.2010.12.035
+sleep,Sämann 2011,core,,10.1093/cercor/bhq295
+sleep,Larson-Prior 2011,core,Descent to sleep accompanied by loss of anterior and posterior DMN connectivity and more locally organised global architecture.,10.1016/b978-0-444-53839-0.00018-1
+sleep,Tagliazucchi 2013,core,Modularity increased in deep sleep; EEG delta (1-4 Hz) power linked to breakdown of inter-modular connectivity; both reversed quickly on awakening.,10.1016/j.neuroimage.2012.12.073
+sleep,Tagliazucchi 2013,core,,10.1073/pnas.1312848110
+sleep,Picchioni 2014,core,"Centromedian-seeded thalamic connectivity decreased in heteromodal regions (medial frontal, PCC/precuneus) from wake to SWS and stage 2; no increases.",10.5665/sleep.3422
+sleep,Altmann 2015,core,Linear SVM on rs-fMRI connectivity classified NREM stages with AUC near 1.0 for sleep vs wake; ~70 s windows needed.,10.1016/j.neuroimage.2015.09.072
+sleep,Vallat 2018,core,Awakening from N3 caused global loss of segregation between task-positive and DMN networks; EEG delta power correlated with DMN-DAN connectivity.,10.1016/j.neuroimage.2018.09.033
+sleep,Damaraju 2018,core,Sliding-window dFC states classified EEG sleep stages; 30 s windows capture transitions; multiple wake states separable.,10.1101/380741
+sleep,Zhou 2019,core,DFC states consistently matched wake and NREM stages; dwell time correlated with slow-wave activity.,10.1002/hbm.24770
+sleep,Stern 2019,core,Large CSF inflow oscillations during sleep tightly coupled to fMRI signals and entrained to EEG slow waves.,10.1126/science.366.6465.583-o
+sleep,Ishii 2020,core,Posterior alpha positively correlated with anterior/medial dorsal thalamus BOLD; thalamocortical connectivity fell at sleep onset.,10.1093/sleep/zsaa056.145
+sleep,Soon 2021,core,"Microsleep causes multiphasic BOLD changes (dip nadir ~6s, plateau, bump, ~30s undershoot) entwined with respiration/heart rate; FC altered, not fixed by GSR.",10.1093/sleep/zsab072.069
+sleep,Gu 2023,core,"OpenNeuro EEG-fMRI dataset with two rest sessions and sleep sessions, expert sleep staging.",10.1016/j.dib.2023.109059
+sleep,Chen 2025,core,"Global hemodynamic fluctuations rise as glucose metabolism falls, tracking EEG arousal; ~0.02-Hz sensorimotor network active while DMN suppressed.",10.1038/s41467-025-64414-x
+sleep,Gu 2026,core,Simultaneous EEG-fMRI with 30 s sleep staging for autonomic and neural arousal events.,10.82901/nemar.on003768
+sleep,Gu 2026,core,n=33 rest before/after visual-motor task plus sleep sessions with PSG staging.,10.82901/nemar.on003768.v1.0.0
+acquisition hardware safety,Mullinger 2013,core,"Best-practice setup for high quality EEG during fMRI with safety minimised (BrainProducts MRplus, Philips 3T).",10.3791/50283
+acquisition hardware safety,Mullinger 2013,core,"Optimal set-up for high-quality EEG during fMRI: acquisition criteria for GA/PA correction, motion minimization, RF safety.",10.3791/50283-v
+acquisition hardware safety,Foged 2017,core,RF heating <=1.0 C; no significant SNR loss with cap (p>0.05); EEG quality unchanged vs EPI (p=0.78); residual BCG made 58% EEG poor.,10.1371/journal.pone.0178409
+acquisition hardware safety,Chen 2020,core,Heating <1.0 C; minimal EEG differences; MB4 improved sensitivity of PCC-DMN seed and alpha-BOLD anticorrelation at shorter durations.,10.1007/s10548-020-00761-w
+acquisition hardware safety,Egan 2020,core,"MB heating 0.73 +/- 0.38 of SB (expected 0.64 from B1+RMS squared ratio); artefacts removable, posterior alpha peak preserved.",10.1101/2020.08.19.256974
+acquisition hardware safety,Egan 2021,core,MB heating 0.73+/-0.38 of SB (expected 0.64 from B1+RMS ratio squared); artefacts removed by template subtraction; posterior alpha peak present.,10.1371/journal.pone.0238485
+acquisition hardware safety,Gallego-Rudolf 2023,core,,10.2139/ssrn.4460709
+acquisition hardware safety,Martinez 2024,core,No safety issues; EEG caused 6-11% tSNR loss; corrected EEG comparable to outside with resting alpha and eyes-closing modulation.,10.1101/2024.08.23.609301
+acquisition hardware safety,Sainz 2025,core,Safe 7T EEG-fMRI with 6-11% tSNR loss; corrected EEG shows resting alpha and eyes-closing modulation.,10.48620/92413
+acquisition hardware safety,Tsutsumi 2026,core,Public EEG-fMRI and EEG-only dataset with CWL artefact sensors enabling environment and traveling-subject comparisons.,10.1038/s41597-026-06734-1
+review methods,Krakow 2004,core,"EEG-fMRI applied to IEDs, alpha/beta rhythm, vigilance/sleep, EPs; resting alpha/beta band power fluctuations linked to attention network (retrosplenial, frontoparietal) BOLD.",10.1055/s-2004-832056
+review methods,Laufs 2008,core,"One EEG feature can correlate with different fMRI maps, and one RSN (DMN, attention) with various EEG patterns.",10.1002/hbm.20600
+review methods,Rosa 2010,core,"Reviews integration approaches and conditions under which they work or fail, and which questions they can answer.",10.1142/s0219635210002512
+review methods,Ullsperger 2010,core,Overview of EEG-informed fMRI for ongoing and event-related EEG; single-trial ICA quantification.,10.1093/acprof:oso/9780195372731.003.0010
+review methods,Jorge 2013,core,Reviews integration approaches with differing assumptions and current understanding of the biophysical mechanisms coupling EEG and fMRI.,10.1016/j.neuroimage.2013.05.114
+review methods,Murta 2014,core,Reviews electrophysiological correlates of BOLD for EEG-informed fMRI; EEG-fMRI mapping vs local coupling; calls for intracranial EEG-fMRI.,10.1002/hbm.22623
+review methods,Sanchez-Bornot 2014,core,"Reviews M-EEG/fMRI fusion: band-BOLD correlation, common spatial signatures, informed analyses, DCM, Granger, neural-mass generative models.",10.1201/b17605-13
+review methods,Abreu 2018,core,"Reviews EEG-informed fMRI pipeline: gradient/pulse artifact correction, EEG-induced image artifacts, physiological noise, EEG feature extraction.",10.3389/fnhum.2018.00029
+review methods,Zeidman 2019,related,"Hierarchical PEB GLM over subject DCM parameters for fMRI, MEG, EEG; group parameters act as empirical priors; example dataset provided.",10.1016/j.neuroimage.2019.06.032
+review methods,Chang 2021,core,Concurrent EEG-fMRI enriches study of neural and physiological states and clarifies origins of fMRI signals; outlines challenges.,10.1016/j.cobme.2021.100279
+review methods,Scrivener 2021,core,Flow chart for deciding when simultaneous vs separate EEG and fMRI is necessary.,10.3389/fnins.2021.636424
+review methods,Mulert 2022,core,Comprehensive coverage of integrated EEG-fMRI technology and methods (no detailed abstract).,10.1007/978-3-031-07121-8
+review methods,Gallego-Rudolf 2023,core,BIDS dataset with 32-ch sponge EEG; fMRI with/without EEG and T1 with/without cap; enables BCG/GA method testing.,10.1016/j.dib.2023.109661
+review methods,Telesford 2023,core,"Open-access dataset with rest, Inscapes, movies, checkerboard, physio, eye tracking, ECG; raw and preprocessed.",10.1038/s41597-023-02458-8
+review methods,Phadikar 2026,core,"Organizes fusion by symmetric/asymmetric, factorization/translation, linear/nonlinear; no universal validation standard.",10.20944/preprints202605.0163.v1
+mri quality with eeg,Zotev 2012,core,"EEG motion-artifact regressors for slice-wise fMRI correction improved TSNR up to 50% single subject, 35% with RETROICOR.",10.1016/j.neuroimage.2012.07.031
+mri quality with eeg,Wong 2016,core,"Automatic EEG-assisted motion correction improved TSNR up to 27% average; correction efficiency 18% average, max 71%; reduced DMN motion error.",10.1016/j.neuroimage.2016.01.042
+mri quality with eeg,Schrooten 2018,core,Frequency and region dependent EEG FFT changes in-scanner; region-specific fMRI TSNR differences between separate and simultaneous recording.,10.3389/fnins.2018.01009
+epilepsy,Bagshaw 2004,core,HRFs peaking 3-9 s raised significant datasets from 45% (standard 5.4 s HRF) to 62.5%; negative BOLD better fit by later-peaking HRF.,10.1002/hbm.20024
+epilepsy,Gotman 2005,core,"Generalised discharges: thalamus, midfrontal, insula, cerebellum activation; deactivation of anterior frontal, parietal, posterior cingulate following default-mode pattern.",10.1073/pnas.0504935102
+epilepsy,Laufs 2006,core,"Reproducible GSWD-associated deactivations in bilateral frontal, temporoparietal cortex and precuneus (default mode) plus occipital and posterior thalamic activation.",10.1111/j.1528-1167.2006.00443.x
+epilepsy,Laufs 2007,core,"TLE interictal discharges associated with common decreases in default-mode regions, not seen in extra-TLE; ipsilateral hippocampal increases in TLE.",10.1002/hbm.20323
+epilepsy,Vaudano 2009,core,"Bayesian model comparison favoured GSW as autonomous input to precuneus in 5 of 7 and at group level, suggesting precuneus gates thalamo-cortical GSW.",10.1371/journal.pone.0006475
+epilepsy,Fahoum 2013,core,"IEDs deactivated DMN nodes (esp. precuneus, IPL) in 5 of 6; SEEG showed decreased gamma (50-150 Hz) and increased <30 Hz power in DMN nodes, not non-DMN.",10.1371/journal.pone.0068038
+epilepsy,van de Velden 2023,core,Inside-MR EEG increased power and changed FC; power group differences reduced but ImCoh group differences preserved; thalamus-precuneus FC increase in fMRI and theta EEG.,10.1007/s10548-023-00977-6
+epilepsy,Sie 2025,core,"Alpha-related BOLD differed from healthy; epilepsy duration negatively correlated with IAPF and modulated insula, paracentral, angular, OFC responses.",10.1111/epi.18685
+eeg informed fmri task erp,Scheeringa 2011,core,Trial-by-trial BOLD correlated positively with gamma (60-80 Hz) and negatively with alpha/beta; gamma and alpha/beta contributed independently.,10.1016/j.neuron.2010.11.044
+eeg informed fmri task erp,Becker 2011,core,"Spontaneous alpha power largely explained evoked fMRI variance in extrastriate, thalamus, cerebellum; linear superposition confirmed in extrastriate.",10.1523/jneurosci.0210-11.2011
+eeg informed fmri task erp,Sclocco 2012,core,Rhythm-specific regressors accounting for spectral profile captured BOLD-EEG correlations better than single broadband regressor.,10.1109/embc.2012.6347019
+eeg informed fmri task erp,Labounek 2012,core,"EEG Regressor Builder creates absolute/relative band power regressors (8-12, 12-20, 20-30 Hz) from O1, O2, Oz for SPM8 GLM.",-
+eeg informed fmri task erp,Labounek 2015,core,"Relative EEG band power regressors captured task variability better than absolute power; sensitive to band choice, not to weighting step.",10.1016/j.jneumeth.2015.02.016
+eeg informed fmri task erp,Marecek 2016,core,PARAFAC revealed nine spatial-spectral EEG patterns; one stimulus-locked pattern correlated with speech-region BOLD better than band-power models; others linked to attentional and basal ganglia networks.,10.1088/1741-2560/13/4/046026
+eeg informed fmri task erp,Ataei 2021,core,EEG energy (power 2) regressor revealed parietal operculum and gustatory insula; raw EEG and powers 3 or 4 did not.,10.1101/2021.12.21.473608
+eeg informed fmri task erp,Ataei 2022,core,EEG energy (power 2) regressor revealed right temporal-parietal operculum and gustatory insula; raw EEG and powers 3-4 did not.,10.1523/eneuro.0006-22.2022
+animal,David 2008,core,Neural driver (S1BF) recovered from fMRI only when haemodynamics were explicitly removed (DCM); Granger on raw fMRI failed due to regional HRF variability.,10.1371/journal.pbio.0060315
+animal,Mishra 2011,related,During SWD cortex and thalamus show concordant increases; caudate-putamen shows fMRI/CBV/CBF decreases despite LFP and MUA increases.,10.1523/jneurosci.0101-11.2011
+animal,Thompson 2013,related,"Time-lagged infraslow LFP-BOLD correlation matches the quasi-periodic pattern found from BOLD alone, suggesting a common mechanism.",10.1016/j.neuroimage.2013.09.029
+animal,Thompson 2015,core,"Under dexmedetomidine infraslow activity correlated with QPP not SWC, while higher-frequency band-limited power correlated with SWC not QPP.",10.1152/jn.00235.2015
+animal,Rangaprakash 2023,related,"rs-fMRI estimated HRF amplitude, latency, width not different (p>0.05) from iEEG-derived ground truth.",10.1101/2023.02.27.530359
+neurofeedback,Zotev 2017,core,"Occipital alpha power correlated with MD thalamus BOLD; alpha correlations with MD, AN, precuneus/PCC enhanced during nf.",10.1002/hbm.23902
+neurofeedback,Kozlova 2019,core,"Alpha-power-related BOLD deactivations (MFG, IFG, STG, parietal, insula) corresponding to ECN and anterior salience network in good alpha trainers.",10.1007/s10517-019-04674-y
+neurofeedback,Iwama 2024,core,CNN spatiotemporal EEG filter captured sensorimotor network hemodynamics more precisely than standard pipelines; temporal layers reconstructed HRF.,10.1002/hbm.26767
+neurofeedback,Tamano 2025,core,BioBSP predicts fMRI FC biomarker from EEG; NF group changed biomarker and improved working memory.,10.21203/rs.3.rs-6161823/v1
+clinical other,Ritter 2005,core,"Alpha-associated negative BOLD occipital and maximal bilateral frontal, matching anteriorized alpha.",10.1055/s-2005-920013
+clinical other,Razavi 2013,core,EEG frequency coupling to DMN and LWMN shifted to lower frequencies in patients.,10.1371/journal.pone.0076604
+clinical other,Brueggen 2017,core,"AD showed decreased positive alpha-BOLD associations in frontal, temporal, thalamus, more in upper alpha; high heterogeneity.",10.3389/fnagi.2017.00319
+clinical other,Jacob 2021,core,Gamma power predicts steeper aperiodic slope; SCZ reduced gamma-BOLD coupling in auditory cortex linked to gating deficits; scanner sound peaks in gamma.,10.1101/2021.08.31.21262929

@@ -1,0 +1,41 @@
+/* Chart recorder: the EEG side of the room. Ruled chart paper, blue ink for the electrical
+   signal, recorder red for the blood signal, an industrial signage face for headings. */
+@font-face { font-family: "Big Shoulders Display"; font-weight: 600; font-display: swap; src: url("../fonts/big-shoulders-display-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-display: swap; src: url("../fonts/big-shoulders-display-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 400; font-display: swap; src: url("../fonts/archivo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 600; font-display: swap; src: url("../fonts/archivo-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Martian Mono"; font-weight: 400; font-display: swap; src: url("../fonts/martian-mono-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #f3efe2; --panel: #fbf8ef; --fg: #1d2126;
+  --grey-1: #3a4047; --grey-2: #6a6f73; --grey-3: #b3ae9c;
+  --line: rgba(29, 33, 38, 0.16);
+  --hot-1: #6d0f10; --hot-2: #b5241b; --hot-3: #cf3a26; --hot-4: #f0b49c;
+  --cool-1: #0d2a66; --cool-2: #1b4aa8; --cool-3: #1f5ccc;
+  --hot: linear-gradient(90deg, #6d0f10 0%, #b5241b 45%, #e0603a 100%);
+  --cool: linear-gradient(90deg, #0d2a66 0%, #1b4aa8 50%, #3d7be0 100%);
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body: "Archivo", "Helvetica Neue", sans-serif;
+  --mono: "Martian Mono", "Menlo", monospace;
+  --letterbox: #d6d0bd;
+  --grid: rgba(196, 88, 72, 0.12);
+  --grid-size: 20px;
+  --tint: rgba(29, 33, 38, 0.035);
+  --overlay: rgba(243, 239, 226, 0.98);
+  --notes-bg: rgba(251, 248, 239, 0.98);
+  --glow: rgba(207, 58, 38, 0.3);
+  --fade: linear-gradient(90deg, rgba(243, 239, 226, 0.97) 0%, rgba(243, 239, 226, 0.8) 34%, rgba(243, 239, 226, 0) 62%);
+  --both: linear-gradient(90deg, #1f5ccc 0%, #cf3a26 100%);
+}
+/* chart paper: fine squares, with a heavier line every fifth */
+.stage::before {
+  background-image:
+    linear-gradient(rgba(196, 88, 72, 0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(196, 88, 72, 0.22) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+.head h2 { font-weight: 800; letter-spacing: 0.005em; }
+.mono, .tbl .num, .anno, .cite, .eyebrow, .ov { font-size-adjust: 0.44; }
+.sweep { background: linear-gradient(90deg, transparent, var(--cool-3), var(--hot-3), transparent); box-shadow: none; height: 2px; }
+.scroll-overlay { background: var(--overlay); }
+.ruler { background: repeating-linear-gradient(180deg, var(--hot-3) 0 1px, transparent 1px 10px); opacity: 0.5; }

@@ -1,0 +1,6 @@
+model,fitted numbers,gradCPT whole-brain,p,positive,gradCPT cingulate,gradCPT cleaned whole-brain,NeuroBOLT left-out whole-brain,PsiConnect whole-brain
+"Converter: hand-set 5 bands, blood curve",0,0.163,0.001,23/28,0.074,0.17,0.15,-0.042
+"Fitted 5 bands, blood curve",5,0.173,0.001,25/28,0.027,0.169,0.216,-0.015
+"Fitted 10 bands, blood curve",10,0.168,0.001,26/28,0.042,0.217,0.216,
+"Fitted 10 bands, curve peak chosen on NeuroBOLT (9 s)",11,0.18,0.001,23/28,0.057,0.21,0.326,
+Trained model: 240 free weights,240,0.225,,26/28,0.088,0.13,0.359,0.006

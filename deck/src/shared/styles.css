@@ -1,0 +1,183 @@
+/* MR console: the colour logic of a neuroimaging viewer.
+   Anatomy is greyscale. SPM's strand uses the "hot" map it draws statistics in.
+   DCM's strand uses a cool map for directed connections. Nothing else is coloured. */
+:root {
+  --bg: #050607;
+  --panel: #0c0f11;
+  --fg: #e4e8ea;
+  --grey-1: #b9c2c7;
+  --grey-2: #7c868c;
+  --grey-3: #4b5358;
+  --line: rgba(185, 194, 199, 0.16);
+  --hot-1: #b3001b; --hot-2: #ff4d00; --hot-3: #ffb000; --hot-4: #fff4c2;
+  --cool-1: #1450d8; --cool-2: #1f9cf0; --cool-3: #39e0c8;
+  --hot: linear-gradient(90deg, #2a0000 0%, #b3001b 25%, #ff4d00 50%, #ffb000 75%, #fff4c2 100%);
+  --cool: linear-gradient(90deg, #08204a 0%, #1450d8 25%, #1f9cf0 50%, #39e0c8 78%, #d6fff5 100%);
+  --display: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", "Helvetica Neue", sans-serif;
+  --mono: "Azeret Mono Variable", "Menlo", monospace;
+  --letterbox: #000;
+  --grid: rgba(185,194,199,0.035);
+  --grid-size: 40px;
+  --tint: rgba(210,220,226,0.04);
+  --overlay: rgba(0,0,0,0.92);
+  --notes-bg: rgba(8,10,12,0.97);
+  --glow: rgba(255,176,0,0.5);
+  --fade: linear-gradient(90deg, rgba(5,6,7,0.96) 0%, rgba(5,6,7,0.75) 34%, rgba(5,6,7,0) 62%);
+  --both: linear-gradient(90deg, #39e0c8 0%, #1f9cf0 30%, #ffb000 68%, #ff4d00 100%);
+}
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body { background: var(--letterbox); color: var(--fg); font-family: var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+.viewport { position: fixed; inset: 0; display: grid; place-items: center; background: var(--letterbox); }
+.stage { position: relative; width: 1600px; height: 900px; flex: none; overflow: hidden; background: var(--bg); transform-origin: center center; }
+.sheet { position: absolute; inset: 0; z-index: 1; }
+
+/* faint millimetre graticule, like a viewer's calibration grid */
+.stage::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+/* ---------- corner annotations (DICOM overlay style) ---------- */
+.ov { position: absolute; z-index: 40; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; letter-spacing: 0.06em; color: var(--grey-2); text-transform: uppercase; pointer-events: none; }
+.ov b { color: var(--grey-1); font-weight: 500; }
+.ov.tl { left: 28px; top: 22px; } .ov.bl { left: 28px; bottom: 60px; font-size: 11px; } .ov.tr { right: 28px; top: 22px; text-align: right; } .ov.br { right: 28px; bottom: 22px; text-align: right; }
+.ruler { position: absolute; left: 28px; top: 200px; bottom: 200px; width: 10px; z-index: 40; pointer-events: none;
+  background: repeating-linear-gradient(180deg, var(--grey-3) 0 1px, transparent 1px 10px); opacity: 0.7; }
+.ruler::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 18px;
+  background: repeating-linear-gradient(180deg, var(--grey-2) 0 1px, transparent 1px 50px); }
+
+/* ---------- type ---------- */
+.eyebrow { font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--grey-2); }
+.eyebrow .hot { color: var(--hot-3); } .eyebrow .cool { color: var(--cool-3); }
+.head { position: absolute; left: 90px; top: 78px; width: 1300px; }
+.head h2 { margin: 12px 0 0; font-family: var(--display); font-weight: 600; font-size: 70px; line-height: 0.98; letter-spacing: -0.005em; color: var(--fg); }
+.hot-text { background: var(--hot); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cool-text { background: var(--cool); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p { font-size: 24px; line-height: 1.45; color: var(--grey-1); margin: 0; }
+.p.small { font-size: 19px; }
+.p b { color: var(--fg); font-weight: 600; }
+.mono { font-family: var(--mono); }
+.abs { position: absolute; }
+
+.cite { position: absolute; left: 90px; right: 330px; bottom: 22px; margin: 0; z-index: 41; font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: var(--grey-2); letter-spacing: 0.02em; }
+.cite span + span::before { content: " / "; color: var(--grey-3); }
+
+/* annotation: a leader line and a mono caption, as on a labelled scan */
+.anno { position: absolute; font-family: var(--mono); font-size: 14px; line-height: 1.45; color: var(--hot-3); letter-spacing: 0.03em; }
+.anno.cool { color: var(--cool-3); }
+
+/* ---------- panels ---------- */
+.panel { position: absolute; background: var(--panel); border: 1px solid var(--line); padding: 24px 26px; }
+.panel .tag { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-2); }
+.panel h3 { font-family: var(--display); font-weight: 600; font-size: 34px; line-height: 1.02; margin: 8px 0 10px; color: var(--fg); }
+.panel p { margin: 0; font-size: 18.5px; line-height: 1.42; color: var(--grey-1); }
+.panel.hotedge { border-top: 3px solid var(--hot-2); }
+.panel.cooledge { border-top: 3px solid var(--cool-2); }
+
+.fact b { display: block; font-family: var(--display); font-weight: 600; font-size: 44px; line-height: 1; color: var(--fg); }
+.fact span { display: block; margin-top: 6px; font-size: 17px; color: var(--grey-1); line-height: 1.35; }
+
+/* ---------- viewer ---------- */
+.viewer { position: absolute; background: #000; border: 1px solid var(--line); overflow: hidden; }
+.viewer img { width: 100%; height: 100%; display: block; object-fit: fill; }
+.xh-v, .xh-h { position: absolute; background: var(--hot-3); opacity: 0.8; pointer-events: none; }
+.xh-v { top: 0; bottom: 0; width: 1px; } .xh-h { left: 0; right: 0; height: 1px; }
+.orient { position: absolute; font-family: var(--mono); font-size: 13px; color: var(--grey-1); transform: translateY(-50%); }
+.vlabel { position: absolute; left: 10px; bottom: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--grey-1); letter-spacing: 0.08em; }
+.hotblob { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(circle, #fff4c2 0%, #ffb000 28%, #ff4d00 52%, rgba(179,0,27,0.6) 72%, transparent 76%); }
+
+.node3d { font-family: var(--mono); font-size: 14px; color: var(--fg); background: rgba(5,6,7,0.72); border: 1px solid var(--line); padding: 3px 7px; white-space: nowrap; text-align: center; }
+.node3d em { display: block; font-style: normal; font-size: 10.5px; color: var(--grey-2); }
+
+/* ---------- transitions ---------- */
+.scroll-overlay { position: absolute; inset: 0; z-index: 30; pointer-events: none; display: grid; place-items: center; background: var(--overlay); }
+.scroll-frames { width: 364px; height: 436px; background-repeat: no-repeat; filter: contrast(1.15); }
+.scroll-meta { position: absolute; left: 50%; top: calc(50% + 236px); transform: translateX(-50%); font-family: var(--mono); font-size: 12px; color: var(--grey-2); letter-spacing: 0.12em; }
+.sweep { position: absolute; left: 0; right: 0; height: 2px; z-index: 31; pointer-events: none; background: linear-gradient(90deg, transparent, var(--hot-3), var(--hot-4), var(--hot-3), transparent); box-shadow: 0 0 18px rgba(255,176,0,0.55); }
+
+/* ---------- timeline ---------- */
+.tl-axis { position: absolute; left: 0; right: 0; height: 1px; background: var(--grey-3); }
+.tl-tick { position: absolute; font-family: var(--mono); font-size: 12px; color: var(--grey-2); }
+.tl-dot { position: absolute; width: 12px; height: 12px; margin: -5.5px 0 0 -6px; background: var(--dot, var(--cool-3)); border-radius: 50%; box-shadow: 0 0 0 3px var(--bg); }
+.tl-dot.big { width: 22px; height: 22px; margin: -10.5px 0 0 -11px; background: var(--hot-3); box-shadow: 0 0 0 4px var(--bg), 0 0 22px var(--glow); }
+.tl-lab { position: absolute; width: 204px; font-size: 16.5px; line-height: 1.25; color: var(--grey-1); background: var(--bg); padding: 2px 4px; z-index: 2; }
+.tl-lab b { display: block; font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--dot, var(--cool-3)); margin-bottom: 3px; letter-spacing: 0.06em; }
+.tl-stem { position: absolute; width: 1px; background: var(--grey-3); z-index: 1; }
+
+/* ---------- series stack (SPM releases as scanner series) ---------- */
+.series { position: absolute; bottom: 0; width: 124px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--hot-2); padding: 12px 10px; display: flex; flex-direction: column; }
+.series .sn { font-family: var(--mono); font-size: 11px; color: var(--grey-2); letter-spacing: 0.08em; }
+.series b { font-family: var(--display); font-weight: 600; font-size: 30px; color: var(--fg); margin: 2px 0 4px; }
+.series em { font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--hot-3); }
+.series p { margin: 8px 0 0; font-size: 14px; line-height: 1.3; color: var(--grey-1); }
+.series.dcm { border-top-color: var(--cool-3); } .series.dcm em { color: var(--cool-3); }
+
+.gloss { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 44px; }
+.gloss dt { font-family: var(--display); font-weight: 600; font-size: 30px; color: var(--fg); }
+.gloss dd { margin: 4px 0 0; font-size: 18px; line-height: 1.38; color: var(--grey-1); }
+.reading li { list-style: none; display: grid; grid-template-columns: 70px 1fr; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.reading .num { font-family: var(--mono); font-size: 15px; color: var(--cool-3); }
+.reading b { font-family: var(--display); font-weight: 600; font-size: 28px; color: var(--fg); }
+.reading span { display: block; font-size: 17px; color: var(--grey-1); margin-top: 2px; }
+
+.nav { position: absolute; right: 28px; bottom: 58px; z-index: 42; display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--grey-2); }
+.hint { position: absolute; left: 90px; bottom: 60px; z-index: 42; font-family: var(--mono); font-size: 13px; color: var(--grey-2); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* presenter notes drawer (N) */
+.notes { position: absolute; left: 0; right: 0; bottom: 0; height: 400px; z-index: 50; background: var(--notes-bg); border-top: 2px solid var(--hot-2);
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; padding: 26px 40px 30px; }
+.notes-say p { margin: 12px 0 0; font-size: 21px; line-height: 1.5; color: var(--fg); }
+.notes-terms { margin: 0; overflow-y: auto; padding-right: 8px; display: grid; gap: 10px; align-content: start; }
+.notes-terms dt { font-family: var(--display); font-weight: 600; font-size: 19px; color: var(--cool-3); }
+.notes-terms dt em { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--grey-2); }
+.notes-terms dd { margin: 2px 0 0; font-size: 15.5px; line-height: 1.4; color: var(--grey-1); }
+.notes-terms dd span { font-family: var(--mono); font-size: 12px; color: var(--hot-3); }
+
+/* ---------- thesis decks: EEG is the cool strand (fast, electrical), fMRI the hot strand (slow, blood) ---------- */
+.topics { margin: 0; padding: 0; list-style: none; counter-reset: topic; }
+.topics li { display: grid; grid-template-columns: 54px 1fr; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 21px; line-height: 1.3; color: var(--grey-1); }
+.topics li b { color: var(--fg); font-weight: 600; }
+.topics .num { font-family: var(--mono); font-size: 14px; color: var(--hot-3); }
+
+.tbl { border-collapse: collapse; width: 100%; font-size: 17px; line-height: 1.3; }
+.tbl th { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-2); text-align: left; padding: 0 12px 9px 0; border-bottom: 1px solid var(--grey-3); vertical-align: bottom; }
+.tbl td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); color: var(--grey-1); vertical-align: top; }
+.tbl td:first-child { color: var(--fg); font-weight: 600; }
+.tbl .num { font-family: var(--mono); font-size: 15.5px; text-align: right; white-space: nowrap; }
+.tbl th.num { text-align: right; }
+.tbl .hotc { color: var(--hot-3); } .tbl .coolc { color: var(--cool-3); } .tbl .dim { color: var(--grey-2); }
+.tbl.tight td { padding: 6px 10px 6px 0; font-size: 15.5px; } .tbl.tight .num { font-size: 14.5px; }
+
+.card { position: absolute; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--cool-3); padding: 14px 18px; }
+.card.hot { border-left-color: var(--hot-3); }
+.card .who { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-2); }
+.card b { display: block; font-family: var(--display); font-weight: 600; font-size: 25px; line-height: 1.08; color: var(--fg); margin: 4px 0 4px; }
+.card p { margin: 0; font-size: 16.5px; line-height: 1.36; color: var(--grey-1); }
+
+.axis-label { font-family: var(--mono); font-size: 12px; fill: var(--grey-2); letter-spacing: 0.06em; }
+.plot-note { position: absolute; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grey-2); }
+
+.stagebox { position: absolute; background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; }
+.stagebox .n { font-family: var(--mono); font-size: 12px; color: var(--grey-2); letter-spacing: 0.1em; }
+.stagebox b { display: block; font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.05; color: var(--fg); margin: 5px 0 6px; }
+.stagebox p { margin: 0; font-size: 15px; line-height: 1.34; color: var(--grey-1); }
+
+.refs { position: absolute; column-gap: 34px; font-size: 12.6px; line-height: 1.36; color: var(--grey-1); }
+.refs p { margin: 0 0 7px; break-inside: avoid; padding-left: 14px; text-indent: -14px; }
+.refs .doi { font-family: var(--mono); font-size: 10.6px; color: var(--cool-3); word-break: break-all; }
+.refs h4 { margin: 0 0 8px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hot-3); break-after: avoid; }
+
+.eq { font-family: var(--mono); font-size: 22px; color: var(--fg); letter-spacing: 0.01em; }
+.eq sub, .eq sup { font-size: 0.66em; }
+.eq .c { color: var(--cool-3); } .eq .h { color: var(--hot-3); }
+
+.status { display: inline-block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; padding: 2px 7px; border: 1px solid currentColor; margin-right: 8px; vertical-align: 2px; }
+.status.ok { color: var(--cool-3); } .status.warn { color: var(--hot-3); } .status.no { color: var(--hot-2); }
+.gloss.four { grid-template-columns: repeat(4, 1fr); gap: 20px 34px; }
+.gloss.four dt { font-size: 25px; } .gloss.four dd { font-size: 15.5px; }
+.gloss dt em { font-family: var(--mono); font-style: normal; font-size: 12px; color: var(--grey-2); margin-left: 8px; }

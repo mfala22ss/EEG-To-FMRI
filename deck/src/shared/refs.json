@@ -1,0 +1,821 @@
+[
+ {
+  "key": "abraham2014",
+  "label": "Abraham et al., 2014",
+  "full": "Abraham, Pedregosa, Eickenberg, Gervais, Mueller, Kossaifi, et al. (2014). Machine learning for neuroimaging with scikit-learn. Frontiers in Neuroinformatics 8.",
+  "doi": "10.3389/fninf.2014.00014",
+  "year": 2014,
+  "group": "software",
+  "sort": "abraham"
+ },
+ {
+  "key": "abreu2018",
+  "label": "Abreu et al., 2018",
+  "full": "Abreu, Leal, Figueiredo (2018). EEG-Informed fMRI: A Review of Data Analysis Methods. Frontiers in Human Neuroscience 12, 29.",
+  "doi": "10.3389/fnhum.2018.00029",
+  "year": 2018,
+  "group": "literature",
+  "sort": "abreu"
+ },
+ {
+  "key": "adrian1934",
+  "label": "Adrian & Matthews, 1934",
+  "full": "Adrian, Matthews (1934). The Berger rhythm: potential changes from the occipital lobes in man. Brain 57, 355-385.",
+  "doi": "10.1093/brain/57.4.355",
+  "year": 1934,
+  "group": "literature",
+  "sort": "adrian"
+ },
+ {
+  "key": "aguirre1998",
+  "label": "Aguirre et al., 1998",
+  "full": "Aguirre, Zarahn, D'Esposito (1998). The Variability of Human, BOLD Hemodynamic Responses. NeuroImage 8, 360-369.",
+  "doi": "10.1006/nimg.1998.0369",
+  "year": 1998,
+  "group": "literature",
+  "sort": "aguirre"
+ },
+ {
+  "key": "allen1998",
+  "label": "Allen et al., 1998",
+  "full": "Allen, Polizzi, Krakow, Fish, Lemieux (1998). Identification of EEG Events in the MR Scanner: The Problem of Pulse Artifact and a Method for Its Subtraction. NeuroImage 8, 229-239.",
+  "doi": "10.1006/nimg.1998.0361",
+  "year": 1998,
+  "group": "literature",
+  "sort": "allen"
+ },
+ {
+  "key": "allen2000",
+  "label": "Allen et al., 2000",
+  "full": "Allen, Josephs, Turner (2000). A Method for Removing Imaging Artifact from Continuous EEG Recorded during Functional MRI. NeuroImage 12, 230-239.",
+  "doi": "10.1006/nimg.2000.0599",
+  "year": 2000,
+  "group": "literature",
+  "sort": "allen"
+ },
+ {
+  "key": "bandettini1992",
+  "label": "Bandettini et al., 1992",
+  "full": "Bandettini, Wong, Hinks, Tikofsky, Hyde (1992). Time course EPI of human brain function during task activation. Magnetic Resonance in Medicine 25, 390-397.",
+  "doi": "10.1002/mrm.1910250220",
+  "year": 1992,
+  "group": "literature",
+  "sort": "bandettini"
+ },
+ {
+  "key": "behzadi2007",
+  "label": "Behzadi et al., 2007",
+  "full": "Behzadi, Restom, Liau, Liu (2007). A component based noise correction method (CompCor) for BOLD and perfusion based fMRI. NeuroImage 37, 90-101.",
+  "doi": "10.1016/j.neuroimage.2007.04.042",
+  "year": 2007,
+  "group": "literature",
+  "sort": "behzadi"
+ },
+ {
+  "key": "belliveau1991",
+  "label": "Belliveau et al., 1991",
+  "full": "Belliveau, Kennedy, McKinstry, Buchbinder, Weisskoff, Cohen, et al. (1991). Functional Mapping of the Human Visual Cortex by Magnetic Resonance Imaging. Science 254, 716-719.",
+  "doi": "10.1126/science.1948051",
+  "year": 1991,
+  "group": "literature",
+  "sort": "belliveau"
+ },
+ {
+  "key": "berger1929",
+  "label": "Berger, 1929",
+  "full": "Berger (1929). Über das Elektrenkephalogramm des Menschen. Archiv für Psychiatrie und Nervenkrankheiten 87, 527-570.",
+  "doi": "10.1007/BF01797193",
+  "year": 1929,
+  "group": "literature",
+  "sort": "berger"
+ },
+ {
+  "key": "biswal1995",
+  "label": "Biswal et al., 1995",
+  "full": "Biswal, Yetkin, Haughton, Hyde (1995). Functional connectivity in the motor cortex of resting human brain using echo-planar mri. Magnetic Resonance in Medicine 34, 537-541.",
+  "doi": "10.1002/mrm.1910340409",
+  "year": 1995,
+  "group": "literature",
+  "sort": "biswal"
+ },
+ {
+  "key": "boynton1996",
+  "label": "Boynton et al., 1996",
+  "full": "Boynton, Engel, Glover, Heeger (1996). Linear Systems Analysis of Functional Magnetic Resonance Imaging in Human V1. The Journal of Neuroscience 16, 4207-4221.",
+  "doi": "10.1523/JNEUROSCI.16-13-04207.1996",
+  "year": 1996,
+  "group": "literature",
+  "sort": "boynton"
+ },
+ {
+  "key": "bridwell2013",
+  "label": "Bridwell et al., 2013",
+  "full": "Bridwell, Wu, Eichele, Calhoun (2013). The spatiospectral characterization of brain networks: Fusing concurrent EEG spectra and fMRI maps. NeuroImage 69, 101-111.",
+  "doi": "10.1016/j.neuroimage.2012.12.024",
+  "year": 2013,
+  "group": "literature",
+  "sort": "bridwell"
+ },
+ {
+  "key": "buxton1998",
+  "label": "Buxton et al., 1998",
+  "full": "Buxton, Wong, Frank (1998). Dynamics of blood flow and oxygenation changes during brain activation: The balloon model. Magnetic Resonance in Medicine 39, 855-864.",
+  "doi": "10.1002/mrm.1910390602",
+  "year": 1998,
+  "group": "literature",
+  "sort": "buxton"
+ },
+ {
+  "key": "buzsaki2012",
+  "label": "Buzsáki et al., 2012",
+  "full": "Buzsáki, Anastassiou, Koch (2012). The origin of extracellular fields and currents: EEG, ECoG, LFP and spikes. Nature Reviews Neuroscience 13, 407-420.",
+  "doi": "10.1038/nrn3241",
+  "year": 2012,
+  "group": "literature",
+  "sort": "buzsáki"
+ },
+ {
+  "key": "cha2026",
+  "label": "Cha et al., 2026",
+  "full": "Cha, Lee, Ji, Han, Min, Kim, et al. (2026). Sustained Attention Task (gradCPT) Dataset using simultaneous EEG-fMRI and DTI. Scientific Data 13.",
+  "doi": "10.1038/s41597-026-06616-6",
+  "year": 2026,
+  "group": "data",
+  "sort": "cha"
+ },
+ {
+  "key": "chang2009",
+  "label": "Chang et al., 2009",
+  "full": "Chang, Cunningham, Glover (2009). Influence of heart rate on the BOLD signal: The cardiac response function. NeuroImage 44, 857-869.",
+  "doi": "10.1016/j.neuroimage.2008.09.029",
+  "year": 2009,
+  "group": "literature",
+  "sort": "chang"
+ },
+ {
+  "key": "cohen2017",
+  "label": "Cohen, 2017",
+  "full": "Cohen (2017). Where Does EEG Come From and What Does It Mean?. Trends in Neurosciences 40, 208-218.",
+  "doi": "10.1016/j.tins.2017.02.004",
+  "year": 2017,
+  "group": "literature",
+  "sort": "cohen"
+ },
+ {
+  "key": "cooley1965",
+  "label": "Cooley & Tukey, 1965",
+  "full": "Cooley, Tukey (1965). An algorithm for the machine calculation of complex Fourier series. Mathematics of Computation 19, 297-301.",
+  "doi": "10.1090/S0025-5718-1965-0178586-1",
+  "year": 1965,
+  "group": "literature",
+  "sort": "cooley"
+ },
+ {
+  "key": "dadi2020",
+  "label": "Dadi et al., 2020",
+  "full": "Dadi, Varoquaux, Machlouzarides-Shalit, Gorgolewski, Wassermann, Thirion, et al. (2020). Fine-grain atlases of functional modes for fMRI analysis. NeuroImage 221, 117126.",
+  "doi": "10.1016/j.neuroimage.2020.117126",
+  "year": 2020,
+  "group": "literature",
+  "sort": "dadi"
+ },
+ {
+  "key": "moura2021",
+  "label": "de Moura & Ullrich, 2021",
+  "full": "de Moura, Ullrich (2021). The Lean 4 Theorem Prover and Programming Language. Lecture Notes in Computer Science, 625-635.",
+  "doi": "10.1007/978-3-030-79876-5_37",
+  "year": 2021,
+  "group": "software",
+  "sort": "de moura"
+ },
+ {
+  "key": "demunck2007",
+  "label": "de Munck et al., 2007",
+  "full": "de Munck, Gonçalves, Huijboom, Kuijer, Pouwels, Heethaar, et al. (2007). The hemodynamic response of the alpha rhythm: An EEG/fMRI study. NeuroImage 35, 1142-1151.",
+  "doi": "10.1016/j.neuroimage.2007.01.022",
+  "year": 2007,
+  "group": "literature",
+  "sort": "de munck"
+ },
+ {
+  "key": "debener2005",
+  "label": "Debener et al., 2005",
+  "full": "Debener, Ullsperger, Siegel, Fiehler, von Cramon, Engel (2005). Trial-by-Trial Coupling of Concurrent Electroencephalogram and Functional Magnetic Resonance Imaging Identifies the Dynamics of Performance Monitoring. The Journal of Neuroscience 25, 11730-11737.",
+  "doi": "10.1523/JNEUROSCI.3286-05.2005",
+  "year": 2005,
+  "group": "literature",
+  "sort": "debener"
+ },
+ {
+  "key": "delorme2004",
+  "label": "Delorme & Makeig, 2004",
+  "full": "Delorme, Makeig (2004). EEGLAB: an open source toolbox for analysis of single-trial EEG dynamics including independent component analysis. Journal of Neuroscience Methods 134, 9-21.",
+  "doi": "10.1016/j.jneumeth.2003.10.009",
+  "year": 2004,
+  "group": "software",
+  "sort": "delorme"
+ },
+ {
+  "key": "feige2005",
+  "label": "Feige et al., 2005",
+  "full": "Feige, Scheffler, Esposito, Di Salle, Hennig, Seifritz (2005). Cortical and Subcortical Correlates of Electroencephalographic Alpha Rhythm Modulation. Journal of Neurophysiology 93, 2864-2872.",
+  "doi": "10.1152/jn.00721.2004",
+  "year": 2005,
+  "group": "literature",
+  "sort": "feige"
+ },
+ {
+  "key": "friston1996",
+  "label": "Friston et al., 1996",
+  "full": "Friston, Williams, Howard, Frackowiak, Turner (1996). Movement-Related effects in fMRI time-series. Magnetic Resonance in Medicine 35, 346-355.",
+  "doi": "10.1002/mrm.1910350312",
+  "year": 1996,
+  "group": "literature",
+  "sort": "friston"
+ },
+ {
+  "key": "friston1998",
+  "label": "Friston et al., 1998",
+  "full": "Friston, Fletcher, Josephs, Holmes, Rugg, Turner (1998). Event-Related fMRI: Characterizing Differential Responses. NeuroImage 7, 30-40.",
+  "doi": "10.1006/nimg.1997.0306",
+  "year": 1998,
+  "group": "literature",
+  "sort": "friston"
+ },
+ {
+  "key": "friston2014",
+  "label": "Friston et al., 2014",
+  "full": "Friston, Kahan, Biswal, Razi (2014). A DCM for resting state fMRI. NeuroImage 94, 396-407.",
+  "doi": "10.1016/j.neuroimage.2013.12.009",
+  "year": 2014,
+  "group": "literature",
+  "sort": "friston"
+ },
+ {
+  "key": "gallego2022",
+  "label": "Gallego-Rudolf et al., 2022",
+  "full": "Gallego-Rudolf, Corsi-Cabrera, Concha, Ricardo-Garcell, Pasaye-Alcaraz (2022). Preservation of EEG spectral power features during simultaneous EEG-fMRI. Frontiers in Neuroscience 16, 951321.",
+  "doi": "10.3389/fnins.2022.951321",
+  "year": 2022,
+  "group": "literature",
+  "sort": "gallego-rudolf"
+ },
+ {
+  "key": "gallego2023",
+  "label": "Gallego-Rudolf et al., 2023",
+  "full": "Gallego-Rudolf, Corsi-Cabrera, Concha, Ricardo-Garcell, Pasaye-Alcaraz (2023). Simultaneous and independent electroencephalography and magnetic resonance imaging: A multimodal neuroimaging dataset. Data in Brief 51, 109661.",
+  "doi": "10.1016/j.dib.2023.109661",
+  "year": 2023,
+  "group": "data",
+  "sort": "gallego-rudolf"
+ },
+ {
+  "key": "glover2000",
+  "label": "Glover et al., 2000",
+  "full": "Glover, Li, Ress (2000). Image-based method for retrospective correction of physiological motion effects in fMRI: RETROICOR. Magnetic Resonance in Medicine 44, 162-167.",
+  "doi": "10.1002/1522-2594(200007)44:1<162::AID-MRM23>3.0.CO;2-E",
+  "year": 2000,
+  "group": "literature",
+  "sort": "glover"
+ },
+ {
+  "key": "goldman2002",
+  "label": "Goldman et al., 2002",
+  "full": "Goldman, Stern, Engel, Cohen (2002). Simultaneous EEG and fMRI of the alpha rhythm. NeuroReport 13, 2487-2492.",
+  "doi": "10.1097/01.wnr.0000047685.08940.d0",
+  "year": 2002,
+  "group": "literature",
+  "sort": "goldman"
+ },
+ {
+  "key": "goncalves2006",
+  "label": "Gonçalves et al., 2006",
+  "full": "Gonçalves, de Munck, Pouwels, Schoonhoven, Kuijer, Maurits, et al. (2006). Correlating the alpha rhythm to BOLD using simultaneous EEG/fMRI: Inter-subject variability. NeuroImage 30, 203-213.",
+  "doi": "10.1016/j.neuroimage.2005.09.062",
+  "year": 2006,
+  "group": "literature",
+  "sort": "gonçalves"
+ },
+ {
+  "key": "goodale2021",
+  "label": "Goodale et al., 2021",
+  "full": "Goodale, Ahmed, Zhao, de Zwart, Özbay, Picchioni, et al. (2021). fMRI-based detection of alertness predicts behavioral response variability. eLife 10, e62376.",
+  "doi": "10.7554/eLife.62376",
+  "year": 2021,
+  "group": "literature",
+  "sort": "goodale"
+ },
+ {
+  "key": "gu2023",
+  "label": "Gu et al., 2023",
+  "full": "Gu, Sainburg, Han, Liu (2023). Simultaneous EEG and functional MRI data during rest and sleep from humans. Data in Brief 48, 109059.",
+  "doi": "10.1016/j.dib.2023.109059",
+  "year": 2023,
+  "group": "data",
+  "sort": "gu"
+ },
+ {
+  "key": "haas2003",
+  "label": "Haas, 2003",
+  "full": "Haas (2003). Hans Berger (1873-1941), Richard Caton (1842-1926), and electroencephalography. Journal of Neurology, Neurosurgery & Psychiatry 74, 9-9.",
+  "doi": "10.1136/jnnp.74.1.9",
+  "year": 2003,
+  "group": "literature",
+  "sort": "haas"
+ },
+ {
+  "key": "handwerker2004",
+  "label": "Handwerker et al., 2004",
+  "full": "Handwerker, Ollinger, D'Esposito (2004). Variation of BOLD hemodynamic responses across subjects and brain regions and their effects on statistical analyses. NeuroImage 21, 1639-1651.",
+  "doi": "10.1016/j.neuroimage.2003.11.029",
+  "year": 2004,
+  "group": "literature",
+  "sort": "handwerker"
+ },
+ {
+  "key": "harris1978",
+  "label": "Harris, 1978",
+  "full": "Harris (1978). On the use of windows for harmonic analysis with the discrete Fourier transform. Proceedings of the IEEE 66, 51-83.",
+  "doi": "10.1109/PROC.1978.10837",
+  "year": 1978,
+  "group": "literature",
+  "sort": "harris"
+ },
+ {
+  "key": "harris2020",
+  "label": "Harris et al., 2020",
+  "full": "Harris, Millman, van der Walt, Gommers, Virtanen, Cournapeau, et al. (2020). Array programming with NumPy. Nature 585, 357-362.",
+  "doi": "10.1038/s41586-020-2649-2",
+  "year": 2020,
+  "group": "software",
+  "sort": "harris"
+ },
+ {
+  "key": "hoerl1970",
+  "label": "Hoerl & Kennard, 1970",
+  "full": "Hoerl, Kennard (1970). Ridge Regression: Biased Estimation for Nonorthogonal Problems. Technometrics 12, 55-67.",
+  "doi": "10.1080/00401706.1970.10488634",
+  "year": 1970,
+  "group": "literature",
+  "sort": "hoerl"
+ },
+ {
+  "key": "hunter2007",
+  "label": "Hunter, 2007",
+  "full": "Hunter (2007). Matplotlib: A 2D Graphics Environment. Computing in Science & Engineering 9, 90-95.",
+  "doi": "10.1109/MCSE.2007.55",
+  "year": 2007,
+  "group": "software",
+  "sort": "hunter"
+ },
+ {
+  "key": "huster2012",
+  "label": "Huster et al., 2012",
+  "full": "Huster, Debener, Eichele, Herrmann (2012). Methods for Simultaneous EEG-fMRI: An Introductory Review. The Journal of Neuroscience 32, 6053-6060.",
+  "doi": "10.1523/JNEUROSCI.0447-12.2012",
+  "year": 2012,
+  "group": "literature",
+  "sort": "huster"
+ },
+ {
+  "key": "ives1993",
+  "label": "Ives et al., 1993",
+  "full": "Ives, Warach, Schmitt, Edelman, Schomer (1993). Monitoring the patient's EEG during echo planar MRI. Electroencephalography and Clinical Neurophysiology 87, 417-420.",
+  "doi": "10.1016/0013-4694(93)90156-P",
+  "year": 1993,
+  "group": "literature",
+  "sort": "ives"
+ },
+ {
+  "key": "jansen2012",
+  "label": "Jansen et al., 2012",
+  "full": "Jansen, White, Mullinger, Liddle, Gowland, Francis, et al. (2012). Motion-related artefacts in EEG predict neuronally plausible patterns of activation in fMRI data. NeuroImage 59, 261-270.",
+  "doi": "10.1016/j.neuroimage.2011.06.094",
+  "year": 2012,
+  "group": "literature",
+  "sort": "jansen"
+ },
+ {
+  "key": "jiricek2025",
+  "label": "Jiricek et al., 2025",
+  "full": "Jiricek, Koudelka, Mantini, Marecek, Hlinka (2025). Spatial (mis)match between EEG and fMRI signal patterns revealed by spatio-spectral source-space EEG decomposition. Frontiers in Neuroscience 19, 1549172.",
+  "doi": "10.3389/fnins.2025.1549172",
+  "year": 2025,
+  "group": "literature",
+  "sort": "jiricek"
+ },
+ {
+  "key": "kilner2005",
+  "label": "Kilner et al., 2005",
+  "full": "Kilner, Mattout, Henson, Friston (2005). Hemodynamic correlates of EEG: A heuristic. NeuroImage 28, 280-286.",
+  "doi": "10.1016/j.neuroimage.2005.06.008",
+  "year": 2005,
+  "group": "literature",
+  "sort": "kilner"
+ },
+ {
+  "key": "kwong1992",
+  "label": "Kwong et al., 1992",
+  "full": "Kwong, Belliveau, Chesler, Goldberg, Weisskoff, Poncelet, et al. (1992). Dynamic magnetic resonance imaging of human brain activity during primary sensory stimulation. Proceedings of the National Academy of Sciences 89, 5675-5679.",
+  "doi": "10.1073/pnas.89.12.5675",
+  "year": 1992,
+  "group": "literature",
+  "sort": "kwong"
+ },
+ {
+  "key": "labounek2019",
+  "label": "Labounek et al., 2019",
+  "full": "Labounek, Bridwell, Mareček, Lamoš, Mikl, Bednařík, et al. (2019). EEG spatiospectral patterns and their link to fMRI BOLD signal via variable hemodynamic response functions. Journal of Neuroscience Methods 318, 34-46.",
+  "doi": "10.1016/j.jneumeth.2019.02.012",
+  "year": 2019,
+  "group": "literature",
+  "sort": "labounek"
+ },
+ {
+  "key": "lancaster2018",
+  "label": "Lancaster et al., 2018",
+  "full": "Lancaster, Iatsenko, Pidde, Ticcinelli, Stefanovska (2018). Surrogate data for hypothesis testing of physical systems. Physics Reports 748, 1-60.",
+  "doi": "10.1016/j.physrep.2018.06.001",
+  "year": 2018,
+  "group": "literature",
+  "sort": "lancaster"
+ },
+ {
+  "key": "laufs2003a",
+  "label": "Laufs et al., 2003",
+  "full": "Laufs, Kleinschmidt, Beyerle, Eger, Salek-Haddadi, Preibisch, et al. (2003). EEG-correlated fMRI of human alpha activity. NeuroImage 19, 1463-1476.",
+  "doi": "10.1016/S1053-8119(03)00286-6",
+  "year": 2003,
+  "group": "literature",
+  "sort": "laufs"
+ },
+ {
+  "key": "laufs2003b",
+  "label": "Laufs et al., 2003",
+  "full": "Laufs, Krakow, Sterzer, Eger, Beyerle, Salek-Haddadi, et al. (2003). Electroencephalographic signatures of attentional and cognitive default modes in spontaneous brain activity fluctuations at rest. Proceedings of the National Academy of Sciences 100, 11053-11058.",
+  "doi": "10.1073/pnas.1831638100",
+  "year": 2003,
+  "group": "literature",
+  "sort": "laufs"
+ },
+ {
+  "key": "lauterbur1973",
+  "label": "Lauterbur, 1973",
+  "full": "Lauterbur (1973). Image Formation by Induced Local Interactions: Examples Employing Nuclear Magnetic Resonance. Nature 242, 190-191.",
+  "doi": "10.1038/242190a0",
+  "year": 1973,
+  "group": "literature",
+  "sort": "lauterbur"
+ },
+ {
+  "key": "lee2022",
+  "label": "Lee et al., 2022",
+  "full": "Lee, Bae, Byun, Kwon, Oh, Kim (2022). Clinical Usefulness of Simultaneous Electroencephalography and Functional Magnetic Resonance Imaging in Children With Focal Epilepsy. Journal of Clinical Neurology 18, 535.",
+  "doi": "10.3988/jcn.2022.18.5.535",
+  "year": 2022,
+  "group": "literature",
+  "sort": "lee"
+ },
+ {
+  "key": "li2024",
+  "label": "Li et al., 2024",
+  "full": "Li, Y., Lou, A., Xu, Z., Zhang, S., et al. (2024). NeuroBOLT: resting-state EEG-to-fMRI synthesis with multi-dimensional feature mapping. arXiv preprint 2410.05341.",
+  "doi": "arXiv:2410.05341",
+  "year": 2024,
+  "group": "data",
+  "sort": "li"
+ },
+ {
+  "key": "liu2018",
+  "label": "Liu et al., 2018",
+  "full": "Liu, de Zwart, Schölvinck, Chang, Ye, Leopold, et al. (2018). Subcortical evidence for a contribution of arousal to fMRI studies of brain activity. Nature Communications 9, 395.",
+  "doi": "10.1038/s41467-017-02815-3",
+  "year": 2018,
+  "group": "literature",
+  "sort": "liu"
+ },
+ {
+  "key": "logothetis2001",
+  "label": "Logothetis et al., 2001",
+  "full": "Logothetis, Pauls, Augath, Trinath, Oeltermann (2001). Neurophysiological investigation of the basis of the fMRI signal. Nature 412, 150-157.",
+  "doi": "10.1038/35084005",
+  "year": 2001,
+  "group": "literature",
+  "sort": "logothetis"
+ },
+ {
+  "key": "mansfield1977",
+  "label": "Mansfield, 1977",
+  "full": "Mansfield (1977). Multi-planar image formation using NMR spin echoes. Journal of Physics C: Solid State Physics 10, L55-L58.",
+  "doi": "10.1088/0022-3719/10/3/004",
+  "year": 1977,
+  "group": "literature",
+  "sort": "mansfield"
+ },
+ {
+  "key": "mantini2007",
+  "label": "Mantini et al., 2007",
+  "full": "Mantini, Perrucci, Del Gratta, Romani, Corbetta (2007). Electrophysiological signatures of resting state networks in the human brain. Proceedings of the National Academy of Sciences 104, 13170-13175.",
+  "doi": "10.1073/pnas.0700668104",
+  "year": 2007,
+  "group": "literature",
+  "sort": "mantini"
+ },
+ {
+  "key": "mantini2007b",
+  "label": "Mantini et al., 2007",
+  "full": "Mantini, Perrucci, Cugini, Ferretti, Romani, Del Gratta (2007). Complete artifact removal for EEG recorded during continuous fMRI using independent component analysis. NeuroImage 34, 598-607.",
+  "doi": "10.1016/j.neuroimage.2006.09.037",
+  "year": 2007,
+  "group": "literature",
+  "sort": "mantini"
+ },
+ {
+  "key": "mckinney2010",
+  "label": "McKinney, 2010",
+  "full": "McKinney (2010). Data Structures for Statistical Computing in Python. Proceedings of the Python in Science Conference, 56-61.",
+  "doi": "10.25080/Majora-92bf1922-00a",
+  "year": 2010,
+  "group": "software",
+  "sort": "mckinney"
+ },
+ {
+  "key": "meirhasson2014",
+  "label": "Meir-Hasson et al., 2014",
+  "full": "Meir-Hasson, Kinreich, Podlipsky, Hendler, Intrator (2014). An EEG Finger-Print of fMRI deep regional activation. NeuroImage 102, 128-141.",
+  "doi": "10.1016/j.neuroimage.2013.11.004",
+  "year": 2014,
+  "group": "literature",
+  "sort": "meir-hasson"
+ },
+ {
+  "key": "meirhasson2016",
+  "label": "Meir-Hasson et al., 2016",
+  "full": "Meir-Hasson, Keynan, Kinreich, Jackont, Cohen, Podlipsky-Klovatch, et al. (2016). One-Class FMRI-Inspired EEG Model for Self-Regulation Training. PLOS ONE 11, e0154968.",
+  "doi": "10.1371/journal.pone.0154968",
+  "year": 2016,
+  "group": "literature",
+  "sort": "meir-hasson"
+ },
+ {
+  "key": "moehlman2019",
+  "label": "Moehlman et al., 2019",
+  "full": "Moehlman, de Zwart, Chappel-Farley, Liu, McClain, Chang, et al. (2019). All-night functional magnetic resonance imaging sleep studies. Journal of Neuroscience Methods 316, 83-98.",
+  "doi": "10.1016/j.jneumeth.2018.09.019",
+  "year": 2019,
+  "group": "literature",
+  "sort": "moehlman"
+ },
+ {
+  "key": "moosmann2003",
+  "label": "Moosmann et al., 2003",
+  "full": "Moosmann, Ritter, Krastel, Brink, Thees, Blankenburg, et al. (2003). Correlates of alpha rhythm in functional magnetic resonance imaging and near infrared spectroscopy. NeuroImage 20, 145-158.",
+  "doi": "10.1016/S1053-8119(03)00344-6",
+  "year": 2003,
+  "group": "literature",
+  "sort": "moosmann"
+ },
+ {
+  "key": "mullinger2017",
+  "label": "Mullinger et al., 2017",
+  "full": "Mullinger, Cherukara, Buxton, Francis, Mayhew (2017). Post-stimulus fMRI and EEG responses: Evidence for a neuronal origin hypothesised to be inhibitory. NeuroImage 157, 388-399.",
+  "doi": "10.1016/j.neuroimage.2017.06.020",
+  "year": 2017,
+  "group": "literature",
+  "sort": "mullinger"
+ },
+ {
+  "key": "niazy2005",
+  "label": "Niazy et al., 2005",
+  "full": "Niazy, Beckmann, Iannetti, Brady, Smith (2005). Removal of FMRI environment artifacts from EEG data using optimal basis sets. NeuroImage 28, 720-737.",
+  "doi": "10.1016/j.neuroimage.2005.06.067",
+  "year": 2005,
+  "group": "literature",
+  "sort": "niazy"
+ },
+ {
+  "key": "novelli2026",
+  "label": "Novelli et al., 2026",
+  "full": "Novelli, Stoliker, Barta, Greaves, Chopra, Jackson, et al. (2026). PsiConnect: Multimodal Neuroimaging of Context-Dependent Brain and Behaviour Dynamics under Psilocybin. Scientific Data.",
+  "doi": "10.1038/s41597-026-07312-1",
+  "year": 2026,
+  "group": "data",
+  "sort": "novelli"
+ },
+ {
+  "key": "ogawa1990",
+  "label": "Ogawa et al., 1990",
+  "full": "Ogawa, Lee, Kay, Tank (1990). Brain magnetic resonance imaging with contrast dependent on blood oxygenation. Proceedings of the National Academy of Sciences 87, 9868-9872.",
+  "doi": "10.1073/pnas.87.24.9868",
+  "year": 1990,
+  "group": "literature",
+  "sort": "ogawa"
+ },
+ {
+  "key": "ogawa1992",
+  "label": "Ogawa et al., 1992",
+  "full": "Ogawa, Tank, Menon, Ellermann, Kim, Merkle, et al. (1992). Intrinsic signal changes accompanying sensory stimulation: functional brain mapping with magnetic resonance imaging. Proceedings of the National Academy of Sciences 89, 5951-5955.",
+  "doi": "10.1073/pnas.89.13.5951",
+  "year": 1992,
+  "group": "literature",
+  "sort": "ogawa"
+ },
+ {
+  "key": "olbrich2009",
+  "label": "Olbrich et al., 2009",
+  "full": "Olbrich, Mulert, Karch, Trenner, Leicht, Pogarell, et al. (2009). EEG-vigilance and BOLD effect during simultaneous EEG/fMRI measurement. NeuroImage 45, 319-332.",
+  "doi": "10.1016/j.neuroimage.2008.11.014",
+  "year": 2009,
+  "group": "literature",
+  "sort": "olbrich"
+ },
+ {
+  "key": "oostenveld2001",
+  "label": "Oostenveld & Praamstra, 2001",
+  "full": "Oostenveld, Praamstra (2001). The five percent electrode system for high-resolution EEG and ERP measurements. Clinical Neurophysiology 112, 713-719.",
+  "doi": "10.1016/S1388-2457(00)00527-7",
+  "year": 2001,
+  "group": "literature",
+  "sort": "oostenveld"
+ },
+ {
+  "key": "pauling1936",
+  "label": "Pauling & Coryell, 1936",
+  "full": "Pauling, Coryell (1936). The Magnetic Properties and Structure of Hemoglobin, Oxyhemoglobin and Carbonmonoxyhemoglobin. Proceedings of the National Academy of Sciences 22, 210-216.",
+  "doi": "10.1073/pnas.22.4.210",
+  "year": 1936,
+  "group": "literature",
+  "sort": "pauling"
+ },
+ {
+  "key": "poldrack2016",
+  "label": "Poldrack et al., 2016",
+  "full": "Poldrack, Congdon, Triplett, Gorgolewski, Karlsgodt, Mumford, et al. (2016). A phenome-wide examination of neural and cognitive function. Scientific Data 3.",
+  "doi": "10.1038/sdata.2016.110",
+  "year": 2016,
+  "group": "data",
+  "sort": "poldrack"
+ },
+ {
+  "key": "ritter2006",
+  "label": "Ritter & Villringer, 2006",
+  "full": "Ritter, Villringer (2006). Simultaneous EEG-fMRI. Neuroscience & Biobehavioral Reviews 30, 823-838.",
+  "doi": "10.1016/j.neubiorev.2006.06.008",
+  "year": 2006,
+  "group": "literature",
+  "sort": "ritter"
+ },
+ {
+  "key": "rosa2010",
+  "label": "Rosa et al., 2010",
+  "full": "Rosa, Kilner, Blankenburg, Josephs, Penny (2010). Estimating the transfer function from neuronal activity to BOLD using simultaneous EEG-fMRI. NeuroImage 49, 1496-1509.",
+  "doi": "10.1016/j.neuroimage.2009.09.011",
+  "year": 2010,
+  "group": "literature",
+  "sort": "rosa"
+ },
+ {
+  "key": "roy1890",
+  "label": "Roy & Sherrington, 1890",
+  "full": "Roy, Sherrington (1890). On the Regulation of the Blood-supply of the Brain. The Journal of Physiology 11, 85-158.",
+  "doi": "10.1113/jphysiol.1890.sp000321",
+  "year": 1890,
+  "group": "literature",
+  "sort": "roy"
+ },
+ {
+  "key": "scheeringa2011",
+  "label": "Scheeringa et al., 2011",
+  "full": "Scheeringa, Fries, Petersson, Oostenveld, Grothe, Norris, et al. (2011). Neuronal Dynamics Underlying High- and Low-Frequency EEG Oscillations Contribute Independently to the Human BOLD Signal. Neuron 69, 572-583.",
+  "doi": "10.1016/j.neuron.2010.11.044",
+  "year": 2011,
+  "group": "literature",
+  "sort": "scheeringa"
+ },
+ {
+  "key": "scholvinck2010",
+  "label": "Schölvinck et al., 2010",
+  "full": "Schölvinck, Maier, Ye, Duyn, Leopold (2010). Neural basis of global resting-state fMRI activity. Proceedings of the National Academy of Sciences 107, 10238-10243.",
+  "doi": "10.1073/pnas.0913110107",
+  "year": 2010,
+  "group": "literature",
+  "sort": "schölvinck"
+ },
+ {
+  "key": "sclocco2014",
+  "label": "Sclocco et al., 2014",
+  "full": "Sclocco, Tana, Visani, Gilioli, Panzica, Franceschetti, et al. (2014). EEG-informed fMRI analysis during a hand grip task: estimating the relationship between EEG rhythms and the BOLD signal. Frontiers in Human Neuroscience 8.",
+  "doi": "10.3389/fnhum.2014.00186",
+  "year": 2014,
+  "group": "literature",
+  "sort": "sclocco"
+ },
+ {
+  "key": "shmuel2008",
+  "label": "Shmuel & Leopold, 2008",
+  "full": "Shmuel, Leopold (2008). Neuronal correlates of spontaneous fluctuations in fMRI signals in monkey visual cortex: Implications for functional connectivity at rest. Human Brain Mapping 29, 751-761.",
+  "doi": "10.1002/hbm.20580",
+  "year": 2008,
+  "group": "literature",
+  "sort": "shmuel"
+ },
+ {
+  "key": "stephan2007",
+  "label": "Stephan et al., 2007",
+  "full": "Stephan, Weiskopf, Drysdale, Robinson, Friston (2007). Comparing hemodynamic models with DCM. NeuroImage 38, 387-401.",
+  "doi": "10.1016/j.neuroimage.2007.07.040",
+  "year": 2007,
+  "group": "literature",
+  "sort": "stephan"
+ },
+ {
+  "key": "tagliazucchi2014",
+  "label": "Tagliazucchi & Laufs, 2014",
+  "full": "Tagliazucchi, Laufs (2014). Decoding Wakefulness Levels from Typical fMRI Resting-State Data Reveals Reliable Drifts between Wakefulness and Sleep. Neuron 82, 695-708.",
+  "doi": "10.1016/j.neuron.2014.03.020",
+  "year": 2014,
+  "group": "literature",
+  "sort": "tagliazucchi"
+ },
+ {
+  "key": "telesford2023",
+  "label": "Telesford et al., 2023",
+  "full": "Telesford, Gonzalez-Moreira, Xu, Tian, Colcombe, Cloud, et al. (2023). An open-access dataset of naturalistic viewing using simultaneous EEG-fMRI. Scientific Data 10.",
+  "doi": "10.1038/s41597-023-02458-8",
+  "year": 2023,
+  "group": "data",
+  "sort": "telesford"
+ },
+ {
+  "key": "mathlib2020",
+  "label": "The mathlib Community, 2020",
+  "full": "The mathlib Community (2020). The lean mathematical library. Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs, 367-381.",
+  "doi": "10.1145/3372885.3373824",
+  "year": 2020,
+  "group": "software",
+  "sort": "the mathlib community"
+ },
+ {
+  "key": "thulborn1982",
+  "label": "Thulborn et al., 1982",
+  "full": "Thulborn, Waterton, Matthews, Radda (1982). Oxygenation dependence of the transverse relaxation time of water protons in whole blood at high field. Biochimica et Biophysica Acta (BBA) - General Subjects 714, 265-270.",
+  "doi": "10.1016/0304-4165(82)90333-6",
+  "year": 1982,
+  "group": "literature",
+  "sort": "thulborn"
+ },
+ {
+  "key": "tierney2025",
+  "label": "Tierney et al., 2025",
+  "full": "Tierney, Alexander, Ashburner, Avila, Balbastre, Barnes, et al. (2025). SPM 25: open source neuroimaging analysis software. Journal of Open Source Software 10, 8103.",
+  "doi": "10.21105/joss.08103",
+  "year": 2025,
+  "group": "software",
+  "sort": "tierney"
+ },
+ {
+  "key": "vandermeer2016",
+  "label": "van der Meer et al., 2016",
+  "full": "van der Meer, Pampel, van Someren, Ramautar, van der Werf, Gomez-Herrero, et al. (2016). “Eyes Open-Eyes Closed” EEG/fMRI data set including dedicated “Carbon Wire Loop” motion detection channels. Data in Brief 7, 990-994.",
+  "doi": "10.1016/j.dib.2016.03.001",
+  "year": 2016,
+  "group": "data",
+  "sort": "van der meer"
+ },
+ {
+  "key": "virtanen2020",
+  "label": "Virtanen et al., 2020",
+  "full": "Virtanen, Gommers, Oliphant, Haberland, Reddy, Cournapeau, et al. (2020). SciPy 1.0: fundamental algorithms for scientific computing in Python. Nature Methods 17, 261-272.",
+  "doi": "10.1038/s41592-019-0686-2",
+  "year": 2020,
+  "group": "software",
+  "sort": "virtanen"
+ },
+ {
+  "key": "wong2013",
+  "label": "Wong et al., 2013",
+  "full": "Wong, Olafsson, Tal, Liu (2013). The amplitude of the resting-state fMRI global signal is related to EEG vigilance measures. NeuroImage 83, 983-990.",
+  "doi": "10.1016/j.neuroimage.2013.07.057",
+  "year": 2013,
+  "group": "literature",
+  "sort": "wong"
+ },
+ {
+  "key": "wu2010",
+  "label": "Wu et al., 2010",
+  "full": "Wu, Eichele, Calhoun (2010). Reactivity of hemodynamic responses and functional connectivity to different states of alpha synchrony: A concurrent EEG-fMRI study. NeuroImage 52, 1252-1260.",
+  "doi": "10.1016/j.neuroimage.2010.05.053",
+  "year": 2010,
+  "group": "literature",
+  "sort": "wu"
+ },
+ {
+  "key": "ozbay2019",
+  "label": "Özbay et al., 2019",
+  "full": "Özbay, Chang, Picchioni, Mandelkow, Chappel-Farley, van Gelderen, et al. (2019). Sympathetic activity contributes to the fMRI signal. Communications Biology 2, 421.",
+  "doi": "10.1038/s42003-019-0659-0",
+  "year": 2019,
+  "group": "literature",
+  "sort": "özbay"
+ }
+]

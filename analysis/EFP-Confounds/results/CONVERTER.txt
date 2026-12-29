@@ -1,0 +1,45 @@
+EEG TO BOLD CONVERTER: TESTED AGAINST MEASURED fMRI
+
+The page's own default settings were used: band weights as it sets them, peak at 5 s.
+r is how closely its output and the measured fMRI rise and fall together (0 none, 1 perfect).
+p is the share of 1000 time-shifted comparisons that scored as well; below 0.05 is unlikely to be chance.
+
+==============================================================================
+GRADCPT, EYES CLOSED, RECORDED TOGETHER
+People: 28
+
+  Posterior cingulate: r = +0.074 (a very weak link; under 1% of the ups and downs). p = 0.002: unlikely to be chance. Positive in 20 of 28.
+      Other settings and comparisons: peak 2 s +0.027; peak 9 s +0.094; project's frozen reference on the same images +0.088; after motion, fluid and heartbeat are removed +0.036 (23 people).
+  Whole-brain signal: r = +0.163 (a weak link; about 3% of the ups and downs). p = 0.001: unlikely to be chance. Positive in 23 of 28.
+      Other settings and comparisons: peak 2 s +0.092; peak 9 s +0.153; project's frozen reference on the same images +0.225; after motion, fluid and heartbeat are removed +0.170 (23 people).
+  Visual cortex: r = +0.163 (a weak link; about 3% of the ups and downs). p = 0.001: unlikely to be chance. Positive in 23 of 28.
+      Other settings and comparisons: peak 2 s +0.127; peak 9 s +0.082; project's frozen reference on the same images +0.198; after motion, fluid and heartbeat are removed +0.184 (23 people).
+  Auditory cortex: r = +0.149 (a weak link; about 2% of the ups and downs). p = 0.001: unlikely to be chance. Positive in 23 of 28.
+      Other settings and comparisons: peak 2 s +0.105; peak 9 s +0.058; project's frozen reference on the same images +0.279; after motion, fluid and heartbeat are removed +0.135 (23 people).
+
+==============================================================================
+NEUROBOLT, EYES CLOSED, RECORDED TOGETHER
+People: 22
+
+  Posterior cingulate: r = +0.043 (no real link; under 1% of the ups and downs). p = 0.003: unlikely to be chance. Positive in 13 of 22.
+      Other settings and comparisons: peak 2 s +0.043; peak 9 s +0.012.
+  Whole-brain signal: r = +0.150 (a weak link; about 2% of the ups and downs). p = 0.001: unlikely to be chance. Positive in 19 of 22.
+      Other settings and comparisons: peak 2 s +0.143; peak 9 s +0.060.
+  Visual cortex: r = +0.129 (a weak link; about 2% of the ups and downs). p = 0.001: unlikely to be chance. Positive in 18 of 22.
+      Other settings and comparisons: peak 2 s +0.127; peak 9 s +0.051.
+  Auditory cortex: r = +0.165 (a weak link; about 3% of the ups and downs). p = 0.001: unlikely to be chance. Positive in 22 of 22.
+      Other settings and comparisons: peak 2 s +0.169; peak 9 s +0.065.
+
+==============================================================================
+PSICONNECT, RECORDED APART (CONTROL, SHOULD BE ZERO)
+People: 28
+
+  Posterior cingulate: r = -0.008 (no real link; none of the ups and downs). p = 0.678: cannot be told apart from chance. Positive in 14 of 28.
+      Other settings and comparisons: peak 2 s +0.011; peak 9 s -0.000.
+  Whole-brain signal: r = -0.042 (no real link; none of the ups and downs). p = 0.944: cannot be told apart from chance. Positive in 11 of 28.
+      Other settings and comparisons: peak 2 s -0.032; peak 9 s -0.041.
+  Visual cortex: r = -0.045 (no real link; none of the ups and downs). p = 0.959: cannot be told apart from chance. Positive in 11 of 28.
+      Other settings and comparisons: peak 2 s -0.011; peak 9 s -0.062.
+  Auditory cortex: r = -0.023 (no real link; none of the ups and downs). p = 0.814: cannot be told apart from chance. Positive in 14 of 28.
+      Other settings and comparisons: peak 2 s -0.030; peak 9 s -0.043.
+

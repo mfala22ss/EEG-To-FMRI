@@ -1,0 +1,64 @@
+EEG AND fMRI RECORDED TOGETHER AT REST: EVERY DATASET, TIMING IN SECONDS
+
+Delay 0 is the moment of the EEG. The textbook blood response is half way up at about 3 s,
+highest at 5 s, fallen to half by 8 s and back to zero by about 12 s.
+
+==============================================================================
+NEUROBOLT, EYES CLOSED
+  People: 22 (29 recordings).
+  EEG recording: 0 to 1208 s in the typical recording (shortest 1207 s, longest 1208 s).
+  fMRI images inside it: from 0.0 s to 1207.5 s, one every 2.1 s.
+  How closely EEG and fMRI track here: r = +0.22 on average; positive in 19 of 22 people.
+  Blood signal after an EEG change, in seconds:
+    starts rising      2.8 s
+    half way up        4.2 s
+    highest            8.0 s   (likely 6.0 to 8.0 s)
+    fallen to half    10.9 s   (2.9 s after the peak; likely 10.2 to 11.5 s)
+    back to zero      14.7 s   (6.7 s after the peak; likely 12.8 to 16.4 s)
+    then dips to 49% of the rise, lowest at 30 s (the 30 s window ends there, so it may go on)
+
+==============================================================================
+GRADCPT, EYES CLOSED
+  People: 28 (28 recordings).
+  EEG recording: 0 to 392 s in the typical recording (shortest 388 s, longest 423 s).
+  fMRI images inside it: from 9.4 s to 389.4 s, one every 2.0 s.
+  How closely EEG and fMRI track here: r = +0.17 on average; positive in 26 of 28 people.
+  Blood signal after an EEG change, in seconds:
+    starts rising      3.5 s
+    half way up        5.1 s
+    highest            8.0 s   (likely 8.0 to 8.0 s)
+    fallen to half    11.5 s   (3.5 s after the peak; likely 10.8 to 12.4 s)
+    back to zero      14.5 s   (6.5 s after the peak; likely 13.2 to 16.4 s)
+    then dips to 45% of the rise, lowest at 22 s
+
+==============================================================================
+GRADCPT, EYES OPEN
+  People: 28 (28 recordings).
+  EEG recording: 0 to 392 s in the typical recording (shortest 390 s, longest 405 s).
+  fMRI images inside it: from 9.5 s to 389.5 s, one every 2.0 s.
+  How closely EEG and fMRI track here: r = -0.01 on average; positive in 11 of 28 people.
+  Blood signal after an EEG change: NO CLEAR RESPONSE in this dataset
+  (the group peak is within 3 standard errors of zero), so no times are given.
+
+==============================================================================
+NATVIEW, REST
+  People: 18 (25 recordings).
+  EEG recording: 0 to 610 s in the typical recording (shortest 308 s, longest 892 s).
+  fMRI images inside it: from 9.6 s to 614.4 s, one every 2.1 s.
+  How closely EEG and fMRI track here: r = +0.03 on average; positive in 11 of 18 people.
+  Recordings left out because the scanner markers did not line up: 8.
+  Blood signal after an EEG change, in seconds:
+    starts rising      6.0 s
+    half way up        7.3 s
+    highest           10.0 s   (likely 8.0 to 12.0 s)
+    fallen to half    14.1 s   (4.1 s after the peak; likely 12.8 to 15.0 s)
+    back to zero      15.7 s   (5.7 s after the peak; likely 14.6 to 17.6 s)
+    then dips to 43% of the rise, lowest at 22 s
+
+==============================================================================
+READ THIS WITH THE NUMBERS
+  1. One fMRI image every 2.0 or 2.1 s: every time above is good to about a second at best.
+  2. The EEG index is a blend of rhythms at one electrode, not neural firing. A late peak can
+     mean a slow change of state (such as alertness), not slow blood flow.
+  3. The curves are small. They describe an average over people, not any one recording.
+  4. The band weights come from NeuroBOLT; only the timing is read from each dataset.

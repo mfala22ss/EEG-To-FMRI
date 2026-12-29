@@ -1,0 +1,8 @@
+node_modules
+deck/dist
+deck/script/thumbs
+deck/script/*-script.md
+deck/script/*-script.pdf
+deck/script/*-header.tex
+__pycache__
+.DS_Store

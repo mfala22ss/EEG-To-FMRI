@@ -1,0 +1,68 @@
+GALLEGO-RUDOLF EEG ON THE fMRI CLOCK
+
+Electrode matches (NeuroBOLT name -> EGI electrode, degrees apart):
+  Fp1    -> E1     6.8
+  Fp2    -> E2     6.8
+  F3     -> E3     2.2
+  F4     -> E4     2.2
+  C3     -> E5     4.8
+  C4     -> E6     4.8
+  P3     -> E7    12.0
+  P4     -> E8    12.0
+  O1     -> E9     1.6
+  O2     -> E10    1.6
+  F7     -> E11    4.2
+  F8     -> E12    4.2
+  T7     -> E13   15.1
+  T8     -> E14   15.1
+  P7     -> E15    7.7
+  P8     -> E16    7.7
+  FPz    -> E27    8.3
+  Fz     -> E17   12.6
+  Pz     -> E19    0.9
+  POz    -> E20   19.9
+  Oz     -> E20    3.1
+  FT9    -> E21   14.2
+  FT10   -> E22   14.2
+  TP9'   -> E23    9.8
+  TP10'  -> E24    9.8
+  Cz     -> left out (the recording reference)
+Used: 25 electrodes.
+
+Scan start check on people with raw EEG (raw rule vs corrected-only rule, seconds):
+  sub-001: raw 19.67, corrected-only 19.70, difference +0.03
+  sub-006: raw 21.67, corrected-only 21.60, difference -0.07
+  sub-007: raw 24.04, corrected-only 24.00, difference -0.04
+  sub-009: raw 20.13, corrected-only 0.00, difference -20.13
+  sub-010: raw 20.72, corrected-only 20.70, difference -0.02
+  sub-011: raw 20.38, corrected-only 0.00, difference -20.38
+  sub-012: raw 20.68, corrected-only 20.60, difference -0.08
+  sub-013: raw 19.12, corrected-only 19.10, difference -0.02
+  sub-014: raw 19.42, corrected-only 19.40, difference -0.02
+  sub-015: raw 20.43, corrected-only 0.00, difference -20.43
+  sub-016: raw 19.89, corrected-only 0.00, difference -19.89
+  sub-017: raw 19.26, corrected-only 19.20, difference -0.06
+  sub-018: raw 19.04, corrected-only 19.00, difference -0.04
+  sub-019: raw 20.01, corrected-only 0.00, difference -20.01
+  sub-020: raw 20.14, corrected-only 0.00, difference -20.14
+  largest difference 20.43 s over 15 people
+  RULE FAILS: people without raw EEG are left out
+
+Per person:
+  sub-001: image 1 at 19.67 s (raw); 777 heartbeats removed, 100% plausible gaps, 73 per minute; 47 windows missing
+  sub-006: image 1 at 21.67 s (raw); 888 heartbeats removed, 100% plausible gaps, 86 per minute; 15 windows missing
+  sub-007: image 1 at 24.04 s (raw); 681 heartbeats removed, 100% plausible gaps, 65 per minute; 17 windows missing
+  sub-009: image 1 at 20.13 s (raw); 832 heartbeats removed, 100% plausible gaps, 81 per minute; 14 windows missing
+  sub-010: image 1 at 20.72 s (raw); 683 heartbeats removed, 100% plausible gaps, 66 per minute; 14 windows missing
+  sub-011: image 1 at 20.38 s (raw); 884 heartbeats removed, 100% plausible gaps, 85 per minute; 14 windows missing
+  sub-012: image 1 at 20.68 s (raw); 602 heartbeats removed, 100% plausible gaps, 58 per minute; 13 windows missing
+  sub-013: image 1 at 19.12 s (raw); 734 heartbeats removed, 100% plausible gaps, 72 per minute; 13 windows missing
+  sub-014: image 1 at 19.42 s (raw); 558 heartbeats removed, 100% plausible gaps, 54 per minute; 14 windows missing
+  sub-015: image 1 at 20.43 s (raw); 843 heartbeats removed, 100% plausible gaps, 82 per minute; 15 windows missing
+  sub-016: image 1 at 19.89 s (raw); 689 heartbeats removed, 100% plausible gaps, 66 per minute; 15 windows missing
+  sub-017: image 1 at 19.26 s (raw); 583 heartbeats removed, 99% plausible gaps, 56 per minute; 13 windows missing
+  sub-018: image 1 at 19.04 s (raw); 651 heartbeats removed, 100% plausible gaps, 62 per minute; 13 windows missing
+  sub-019: image 1 at 20.01 s (raw); 660 heartbeats removed, 100% plausible gaps, 63 per minute; 13 windows missing
+  sub-020: image 1 at 20.14 s (raw); 561 heartbeats removed, 100% plausible gaps, 54 per minute; 13 windows missing
+
+ASSUMPTION: image 1 = start of the 596 s corrected block minus 4 s (2 uncorrected + 298 corrected images = 300 saved).

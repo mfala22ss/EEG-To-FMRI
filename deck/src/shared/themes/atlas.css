@@ -1,0 +1,38 @@
+/* Anatomy plate: the textbook page. Warm paper, an engraved double frame, ink teal for the
+   electrical signal, vermilion for the blood signal, an old-style serif throughout. */
+@font-face { font-family: "Cormorant"; font-weight: 500; font-display: swap; src: url("../fonts/cormorant-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-display: swap; src: url("../fonts/cormorant-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Crimson Pro"; font-weight: 400; font-display: swap; src: url("../fonts/crimson-pro-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Crimson Pro"; font-weight: 600; font-display: swap; src: url("../fonts/crimson-pro-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url("../fonts/courier-prime-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --bg: #f4efe4; --panel: #faf6ed; --fg: #231f1a;
+  --grey-1: #463f36; --grey-2: #7d7366; --grey-3: #c4baa9;
+  --line: rgba(35, 31, 26, 0.15);
+  --hot-1: #6e1f12; --hot-2: #a3361f; --hot-3: #b8492b; --hot-4: #e7b9a3;
+  --cool-1: #123e46; --cool-2: #1d6470; --cool-3: #26807c;
+  --hot: linear-gradient(90deg, #6e1f12 0%, #b8492b 60%, #d98b5f 100%);
+  --cool: linear-gradient(90deg, #123e46 0%, #26807c 60%, #6fb0a3 100%);
+  --display: "Cormorant", "Georgia", serif;
+  --body: "Crimson Pro", "Georgia", serif;
+  --mono: "Courier Prime", "Courier New", monospace;
+  --letterbox: #2b261f;
+  --grid: transparent;
+  --tint: rgba(35, 31, 26, 0.04);
+  --overlay: rgba(244, 239, 228, 0.99);
+  --notes-bg: rgba(250, 246, 237, 0.98);
+  --glow: rgba(184, 73, 43, 0.25);
+  --fade: linear-gradient(90deg, rgba(244, 239, 228, 0.97) 0%, rgba(244, 239, 228, 0.8) 34%, rgba(244, 239, 228, 0) 62%);
+  --both: linear-gradient(90deg, #26807c 0%, #b8492b 100%);
+}
+/* the plate: an engraved double frame inside the page edge */
+.stage::after {
+  content: ""; position: absolute; inset: 12px; z-index: 39; pointer-events: none;
+  border: 1px solid var(--grey-2); outline: 1px solid var(--grey-3); outline-offset: 4px;
+}
+.head h2 { font-weight: 600; letter-spacing: 0; }
+.p, .panel p, .card p, .tbl, .refs { font-size-adjust: 0.47; }
+.eyebrow, .ov, .tag, .who, .plot-note, .axis-label { letter-spacing: 0.12em; }
+.ruler { display: none; }
+.sweep { display: none; }

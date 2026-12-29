@@ -1,0 +1,826 @@
+[
+  {
+    "id": "title",
+    "title": "Which EEG rhythms go with the blood signal, and when",
+    "steps": [
+      {
+        "screen": "Title and the five parts.",
+        "say": "This presentation answers one question in detail: when the EEG and the fMRI are recorded from a resting brain at the same time, which EEG rhythms go with the blood signal, in which direction, and how many seconds later. It works through the data, the arithmetic of matching the two clocks, the timing result, a test on a second dataset, and what the literature agrees on and what gets in the way."
+      }
+    ],
+    "terms": [
+      [
+        "Haemodynamic response",
+        "hee-mo-dy-NAM-ic",
+        "The slow change in blood flow and oxygen that follows neural activity; what fMRI measures.",
+        "peak about 5 s"
+      ],
+      [
+        "EEG rhythm",
+        "",
+        "Electrical activity at the scalp oscillating at a typical frequency, such as alpha.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "data",
+    "title": "Three resting datasets",
+    "steps": [
+      {
+        "screen": "Table of NeuroBOLT, Gallego-Rudolf and PsiConnect; what is extracted from each.",
+        "say": "Three datasets are used. NeuroBOLT, 22 people and 29 scans with eyes closed, is where every setting was learned and where the timing is measured. Gallego-Rudolf, recorded the same way on a different scanner and cap, is the untouched test: 14 of its people had usable timing and fMRI. PsiConnect recorded EEG and fMRI on separate occasions, so it serves as the control with no shared clock. The fMRI is reduced to 64 brain regions per image, and the targets are the default mode network, the whole brain, and the default mode network with the brain-wide part removed. The EEG is one electrode, Pz."
+      }
+    ],
+    "terms": [
+      [
+        "DiFuMo",
+        "DIE-few-mo",
+        "A published set of 64 soft brain regions used to summarise each fMRI image.",
+        "64 regions"
+      ],
+      [
+        "DMN",
+        "D-M-N",
+        "Default mode network: regions most active at rest, including posterior cingulate and medial prefrontal cortex.",
+        "11 regions here"
+      ],
+      [
+        "Pz",
+        "P-zed",
+        "Midline parietal electrode, back of the top of the head.",
+        ""
+      ],
+      [
+        "TR",
+        "T-R",
+        "Repetition time: the time between fMRI images.",
+        "0.91 to 2.1 s"
+      ]
+    ]
+  },
+  {
+    "id": "p-neurobolt",
+    "title": "NeuroBOLT, step by step",
+    "steps": [
+      {
+        "screen": "Part divider.",
+        "say": "Before the arithmetic, one dataset from beginning to end: how NeuroBOLT was recorded and cleaned, what its files hold, how the electrode Pz is found, what the raw numbers look like, every transformation with the code that ran it, and how anyone can run it again."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "nb-recorded",
+    "title": "One resting brain, two machines, one clock",
+    "steps": [
+      {
+        "screen": "Recording facts: people, task, fMRI, EEG, shared clock, extra channels.",
+        "say": "NeuroBOLT recorded 24 healthy volunteers resting with their eyes closed; after the authors dropped scans with large artefacts, 29 scans from 22 people remain. The fMRI is a 3 tesla scanner taking one image every 2.1 seconds, 575 images in 20 minutes. The EEG is a 32-channel cap made for the scanner, placed by the 10-20 system, referenced to FCz, sampled 5,000 times a second. Crucially, the EEG amplifier ran on the scanner's clock, and the scanner wrote a marker into the EEG at every image: that marker is how the two signals are lined up later. Six channels record the eyes, muscles and heart, leaving 26 on the scalp."
+      }
+    ],
+    "terms": [
+      [
+        "10-20 system",
+        "ten-twenty",
+        "The standard way of placing EEG electrodes at fixed proportions of head size.",
+        ""
+      ],
+      [
+        "Reference (FCz)",
+        "F-C-zed",
+        "The electrode every voltage is measured against.",
+        ""
+      ],
+      [
+        "EPI",
+        "E-P-I",
+        "Echo-planar imaging, the fast MRI sequence used for fMRI.",
+        ""
+      ],
+      [
+        "Multi-echo",
+        "",
+        "Each image is read out at several echo times, which helps separate brain signal from noise.",
+        "3 echoes"
+      ]
+    ]
+  },
+  {
+    "id": "nb-cleaned",
+    "title": "Cleaned before it was published",
+    "steps": [
+      {
+        "screen": "EEG and fMRI cleaning by the dataset's authors.",
+        "say": "The files arrive already cleaned. For the EEG, the scanner's switching magnets induce large voltages at every slice; these were removed by average artefact subtraction locked to the image markers. The heartbeat moves the head slightly in the field and adds a pulse-locked wave; that was reduced in the BrainVision Analyzer software, following the authors' earlier sleep and alertness studies. The EEG was then reduced to 250 samples per second. The fMRI was corrected for slice timing and motion, denoised with multi-echo ICA, aligned to the MNI template, detrended and smoothed, and summarised as 64 DiFuMo regions plus two whole-brain signals. This work adds no further cleaning."
+      }
+    ],
+    "terms": [
+      [
+        "Gradient artefact",
+        "",
+        "Voltages induced in the EEG by the scanner's switching magnetic gradients.",
+        ""
+      ],
+      [
+        "Average artefact subtraction",
+        "",
+        "Subtracting the average artefact shape, aligned on the scanner markers.",
+        ""
+      ],
+      [
+        "Ballistocardiogram",
+        "bal-is-to-CAR-dee-o-gram",
+        "The heartbeat-locked artefact in EEG inside the scanner.",
+        ""
+      ],
+      [
+        "MNI152",
+        "M-N-I one-five-two",
+        "A standard brain template that lets brains be compared.",
+        ""
+      ],
+      [
+        "DiFuMo",
+        "DIE-few-mo",
+        "A published set of soft brain regions used to summarise fMRI.",
+        "64 regions"
+      ]
+    ]
+  },
+  {
+    "id": "nb-files",
+    "title": "Three files per scan",
+    "steps": [
+      {
+        "screen": "The three files, the marker facts, and the reading code.",
+        "say": "Each scan comes as three files. The .set file is a header: channel names, the sampling rate of 250 per second, the number of samples, 301,875, and the markers. The .fdt file holds the samples themselves, in microvolts. The .pkl file holds the fMRI as a table of 575 images by 66 columns. The 575 markers named R149 are 525 samples, exactly 2.1 seconds, apart, and the first is at sample zero, so the EEG file starts at image 1. The code reads the header, maps the samples into an array of channels by time, takes the labels and converts each marker to seconds."
+      }
+    ],
+    "terms": [
+      [
+        "EEGLAB",
+        "E-E-G-lab",
+        "A widely used EEG toolbox; its file format is .set plus .fdt.",
+        ""
+      ],
+      [
+        "Marker (R149)",
+        "",
+        "A label the scanner writes into the EEG at each image.",
+        "575 per scan"
+      ],
+      [
+        "Pickle",
+        "",
+        "A Python way of saving data; opening one can run code, so it is loaded cautiously.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "nb-pz",
+    "title": "What Pz is, and how it is found",
+    "steps": [
+      {
+        "screen": "10-20 head map, the facts about Pz, and two lines of code.",
+        "say": "Pz is named by the 10-20 system: P for parietal, z for the midline, on top of the head toward the back. In the file it is found by its name, not by its position: in NeuroBOLT it happens to be row 20 of 32. The approach comes from the EEG Finger-Print papers, which predicted amygdala activity from the time and frequency content of a single electrode, with delays and ridge regression. Their common model in 2016 used Pz, ten equal-area bands and 12 seconds of history, and those are the settings adopted here. In that paper P3 did slightly better and the other posterior electrodes about as well. For the default mode network Pz also fits: it sits over the parietal default mode regions, and eyes-closed alpha is strongest at the back of the head."
+      }
+    ],
+    "terms": [
+      [
+        "Pz",
+        "P-zed",
+        "Midline parietal electrode.",
+        "row 20 of 32 here"
+      ],
+      [
+        "EEG Finger-Print",
+        "",
+        "A model that predicts fMRI in one region from one electrode's time-frequency content.",
+        ""
+      ],
+      [
+        "Precuneus",
+        "pre-CUE-nee-us",
+        "A medial parietal region, part of the default mode network.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "nb-raw",
+    "title": "Three seconds of Pz, as recorded",
+    "steps": [
+      {
+        "screen": "Real trace, first ten values, spread.",
+        "say": "These are the real values: three seconds of Pz from 100 seconds into the first scan. The first values are around minus 28 to minus 34 microvolts, one every 4 milliseconds; over the whole scan the spread is about 20 microvolts. The trace swings up and down about ten times a second, which is the alpha rhythm. Averaged over a 2.1 second fMRI image, those swings cancel to almost nothing, so the voltage itself cannot be compared with the blood signal. What changes slowly, at the speed of blood flow, is how strong each rhythm is, and that is what the next steps measure."
+      }
+    ],
+    "terms": [
+      [
+        "Microvolt",
+        "",
+        "One millionth of a volt, the scale of scalp EEG.",
+        ""
+      ],
+      [
+        "Sampling interval",
+        "",
+        "Time between samples: 1 / 250 s.",
+        "4 ms"
+      ]
+    ]
+  },
+  {
+    "id": "nb-spectrum",
+    "title": "One call, and why each setting",
+    "steps": [
+      {
+        "screen": "The spectrogram call and a table of its choices with reasons.",
+        "say": "One function call turns the voltage into the 45 numbers per window. Each choice has a reason. Windows of one second resolve whole hertz and hold about ten alpha cycles. A new window every half second gives four or five per fMRI image, 2,414 in this scan. The mean of each window is removed, because an offset is not a rhythm. Each window is faded at both ends, because a hard cut creates frequencies that are not there. Power is expressed per hertz. Only 1 to 45 hertz are kept: below is drift and sweat, above is mostly muscle and leftover scanner noise."
+      }
+    ],
+    "terms": [
+      [
+        "Spectrogram",
+        "",
+        "Power at each frequency in each of a series of windows.",
+        ""
+      ],
+      [
+        "Hann window",
+        "",
+        "A smooth fade applied to each window before the Fourier transform.",
+        ""
+      ],
+      [
+        "Power spectral density",
+        "",
+        "Power per hertz.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "nb-edges",
+    "title": "Ten bands of equal area",
+    "steps": [
+      {
+        "screen": "The equal-area code and the resulting edges, with reasons.",
+        "say": "The ten band edges are not the textbook names. They were derived from the data once: the log spectrum at Pz was averaged over all 29 scans, and 1 to 45 hertz was cut where the area under that curve reaches 10, 20, up to 90 percent. Because the spectrum is steep, this gives narrow bands where it carries most of its power, so alpha splits into 8 to 9 and 10 to 12 hertz, and one wide band from 29 to 45. The edges were fixed before any other dataset was used. Why ten: the number comes from the EEG Finger-Print common model, which gives no reason for it. So it was checked afterwards: predicting each left-out person's fMRI with 3, 5, 10, 15, 20 and 45 bands, five to ten do best and are nearly equal. Fewer bands merge rhythms that behave differently; more bands add weights faster than information, because neighbouring frequencies carry nearly the same signal."
+      }
+    ],
+    "terms": [
+      [
+        "Equal-area bands",
+        "",
+        "Bands chosen so each holds the same share of the area under the mean log spectrum.",
+        "10 bands"
+      ],
+      [
+        "Log spectrum",
+        "",
+        "The logarithm of power at each frequency.",
+        ""
+      ],
+      [
+        "Ridge regression",
+        "",
+        "Least squares with a penalty that keeps many weights from fitting noise.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "nb-bands",
+    "title": "From 45 numbers to one row per image",
+    "steps": [
+      {
+        "screen": "Band code and image-averaging code, with reasons.",
+        "say": "Two short steps finish the transformation. For each band, the power at its frequencies is added, logged and standardised over the scan: summed because neighbouring frequencies move together, logged because power is skewed, standardised so that zero means this person's usual level. Then each fMRI image collects the windows whose centre falls inside it and averages them. The result is 575 rows of ten numbers, on the same clock as the 575 fMRI images."
+      }
+    ],
+    "terms": [
+      [
+        "Standardise",
+        "",
+        "Subtract the mean and divide by the standard deviation.",
+        ""
+      ],
+      [
+        "Window centre",
+        "",
+        "The time a window is labelled with.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "nb-targets",
+    "title": "Three fMRI targets",
+    "steps": [
+      {
+        "screen": "Target code, the DMN list and its caveat.",
+        "say": "Three fMRI signals are predicted. The default mode network is the mean of 11 regions, each standardised first. The whole brain is the whole-brain signal supplied with the dataset. And the default mode network with the whole-brain part regressed out asks what is specific to it, once the brain-wide swing, largely arousal, is taken away. One caveat: four of the eleven regions are not labelled default mode in the network labels that come with the atlas."
+      }
+    ],
+    "terms": [
+      [
+        "Regress out",
+        "",
+        "Remove the part of a signal that another signal explains.",
+        ""
+      ],
+      [
+        "Global signal",
+        "",
+        "The average fMRI signal over the whole brain.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "nb-lags",
+    "title": "Shift, correlate, average, count",
+    "steps": [
+      {
+        "screen": "The lag loop and three reasons.",
+        "say": "Finally the timing. For each scan, target and band, the EEG at image j is correlated with the fMRI at image j plus d, for d from 0 to 10 images, that is up to 21 seconds. Shifting is needed because blood flow lags the neurons by seconds. The correlation says whether a stronger band goes with higher or lower fMRI that many seconds later. The 29 scans are averaged, and the number of scans sharing the sign of the average is counted, so a pattern carried by a few scans cannot pass for a rule."
+      }
+    ],
+    "terms": [
+      [
+        "Correlation",
+        "",
+        "How closely two series rise and fall together.",
+        "-1 to 1"
+      ],
+      [
+        "Lag",
+        "",
+        "How many images, or seconds, the fMRI is shifted after the EEG.",
+        "0 to 21 s"
+      ]
+    ]
+  },
+  {
+    "id": "nb-run",
+    "title": "Four commands, five seconds",
+    "steps": [
+      {
+        "screen": "Commands to set up, download and run; what it prints and writes; the check.",
+        "say": "Anyone can repeat this. Make an environment of its own and install three packages, run the download script, which fetches 87 files, and run one script that does every step in this section. It prints that Pz is row 20, the 2,414 windows and the ten band edges, then the three tables, and writes them to a results folder. As a check, the whole brain at 10 to 12 hertz should read minus 0.198 at 8.4 seconds and minus 0.211 at 10.5. On 4 October 2026 it reproduced all 330 values of the original analysis exactly. Every step and reason is also printed in the guide NeuroBOLT timing, how to run."
+      }
+    ],
+    "terms": [
+      [
+        "Virtual environment",
+        "",
+        "A private set of packages for one project, leaving the system untouched.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "p-arith",
+    "title": "The arithmetic",
+    "steps": [
+      {
+        "screen": "Part divider.",
+        "say": "Part two is arithmetic: how a stream of voltages becomes numbers that can be lined up with fMRI images, with a formula for each step."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "windows",
+    "title": "How many windows, and where they sit",
+    "steps": [
+      {
+        "screen": "Overlapping 1 s windows and the two formulas.",
+        "say": "The voltage is cut into windows one second long, and a new window starts every half second, so neighbours share half their data. The number of windows is the recording length minus one window, divided by the step, rounded down, plus one. Each window is labelled by its centre."
+      },
+      {
+        "screen": "The worked counts: 2414, 2099 and 598.",
+        "say": "For the NeuroBOLT scan of 1207.5 seconds this gives 2414 windows. The first 500 fMRI images cover 1050 seconds and contain 2099 window centres. The PsiConnect recording of almost 300 seconds gives 598. The plus one is the fence-post rule: the first window exists before any step is taken."
+      }
+    ],
+    "terms": [
+      [
+        "Window",
+        "",
+        "A 1 s slice of EEG turned into a spectrum.",
+        "L = 1 s"
+      ],
+      [
+        "Hop",
+        "",
+        "The step between window starts.",
+        "H = 0.5 s"
+      ],
+      [
+        "floor",
+        "",
+        "Round down to a whole number.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "spectrum",
+    "title": "45 frequencies, then 10 bands",
+    "steps": [
+      {
+        "screen": "Power spectrum formula, frequency spacing, band and share formulas; the ten bands.",
+        "say": "Each window has its mean removed, is tapered with a Hann window, and is Fourier transformed. Squaring gives the power at each frequency. A one-second window resolves one hertz, so keeping 1 to 45 hertz gives 45 numbers. Neighbouring frequencies are summed into ten bands, logged and standardised over the recording. For reading tables, each band can also be expressed as its percentage share of all the power in that window. The ten band edges were fixed on NeuroBOLT before any test."
+      }
+    ],
+    "terms": [
+      [
+        "Fourier transform",
+        "FOO-ree-ay",
+        "Splits a stretch of signal into power at each frequency.",
+        ""
+      ],
+      [
+        "Hann window",
+        "",
+        "A smooth fade at both ends of a window, so the cut does not create false frequencies.",
+        ""
+      ],
+      [
+        "Frequency resolution",
+        "",
+        "Spacing between frequencies that can be told apart, 1 / window length.",
+        "1 Hz"
+      ],
+      [
+        "Alpha",
+        "",
+        "EEG rhythm of about 8 to 12 Hz, strongest with the eyes closed.",
+        "8 to 12 Hz"
+      ],
+      [
+        "Beta",
+        "",
+        "EEG rhythm of about 13 to 30 Hz, linked to alert, active cortex.",
+        "13 to 28 Hz here"
+      ],
+      [
+        "z-score",
+        "zed",
+        "Value in standard deviations from the recording's own mean.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "clock",
+    "title": "Matching windows to images",
+    "steps": [
+      {
+        "screen": "Image time and window-to-image formulas.",
+        "say": "The scanner writes a marker into the EEG at every image, which fixes the time of each image on the EEG clock. A window belongs to the image its centre falls in. On average an image holds TR over the hop windows: 4.2 in NeuroBOLT, so four, and five in 114 of 575 images."
+      },
+      {
+        "screen": "The haemodynamic delay panel.",
+        "say": "There are three delays. Two are timing noise: a window blurs half a second either side, and an image is collected slice by slice over its two seconds. The third is biology: blood flow follows neural activity by about five seconds, with an undershoot later."
+      },
+      {
+        "screen": "Same row is simultaneous, not cause and effect.",
+        "say": "So an EEG value and the fMRI value in the same row are simultaneous. The blood response to that EEG appears two to three images further down."
+      }
+    ],
+    "terms": [
+      [
+        "t0",
+        "t-zero",
+        "Time of the first fMRI image on the EEG clock.",
+        ""
+      ],
+      [
+        "Slice timing",
+        "",
+        "Different slices of one image are recorded at different moments within the TR.",
+        "up to one TR"
+      ],
+      [
+        "Undershoot",
+        "",
+        "A dip below baseline after the main blood response.",
+        "about 10 to 20 s"
+      ]
+    ]
+  },
+  {
+    "id": "example",
+    "title": "One fMRI image, five EEG windows",
+    "steps": [
+      {
+        "screen": "Image 11 of NeuroBOLT sub01 as % shares; whole-recording shares for NeuroBOLT and PsiConnect.",
+        "say": "Here is real data. Image 11 of the NeuroBOLT person covers 21.0 to 23.1 seconds and holds five windows. In every window alpha, 8 to 12 hertz, takes most of the power. Over the whole recording, alpha takes about two thirds of the power for this NeuroBOLT person and about half for the PsiConnect person, whose alpha sits lower, at 8 to 9 hertz, and whose EEG is shown uncleaned."
+      }
+    ],
+    "terms": [
+      [
+        "Share",
+        "",
+        "A band's power as a percentage of all 1 to 45 Hz power in the window.",
+        "sums to 100"
+      ]
+    ]
+  },
+  {
+    "id": "p-timing",
+    "title": "The timing",
+    "steps": [
+      {
+        "screen": "Part divider.",
+        "say": "Part three asks the main question: which band goes with the fMRI, in which direction, and how many seconds later."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "method",
+    "title": "Shift the fMRI, correlate, repeat",
+    "steps": [
+      {
+        "screen": "Lag correlation, canonical response and the prediction model.",
+        "say": "For each band and each scan, band power in image j is correlated with the fMRI in image j plus d, for d from 0 to 10 images, that is 0 to 21 seconds. Averaged over the 29 scans, the correlation against the delay is that band's response curve. The canonical response used by SPM, shown on the right, peaks near five seconds and undershoots. The prediction models do not assume that shape: they learn one weight per band and delay, by ridge regression, and are always tested on people left out."
+      }
+    ],
+    "terms": [
+      [
+        "Correlation, r",
+        "",
+        "How closely two series rise and fall together.",
+        "-1 to 1"
+      ],
+      [
+        "Lag",
+        "",
+        "How many seconds after the EEG the fMRI is compared.",
+        "0 to 21 s"
+      ],
+      [
+        "Ridge regression",
+        "",
+        "Least squares with a penalty that keeps weights small and stable.",
+        ""
+      ],
+      [
+        "Canonical HRF",
+        "",
+        "SPM's standard blood response: a peak near 5 s and a later undershoot.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "heat",
+    "title": "When the fMRI follows each band",
+    "steps": [
+      {
+        "screen": "Whole-brain heat map.",
+        "say": "Each square is one band at one delay, averaged over 29 scans. For the whole brain, alpha and beta squares turn blue from about 6 seconds and are deepest at 8 to 10 seconds: after these bands rise, the brain-wide signal falls. The slow bands are warm at 0 to 4 seconds."
+      },
+      {
+        "screen": "DMN and DMN-minus-whole maps.",
+        "say": "The raw default mode network looks like the whole brain, because it shares the brain-wide signal. Once that part is removed, alpha and beta turn warm, with a peak near 5 to 8 seconds: the default mode network rises with them, at the textbook delay. Outlined squares are those where at least 24 of the 29 scans agree in sign."
+      }
+    ],
+    "terms": [
+      [
+        "Heat map",
+        "",
+        "Grid coloured by value: warm for positive, cool for negative.",
+        ""
+      ],
+      [
+        "DMN minus whole",
+        "",
+        "The DMN signal with the part it shares with the whole brain regressed out.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "which-hz",
+    "title": "Which hertz, which way, how late",
+    "steps": [
+      {
+        "screen": "Table of bands, direction, delay, strength and agreement.",
+        "say": "In words: alpha and beta are the bands with a haemodynamic-shaped link. Brain-wide, the signal is lowest 8 to 10 seconds after they rise, in 26 or 27 of the 29 scans. In the default mode network with the brain-wide part removed, it is highest near 5 to 8 seconds, in 24 or 25 of 29. Delta and theta move with the fMRI within 0 to 4 seconds, which is too early for blood flow and more likely head movement, the eyes or breathing reaching both signals at once."
+      }
+    ],
+    "terms": [
+      [
+        "Delta",
+        "",
+        "EEG activity below 4 Hz; large in sleep, also mimicked by movement and eye artefacts.",
+        "1 to 4 Hz"
+      ],
+      [
+        "Theta",
+        "",
+        "EEG activity at about 4 to 7 Hz; rises with drowsiness.",
+        "4 to 7 Hz"
+      ]
+    ]
+  },
+  {
+    "id": "confirm",
+    "title": "Gallego-Rudolf: weak, and not DMN-specific",
+    "steps": [
+      {
+        "screen": "Results table for three frozen models on 14 people; verdict and caveats.",
+        "say": "The models trained only on NeuroBOLT were applied unchanged to Gallego-Rudolf. The main score, the default mode network, reached r 0.15 against a bar of 0.50 set in advance: about 2 percent of the variance, above chance in 11 of 14 people, but far short. The brain-wide link transfers weakly. The default-mode-specific link does not: it was plus 0.20 on NeuroBOLT and is about zero or slightly negative here. The image timing in this dataset had to be recovered from the artefact, the cap, reference and scanner differ, and the heartbeat removal used here is the template method that this dataset's own authors found to distort all bands. The first run also read fMRI images stored as whole numbers, which truncated them; that was found and the numbers shown are the corrected run."
+      }
+    ],
+    "terms": [
+      [
+        "Frozen model",
+        "",
+        "A model whose weights are fixed before it sees the test data.",
+        ""
+      ],
+      [
+        "Chance",
+        "",
+        "The score after shifting the fMRI 60 s or more away from the EEG.",
+        "about 0"
+      ],
+      [
+        "int16",
+        "int-sixteen",
+        "A whole-number storage format; reading it without converting truncated the values.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "apart",
+    "title": "PsiConnect: same people, no shared clock",
+    "steps": [
+      {
+        "screen": "EEG and fMRI panels for sub-PC002.",
+        "say": "PsiConnect recorded the same people's EEG and fMRI on different occasions. The EEG for this person is 300 seconds at 500 samples per second, 598 windows; the fMRI is 504 images 0.91 seconds apart. Window five and image five are unrelated moments, so any moment-by-moment link must score zero there. That makes it the check that the method does not invent a link."
+      }
+    ],
+    "terms": [
+      [
+        "Control",
+        "",
+        "A comparison where the effect should be absent.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "literature",
+    "title": "What is agreed, and what is not",
+    "steps": [
+      {
+        "screen": "Four agreed findings and one contested area, with sources.",
+        "say": "The literature agrees on four things. Alpha power goes with lower BOLD over the back of the brain and the whole brain, several seconds later. In the default mode network the sign can flip. BOLD follows the shape of the spectrum, the balance of high to low frequencies, more than any one band. And much of the resting link is arousal: vigilance drifts, global signal swings and sympathetic vasoconstriction. What is contested is which network goes with which band; source-space EEG patterns match BOLD maps only weakly. The NeuroBOLT result reproduces the agreed findings; the default mode part did not carry over."
+      }
+    ],
+    "terms": [
+      [
+        "Vigilance",
+        "VIJ-il-ance",
+        "Level of wakefulness; it drifts during rest.",
+        ""
+      ],
+      [
+        "Sympathetic vasoconstriction",
+        "",
+        "Narrowing of blood vessels driven by the autonomic nervous system, which lowers BOLD widely.",
+        ""
+      ],
+      [
+        "Spectral profile",
+        "",
+        "The relative balance of power across frequencies.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "artefacts",
+    "title": "What gets in the way",
+    "steps": [
+      {
+        "screen": "Table of gradient, heartbeat, motion, MRI quality and drowsiness.",
+        "say": "Recording both at once brings problems. The gradients induce voltages far larger than the EEG, removed by averaging locked to the scanner markers. The heartbeat adds a beat-locked wave to every channel and distorts power in every band; all removal methods leave residuals. Head motion moves the electrodes through the field, and motion artefacts alone can predict plausible-looking BOLD maps. The electrodes also degrade the images near them. And eyes-closed rest drifts toward sleep within minutes. In this work NeuroBOLT arrives cleaned, Gallego-Rudolf was cleaned with template subtraction only, and PsiConnect is shown uncleaned."
+      }
+    ],
+    "terms": [
+      [
+        "Gradient artefact",
+        "",
+        "Large voltages induced in the EEG by the scanner's switching gradients.",
+        ""
+      ],
+      [
+        "BCG",
+        "B-C-G",
+        "Ballistocardiogram: the heartbeat-locked artefact in EEG inside the scanner.",
+        ""
+      ],
+      [
+        "ICA",
+        "I-C-A",
+        "Independent component analysis: splits mixed signals into independent sources.",
+        ""
+      ],
+      [
+        "OBS",
+        "O-B-S",
+        "Optimal basis set: a heartbeat artefact removal method.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "eyes",
+    "title": "The eyes: artefact and information",
+    "steps": [
+      {
+        "screen": "Eye signals as artefact and as information.",
+        "say": "The eyes matter twice. As an artefact, the eye is an electrical dipole: blinks and movements put large slow voltages on the scalp, strongest at the front and in the same range as delta and theta. ICA is the usual way to separate them. As information, closing the eyes is the classic switch for alpha, and slow eye movements and long blinks mark drowsiness, which moves the global BOLD signal. Recording the eyes would let the early slow-wave link be tested as eye-driven and let the analysis be split into alert and drowsy stretches. That is planned, not done."
+      }
+    ],
+    "terms": [
+      [
+        "Dipole",
+        "DIE-pole",
+        "A pair of opposite charges; the eye has one between cornea and retina.",
+        ""
+      ],
+      [
+        "EOG",
+        "E-O-G",
+        "Electro-oculogram: electrodes that record eye movements.",
+        ""
+      ]
+    ]
+  },
+  {
+    "id": "limits",
+    "title": "What this does not show",
+    "steps": [
+      {
+        "screen": "Seven limitations.",
+        "say": "The limits: one electrode, which mixes many sources; correlations band by band, while the bands move together; small effects, r of 0.1 to 0.2 at group level and noisy in single scans; recovered timing in Gallego-Rudolf; simple heartbeat cleaning and no eye or motion regression; eyes-closed rest that drifts toward drowsiness; and settings fitted on one dataset and tested on one more of 14 people."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "conclusion",
+    "title": "Alpha and beta, about 5 to 10 seconds later",
+    "steps": [
+      {
+        "screen": "Three conclusion panels and the prediction line.",
+        "say": "In conclusion: the haemodynamic response goes with alpha and beta, 8 to 22 hertz. Brain-wide, the BOLD signal falls 8 to 10 seconds after they rise, in nearly every scan, consistent with the alpha literature and with arousal. In the default mode network, with the brain-wide part removed, it rises with them near 5 to 8 seconds, the textbook delay, clear on NeuroBOLT but not reproduced on Gallego-Rudolf. The slow bands move with BOLD almost at once, too early to be blood flow. As prediction, this explains about 2 to 4 percent of the fMRI in people the model has never seen: real, haemodynamic in shape, but small, and mostly brain-wide."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "refs-1",
+    "title": "Sources, 1 of 2",
+    "steps": [
+      {
+        "screen": "Reference list, first half.",
+        "say": "The sources, each checked by its DOI."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "refs-2",
+    "title": "Sources, 2 of 2",
+    "steps": [
+      {
+        "screen": "Reference list, second half.",
+        "say": "The remaining sources."
+      }
+    ],
+    "terms": []
+  },
+  {
+    "id": "end",
+    "title": "Thank you",
+    "steps": [
+      {
+        "screen": "End slide.",
+        "say": "Thank you. I am happy to take questions."
+      }
+    ],
+    "terms": []
+  }
+]
