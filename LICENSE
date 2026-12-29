@@ -42,7 +42,7 @@ LaTeX (BibTeX): put this in your .bib file, then write \cite{alenezi2026cleaning
     title        = {{EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows}},
     year         = {2026},
     month        = dec,
-    howpublished = {\url{https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing}},
+    howpublished = {\url{https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing}},
     note         = {GitHub repository}
   }
 
@@ -53,42 +53,42 @@ LaTeX (biblatex)
     title        = {{EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows}},
     date         = {2026-12-29},
     organization = {GitHub},
-    url          = {https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing}
+    url          = {https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing}
   }
 
 LaTeX without a .bib file
 
   \bibitem{alenezi2026cleaning}
   M. Alenezi, \emph{EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows}. GitHub, 2026.
-  \url{https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing}
+  \url{https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing}
 
 Plain text
 
-  Meshaal Alenezi (2026). EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing
+  Meshaal Alenezi (2026). EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing
 
 APA (7th edition)
 
-  Alenezi, M. (2026). EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. GitHub. https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing
+  Alenezi, M. (2026). EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. GitHub. https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing
 
 MLA (9th edition)
 
-  Alenezi, Meshaal. EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. GitHub, 29 Dec. 2026, github.com/mfala22ss/eeg-fmri-cleaning-and-timing.
+  Alenezi, Meshaal. EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. GitHub, 29 Dec. 2026, github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing.
 
 Chicago (author-date)
 
-  Alenezi, Meshaal. 2026. "EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows." GitHub. December 29, 2026. https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing.
+  Alenezi, Meshaal. 2026. "EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows." GitHub. December 29, 2026. https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing.
 
 Harvard
 
-  Alenezi, M. (2026) EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. GitHub. Available at: https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing (Accessed: DAY MONTH YEAR).
+  Alenezi, M. (2026) EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows. GitHub. Available at: https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing (Accessed: DAY MONTH YEAR).
 
 IEEE
 
-  M. Alenezi, "EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows," GitHub, 2026. [Online]. Available: https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing
+  M. Alenezi, "EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows," GitHub, 2026. [Online]. Available: https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing
 
 Vancouver
 
-  Alenezi M. EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows [Internet]. GitHub; 2026 [cited YEAR MONTH DAY]. Available from: https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing
+  Alenezi M. EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows [Internet]. GitHub; 2026 [cited YEAR MONTH DAY]. Available from: https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing
 
 RIS (EndNote, Zotero, Mendeley): save as a .ris file and import it
 
@@ -98,7 +98,5 @@ RIS (EndNote, Zotero, Mendeley): save as a .ris file and import it
   PY  - 2026
   DA  - 2026/12/29
   PB  - GitHub
-  UR  - https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing
+  UR  - https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing
   ER  - 
-
-GitHub's "Cite this repository" button also gives APA and BibTeX.

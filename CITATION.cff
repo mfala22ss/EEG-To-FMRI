@@ -6,7 +6,7 @@ authors:
   - family-names: Alenezi
     given-names: Meshaal
     alias: mfala22ss
-repository-code: "https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing"
+repository-code: "https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing"
 license:
   - MIT
   - CC-BY-4.0

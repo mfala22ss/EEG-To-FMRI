@@ -1,12 +1,14 @@
 # EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows
 
+> This study is a branch of [EEG-To-FMRI](https://github.com/mfala22ss/EEG-To-FMRI), the main project. Section 6 shows how to download only this study.
+
 If head movement, fluid and heartbeat are removed from both recordings, is there still a link? And how many seconds does the fMRI lag behind the EEG?
 
-**[Open the live presentations](https://mfala22ss.github.io/eeg-to-fmri/)** that explain this work slide by slide, in the browser.
+**[Open the live presentations](https://mfala22ss.github.io/EEG-To-FMRI/)** that explain this work slide by slide, in the browser.
 
 > **Please cite this work.** If you use the code, figures, results or text, or if an idea here inspired your own work, cite:
 >
-> Alenezi, M. (2026). *EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows*. GitHub. https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing
+> Alenezi, M. (2026). *EEG and fMRI at rest: what survives cleaning, and how late the fMRI follows*. GitHub. https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing
 >
 > Forms for LaTeX (BibTeX, biblatex), APA, MLA, Chicago, Harvard, IEEE, Vancouver and RIS are ready to copy at the end of [LICENSE](LICENSE). What the licences require is set out under [Licence](#8-licence).
 
@@ -16,7 +18,7 @@ If head movement, fluid and heartbeat are removed from both recordings, is there
 
 **EEG** records the brain's electrical activity through electrodes on the scalp. It is fast, but it cannot say exactly where a signal comes from. **fMRI** records blood oxygen across the whole brain. It shows where, but slowly: one image about every two seconds.
 
-Earlier studies ([replication](https://github.com/mfala22ss/eeg-fmri-replication), [retest](https://github.com/mfala22ss/eeg-fmri-retest)) found that EEG predicts part of the fMRI signal, also in new people. This study tries to explain that result away, and then measures its timing.
+Earlier studies ([replication](https://github.com/mfala22ss/eeg-fmri-replication), [retest](https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest)) found that EEG predicts part of the fMRI signal, also in new people. This study tries to explain that result away, and then measures its timing.
 
 ## Why this question
 
@@ -122,9 +124,9 @@ A larger model was trained on NeuroBOLT and applied unchanged to Gallego-Rudolf 
 | `psiconnect_one_grid.m` | One PsiConnect person, with EEG and fMRI printed apart because they share no clock |
 | `export_neurobolt_scan_mat.py`, `export_one_subject_mat.py` | Save the inputs those MATLAB scripts read |
 | `export_person.py`, `tool_chunks.py`, `score_prediction.py` | Export one person's data, feed it in pieces to an outside tool, and score what comes back |
-| [`pages/EEG to BOLD Bench.html`](https://mfala22ss.github.io/eeg-to-fmri/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Bench.html) | **Interactive.** Paint EEG rhythms and see the fMRI signal that would follow. A simulation |
-| [`pages/EEG to BOLD Converter.html`](https://mfala22ss.github.io/eeg-to-fmri/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter.html) | **Interactive.** Paste band strengths and pass them through the textbook blood response |
-| [`pages/EEG to BOLD Converter (trained model).html`](https://mfala22ss.github.io/eeg-to-fmri/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter%20%28trained%20model%29.html) | **Interactive.** The same with the 240 learned weights |
+| [`pages/EEG to BOLD Bench.html`](https://mfala22ss.github.io/EEG-To-FMRI/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Bench.html) | **Interactive.** Paint EEG rhythms and see the fMRI signal that would follow. A simulation |
+| [`pages/EEG to BOLD Converter.html`](https://mfala22ss.github.io/EEG-To-FMRI/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter.html) | **Interactive.** Paste band strengths and pass them through the textbook blood response |
+| [`pages/EEG to BOLD Converter (trained model).html`](https://mfala22ss.github.io/EEG-To-FMRI/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter%20%28trained%20model%29.html) | **Interactive.** The same with the 240 learned weights |
 | `trained_converter_template.html`, `build_trained_converter.py` | The empty page, and the script that puts the frozen weights into it |
 | `converter_trained_check.py` | Checks that the page's arithmetic matches the Python model on real recordings |
 
@@ -172,8 +174,8 @@ The scripts import each other by folder name, so clone them side by side:
 
 ```bash
 git clone https://github.com/mfala22ss/eeg-fmri-replication.git EFP-NeuroBOLT
-git clone https://github.com/mfala22ss/eeg-fmri-retest.git EFP-gradCPT
-git clone https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing.git EFP-Confounds
+git clone -b eeg-fmri-retest --single-branch https://github.com/mfala22ss/EEG-To-FMRI.git EFP-gradCPT
+git clone -b eeg-fmri-cleaning-and-timing --single-branch https://github.com/mfala22ss/EEG-To-FMRI.git EFP-Confounds
 ```
 
 ```bash
@@ -193,15 +195,15 @@ The `.txt` files in `results/` are reports in plain words. `natview_test.py` was
 
 Compare your `results/REPORT.txt` and `results/ALL_DATASETS_TIMING.txt` with the tables in section 4.
 
-The three interactive pages also work with your own numbers: [Bench](https://mfala22ss.github.io/eeg-to-fmri/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Bench.html), [Converter](https://mfala22ss.github.io/eeg-to-fmri/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter.html), [Converter with the trained model](https://mfala22ss.github.io/eeg-to-fmri/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter%20%28trained%20model%29.html).
+The three interactive pages also work with your own numbers: [Bench](https://mfala22ss.github.io/EEG-To-FMRI/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Bench.html), [Converter](https://mfala22ss.github.io/EEG-To-FMRI/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter.html), [Converter with the trained model](https://mfala22ss.github.io/EEG-To-FMRI/analysis/EFP-Confounds/pages/EEG%20to%20BOLD%20Converter%20%28trained%20model%29.html).
 
 # 7. Related repositories
 
 - [eeg-fmri-replication](https://github.com/mfala22ss/eeg-fmri-replication): fit the model on NeuroBOLT.
-- [eeg-fmri-retest](https://github.com/mfala22ss/eeg-fmri-retest): test the frozen model on new people.
-- [eeg-fmri-cleaning-and-timing](https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing): what survives cleaning, and when the fMRI follows.
+- [eeg-fmri-retest](https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest): test the frozen model on new people.
+- [eeg-fmri-cleaning-and-timing](https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing): what survives cleaning, and when the fMRI follows.
 - [neurobolt-timing](https://github.com/mfala22ss/neurobolt-timing): the timing result in one script.
-- [eeg-to-fmri](https://github.com/mfala22ss/eeg-to-fmri): the whole project as one paper, with 110 slides explained. [Open the presentations](https://mfala22ss.github.io/eeg-to-fmri/).
+- [eeg-to-fmri](https://github.com/mfala22ss/EEG-To-FMRI): the whole project as one paper, with 110 slides explained. [Open the presentations](https://mfala22ss.github.io/EEG-To-FMRI/).
 
 # 8. Licence
 
@@ -210,7 +212,7 @@ The three interactive pages also work with your own numbers: [Bench](https://mfa
 **What you are asked to do.** Cite this repository in any paper, thesis, talk, post or software that uses it or builds on its ideas, methods or findings. Copyright does not cover ideas, so this part is a request based on normal academic practice, not a condition of the licence.
 
 
-Free to use with credit to Meshaal Alenezi. Code is [MIT](LICENSE); documents and figures are [CC BY 4.0](LICENSE-CC-BY-4.0.txt). To cite: Meshaal Alenezi (2026). https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing. The datasets keep their own terms and are not included.
+Free to use with credit to Meshaal Alenezi. Code is [MIT](LICENSE); documents and figures are [CC BY 4.0](LICENSE-CC-BY-4.0.txt). To cite: Meshaal Alenezi (2026). https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing. The datasets keep their own terms and are not included.
 
 # 9. References
 
