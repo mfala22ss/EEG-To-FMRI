@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EEG to BOLD Converter: trained model</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../index_files/plex.css">
+<style>
+/* Layout: data in at the top, signal out at the bottom, the learned weights between them. */
+:root{
+  --bg:#FAFAF8; --panel:#FFFFFF; --rule:#E2E4E1; --rule-soft:#EFF0EE;
+  --ink:#16181A; --ink-2:#4A5056; --ink-3:#787F86;
+  --model:#00909E; --measured:#B23A30; --warn:#8A6D1F; --ok:#2F6B43;
+  --line-3:#8A6D1F; --line-4:#5B62B5;
+  --font-ui:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#121414; --panel:#1A1D1D; --rule:#2E3332; --rule-soft:#242827;
+  --ink:#EDEEEC; --ink-2:#AEB4B4; --ink-3:#7D8484;
+  --model:#14A8B8; --measured:#E05C4C; --warn:#C9A94E; --ok:#6FB98A;
+  --line-3:#C9A94E; --line-4:#959CEB;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+  font-size:15px;line-height:1.6;margin:0;
+  padding-block:28px 56px;padding-left:16px;padding-right:16px}
+.wrap{max-width:min(1060px,100%);margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--font-num);font-size:clamp(22px,4.2vw,31px);font-weight:600;
+  letter-spacing:-.02em;margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(17px,2.6vw,20px);font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+h3{font-size:14px;font-weight:600;margin:0 0 5px}
+p{margin:0 0 10px;max-width:68ch}
+.lede{color:var(--ink-2);max-width:68ch;margin:0}
+.eyebrow{font-family:var(--font-num);font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.flag{border-left:3px solid var(--warn);background:var(--panel);
+  border-radius:0 8px 8px 0;padding:13px 16px;font-size:13.5px;color:var(--ink-2)}
+.flag b{color:var(--ink)}
+.eq{font-family:var(--font-num);font-size:13.5px;background:var(--bg);
+  border:1px solid var(--rule-soft);border-radius:7px;padding:11px 13px;
+  overflow-x:auto;white-space:pre;color:var(--ink)}
+textarea{width:100%;min-height:150px;font-family:var(--font-num);font-size:12.5px;
+  line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--rule);
+  border-radius:7px;padding:10px 11px;resize:vertical;tab-size:9}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}
+canvas{display:block;width:100%}
+.cwrap{overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font-family:var(--font-ui);font-size:13px;font-weight:500;color:var(--ink);
+  background:var(--bg);border:1px solid var(--rule);border-radius:6px;
+  padding:6px 11px;cursor:pointer;min-height:32px}
+button:hover{border-color:var(--ink-3)}
+button.primary{background:var(--model);border-color:var(--model);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--model);outline-offset:2px}
+label{font-size:12.5px;color:var(--ink-2)}
+input[type=range]{width:100%;accent-color:var(--model)}
+input[type=number],select{font-family:var(--font-num);font-size:13px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:5px 8px}
+input[type=number]{width:88px}
+select{max-width:100%}
+.sl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sl .hd{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink-3)}
+.sl .hd b{color:var(--ink);font-family:var(--font-num);font-weight:500}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:12px;margin-top:12px}
+.stat{border:1px solid var(--rule-soft);border-radius:8px;padding:9px 11px;min-width:0}
+.stat .k{font-size:11px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.stat .v{font-family:var(--font-num);font-variant-numeric:tabular-nums;
+  font-size:19px;font-weight:500;margin-top:1px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2);margin-bottom:7px}
+.key i{display:inline-block;width:15px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tog{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;padding:5px 10px}
+.tog i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px}
+.tog[aria-pressed="false"]{color:var(--ink-3);text-decoration:line-through;border-style:dashed}
+.tog[aria-pressed="false"] i{opacity:.25}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+td.n,th.n{font-family:var(--font-num);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.status{font-family:var(--font-num);font-size:12.5px;padding:7px 10px;border-radius:6px;
+  border:1px solid var(--rule-soft);margin-top:9px}
+.status.ok{color:var(--ok)} .status.bad{color:var(--measured)}
+a{color:var(--model);text-decoration:underline;text-underline-offset:2px}
+ul,ol{margin:0 0 10px;padding-left:20px;max-width:68ch}
+li{margin-bottom:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <p class="eyebrow">Data in, estimated fMRI signal out</p>
+  <h1>EEG to BOLD Converter: trained model</h1>
+  <p class="lede">Paste EEG band power from one electrode (Pz). Get the fMRI signal that a
+  model trained on people scanned with EEG and fMRI together would estimate. Nothing here is
+  set by hand: every weight was learned from 22 people. Everything is computed in your browser.</p>
+</header>
+
+<!-- ===================== INPUT ===================== -->
+<section class="panel" aria-labelledby="h-in">
+  <p class="eyebrow">Step 1</p>
+  <h2 id="h-in">Paste your EEG</h2>
+  <p>One row per half second, oldest first. Ten columns, one per frequency band, in this
+  order, separated by tabs, commas, semicolons or spaces. A header row is optional.</p>
+  <p class="muted" style="font-size:13px">This is band power, not the raw voltage trace. Raw EEG has
+  to be turned into band power first: the strength of each band in a 1 second window, moved
+  along half a second at a time.</p>
+  <div class="eq" id="bandList">...</div>
+
+  <div class="row" style="margin:12px 0 10px">
+    <button id="exBtn">Load example</button>
+    <button id="clr">Clear</button>
+  </div>
+
+  <label for="data">EEG band power, ten columns</label>
+  <textarea id="data" spellcheck="false"></textarea>
+  <div id="status" class="status" role="status">Waiting for data.</div>
+
+  <div class="ctl" style="margin-top:14px">
+    <div>
+      <label for="units">Input units</label><br>
+      <select id="units">
+        <option value="log" selected>log band power (clip, then standardise)</option>
+        <option value="raw">raw band power (take the log first)</option>
+        <option value="z">already standardised (use as given)</option>
+      </select>
+    </div>
+    <div>
+      <label for="t0">Time of the first row, seconds</label><br>
+      <input type="number" id="t0" value="0.5" step="0.5">
+    </div>
+    <div>
+      <span class="muted" style="font-size:12.5px">Seconds per row</span><br>
+      <span class="num">0.5</span>
+      <span class="muted" style="font-size:12px"> fixed: the weights were learned at this step</span>
+    </div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:9px">The model was trained on the log of
+  band power, with extreme values clipped at 4 robust standard deviations and each band then
+  standardised within the recording. The first two options do that for you. Paste a whole
+  recording: standardising a short piece on its own gives different numbers.</p>
+</section>
+
+<!-- ===================== WEIGHTS ===================== -->
+<section class="panel" aria-labelledby="h-w">
+  <p class="eyebrow">Step 2</p>
+  <h2 id="h-w">What the model learned</h2>
+  <p>One weight for every band at every delay: 10 bands by 24 delays, 240 numbers for each
+  region. A positive weight means "when this rhythm was strong this long ago, raise the
+  estimate". A negative weight lowers it.</p>
+  <div class="ctl" style="margin:10px 0 12px">
+    <div>
+      <label for="region">Region shown</label><br>
+      <select id="region"></select>
+    </div>
+  </div>
+  <div class="key">
+    <span><i style="background:var(--model)"></i>positive weight</span>
+    <span><i style="background:var(--measured)"></i>negative weight</span>
+    <span class="muted">deeper colour is a larger weight</span>
+  </div>
+  <div class="cwrap"><canvas id="heat" data-h="250" role="img" aria-label="Weight for each band and delay"></canvas></div>
+  <div class="two" style="margin-top:14px">
+    <div>
+      <h3>Added up across bands, by delay</h3>
+      <div class="cwrap"><canvas id="byDelay" data-h="150" role="img" aria-label="Sum of weights at each delay"></canvas></div>
+    </div>
+    <div>
+      <h3>Added up across delays, by band</h3>
+      <div class="cwrap"><canvas id="byBand" data-h="150" role="img" aria-label="Sum of weights for each band"></canvas></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">Weights</div><div class="v" id="sCount">240</div></div>
+    <div class="stat"><div class="k">Sum of weights</div><div class="v" id="sSum">0</div></div>
+    <div class="stat"><div class="k">Reaches back</div><div class="v" id="sWin">11.5 s</div></div>
+    <div class="stat"><div class="k">Largest weight</div><div class="v" id="sMax">0</div></div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:11px">The weights are positive for the
+  last few seconds and negative further back, and they add up to about zero. So the model
+  responds to a rhythm changing, not to its level. This is not the shape of a blood response,
+  and it should not be read as one.</p>
+</section>
+
+<!-- ===================== OUTPUT ===================== -->
+<section class="panel" aria-labelledby="h-out">
+  <p class="eyebrow">Step 3, the answer</p>
+  <h2 id="h-out">The estimated fMRI signal</h2>
+  <p><span class="num">z</span> is your standardised band power, <span class="num">w</span> the
+  learned weights, <span class="num">k</span> the delay in half seconds and
+  <span class="num">b</span> the band. Each output value is one sum over the last 12 seconds.</p>
+  <div class="eq">y[t]  =  &Sigma;<sub>k</sub> &Sigma;<sub>b</sub>  w[k,b] &times; z[t&minus;k, b]</div>
+  <p class="muted" style="font-size:12.5px;margin:12px 0 6px">Click a region to hide or show its line.</p>
+  <div class="row" id="lineKey" role="group" aria-label="Regions shown on the graph"></div>
+  <div class="cwrap"><canvas id="bplot" data-h="230" role="img" aria-label="Estimated fMRI signal over time"></canvas></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Rows out</div><div class="v" id="sN">0</div></div>
+    <div class="stat"><div class="k">First estimate at</div><div class="v" id="sStart">0</div></div>
+    <div class="stat"><div class="k">Spread, whole brain</div><div class="v" id="sSd">0</div></div>
+    <div class="stat"><div class="k">Whole brain vs cingulate</div><div class="v" id="sSame">0</div></div>
+  </div>
+
+  <p class="muted" style="font-size:12.5px;margin-top:11px">There is no estimate for the first
+  11.5 seconds: the model needs 12 seconds of history. The output is in standard units of the
+  fMRI signal, not percent. "Whole brain vs cingulate" is how alike those two estimates are
+  (1 means identical): the four regions come out as nearly one signal.</p>
+
+  <h3 style="margin-top:18px">Take the numbers</h3>
+  <div class="row" style="margin-bottom:8px">
+    <button id="copyBtn" class="primary">Copy as CSV</button>
+    <span id="copyMsg" class="muted" style="font-size:12.5px" role="status"></span>
+  </div>
+  <label for="out">Output, one row per half second</label>
+  <textarea id="out" readonly spellcheck="false" style="min-height:120px"></textarea>
+</section>
+
+<!-- ===================== ARITHMETIC ===================== -->
+<section class="panel" aria-labelledby="h-chk">
+  <p class="eyebrow">Check it by hand</p>
+  <h2 id="h-chk">One time point, term by term</h2>
+  <p>Pick a moment. The page prints the terms that produced the estimate for the region shown
+  in step 2, largest first: how long ago, which band, how strong it was, its weight, and the product.</p>
+  <div class="sl" style="max-width:340px;margin:12px 0 14px">
+    <div class="hd"><label for="tpick">Time point</label><b id="tpickV">0</b></div>
+    <input type="range" id="tpick" min="0" max="59" step="1" value="40">
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th scope="col" class="n">Delay</th><th scope="col">Band</th><th scope="col" class="n">z then</th>
+      <th scope="col" class="n">weight</th><th scope="col" class="n">product</th></tr></thead>
+    <tbody id="termRows"></tbody>
+    <tfoot id="termFoot"></tfoot>
+  </table></div>
+</section>
+
+<!-- ===================== EVIDENCE ===================== -->
+<section class="panel" aria-labelledby="h-ev">
+  <p class="eyebrow">How well it does</p>
+  <h2 id="h-ev">Scored against measured fMRI</h2>
+  <p>r is how closely the estimate and the measured signal rise and fall together: 0 is not at
+  all, 1 is perfectly. Each figure is the average across people.</p>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Test</th><th scope="col" class="n">Whole brain</th><th scope="col" class="n">Cingulate</th>
+      <th scope="col" class="n">Visual</th><th scope="col" class="n">Auditory</th></tr></thead>
+    <tbody>
+      <tr><td>Training dataset, each person left out in turn (NeuroBOLT, 22 people)</td>
+        <td class="n">0.36</td><td class="n">0.22</td><td class="n">0.34</td><td class="n">0.38</td></tr>
+      <tr><td>A second dataset, weights unchanged (gradCPT, 28 people)</td>
+        <td class="n">0.22</td><td class="n">0.07</td><td class="n">0.20</td><td class="n">0.28</td></tr>
+      <tr><td>The same after head motion, white matter, fluid and heartbeat are removed (23 people)</td>
+        <td class="n">0.13</td><td class="n">-0.01</td><td class="n">0.15</td><td class="n">0.22</td></tr>
+      <tr><td>EEG and fMRI recorded on separate occasions (PsiConnect, 28 people)</td>
+        <td class="n">0.01</td><td class="n">0.01</td><td class="n">0.02</td><td class="n">0.01</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="font-size:12.5px;margin-top:10px">Measured on 1 and 2 October 2026 with
+  eyes-closed rest recordings. r = 0.22 is about 5 percent of the signal's variation.</p>
+
+  <h3 style="margin-top:16px">Where the method comes from</h3>
+  <p class="muted" style="font-size:13px">Predicting a region's fMRI from the recent band-power
+  history of one electrode by ridge regression is the EEG fingerprint of
+  <a href="https://doi.org/10.1016/j.neuroimage.2013.11.004" target="_blank" rel="noopener">Meir-Hasson
+  et al., NeuroImage 2014</a>. The training data are the NeuroBOLT recordings
+  (<a href="https://huggingface.co/datasets/NeurdyLab/NeuroBOLT" target="_blank" rel="noopener">dataset page</a>);
+  the second dataset is OpenNeuro ds006040
+  (<a href="https://doi.org/10.1038/s41597-026-06616-6" target="_blank" rel="noopener">Cha et al., Scientific Data 2026</a>).</p>
+</section>
+
+<div class="flag"><b>What this page is and is not.</b> It applies weights learned from 22 people
+who lay in a scanner with their eyes closed. It gives a weak estimate of a brain-wide fMRI
+signal, not of any one region: the four outputs are nearly the same signal, and the estimate for
+the posterior cingulate does not survive the removal of motion and heartbeat. It was trained on
+EEG recorded inside a scanner. How it behaves on EEG recorded anywhere else has not been
+tested, because that needs fMRI from the same moments to score against.</div>
+
+</main>
+
+<script>
+"use strict";
+/*CORE-START*/
+const MODEL = {"step":0.5,"lags":24,"bands":["1-2Hz","3-5Hz","6-7Hz","8-9Hz","10-12Hz","13-14Hz","15-18Hz","19-22Hz","23-28Hz","29-45Hz"],"targets":[{"key":"whole_brain","name":"Whole-brain signal","w":[0.00795925,0.00037725,0.00218271,0.00307193,0.00999108,0.00152157,0.00914863,0.00784608,0.00337801,0.000217191,0.0057607,0.00343521,-0.00492404,0.0120043,0.00165742,0.00267363,0.0181536,0.000251056,0.00714124,0.000184463,0.00657766,0.000716411,0.0138383,-0.000767183,0.00485563,-0.00168268,0.0181714,0.0134071,0.00405925,0.00842606,0.00645778,0.012468,0.00151803,-0.00756989,0.00689676,0.00101404,0.0165144,0.0119167,0.00671665,0.0021075,0.00323559,0.00919597,-0.00634149,-0.0019356,0.00344841,0.0066242,0.00771097,0.00954572,0.00814319,0.00298462,0.00560647,0.012267,0.00180568,0.00352052,0.000741406,0.00167931,0.0130992,0.00439269,0.0104822,0.0100711,0.0121891,0.00492906,0.00164143,0.000418158,0.0015258,0.00472205,0.0105092,0.00981826,0.00380407,0.0165216,0.0171622,0.016814,-0.00479372,-0.00664345,0.00763973,0.00123385,0.00432088,0.00726193,0.00484514,0.0084057,0.0036326,0.0119545,-0.00547783,-9.69977e-05,0.0051057,0.00127347,0.0101546,0.000496976,0.00800437,0.0106249,0.0118188,0.0209735,0.00923834,0.0050844,-0.00106816,-0.00397567,0.00207236,-0.00373958,0.00160504,0.0118137,0.00645084,0.0155623,0.00533449,0.00312751,-0.00207622,-0.00306374,-0.00471401,-0.0112195,-0.0056976,0.00406985,0.00858935,0.0144304,0.0011146,-0.00941861,-0.006812,-0.00258029,-0.0133675,-0.0103443,-0.00301847,0.00570642,-0.000307288,0.00371242,0.000988123,0.00148611,-0.00444333,-0.00331947,-0.00995993,-0.015413,-0.0023153,0.0089624,-0.00109452,0.0123643,0.00563892,0.00350107,-0.00641363,-0.0133098,-0.00931612,-0.0113646,-0.00203481,0.00378309,0.00291572,0.0131258,0.0138517,0.002181,-0.0053484,-0.012149,-0.02238,-0.0206687,-0.00932648,-0.00115095,0.00177276,0.0174363,0.00738154,-0.006673,-0.0141656,-0.00680737,-0.0215024,-0.0192049,-0.0107213,0.00305293,-0.00772776,0.00619421,-0.00540212,-0.00719059,-0.00646051,-0.0112797,-0.0220979,-0.0226089,-0.00883538,-0.000605571,-0.0141825,0.00261561,-5.28316e-05,-0.0075287,-0.011373,-0.0110663,-0.0165448,-0.0101704,-0.00549046,-0.00102117,-0.00691008,0.0123401,0.00659936,0.00714461,-0.00520534,-0.015373,-0.0156977,-0.0230469,-0.00833284,-0.00134769,-0.0129733,0.00236426,0.0028781,-0.00554198,-0.0136124,-0.00727958,-0.0217954,-0.0254024,-0.0125769,0.00725061,-0.0123146,0.00114495,-0.00705884,-0.00640836,-0.0141122,-0.0120126,-0.0263077,-0.0181916,-0.0131264,0.00371239,-0.0230488,-0.00583727,-0.00353556,-0.00193247,-0.00620469,-0.0119219,-0.0152628,-0.00606421,-0.00768685,0.00045843,-0.0179899,-0.000771903,0.0112044,0.00532775,-0.0069376,-0.015469,-0.0230598,-0.0192479,-0.00631845,-0.00214711,-0.0234105,-0.00928408,-0.00534332,-0.00314806,-0.0147532,-0.0184194,-0.0323991,-0.0289613,-0.0103215,0.000335112]},{"key":"posterior_cingulate","name":"Posterior cingulate","w":[0.00549623,0.00440653,0.00310015,0.00313477,0.00658024,0.0043944,0.00783693,0.00246731,-0.0024239,0.000573324,0.00356779,0.00190257,-0.000955893,0.00770429,0.00537754,-0.000773947,0.0127985,0.00294069,0.000419314,0.00143616,0.00809231,0.00197282,0.00726638,0.00183546,0.00641712,-0.000511459,0.0118004,0.00492717,-0.00159515,0.00121913,0.00609347,0.00718845,0.00144048,0.00133488,0.00838201,0.00250343,0.00903513,0.00484964,-0.00147248,0.00287691,0.00141937,0.0022499,-0.001615,0.0024516,0.00425015,0.00207687,0.008405,0.00408737,-0.000311503,0.000168731,0.00339101,0.00549102,-0.000507534,0.00346987,0.0048897,0.000441838,0.00940186,0.00541901,0.000380848,0.00339865,0.0037651,0.00328015,0.00188231,0.00157953,0.00505311,0.000773379,0.00845593,0.00723037,-0.00125203,0.0027194,0.00865171,0.00672201,-0.00379461,0.00343875,0.00839591,0.00147493,0.00583817,0.00265397,-0.00178482,0.00178633,-0.00155562,0.00178089,-0.00159527,-0.00104701,0.00350166,0.000971938,0.00762265,0.00212568,0.00226879,0.00370255,0.00395199,0.00928269,0.00215826,0.00397724,0.00188664,-0.00381961,0.00613261,0.00156858,-0.00269581,0.00140948,0.00331348,0.00448148,-0.000711504,0.00218491,0.00219838,-0.00461181,0.000272136,0.00137394,-0.00232612,0.00102084,0.00130873,0.00367318,-0.00339186,-0.000688365,0.00193881,-0.00239164,-0.0041085,-0.00501016,-0.00465191,0.000357098,-0.00299103,0.000679588,0.00041055,0.00136985,-0.00250414,-0.00127874,-0.000548199,-0.005027,-0.00322415,0.00187267,-0.00116068,0.00541227,0.00446551,0.00401309,-0.00373339,-0.0080251,-0.000197433,-0.00342011,-0.00549178,-0.00163405,-0.000242897,0.004881,0.00373178,0.0020254,-0.000469577,-0.01278,-0.00974399,-0.00786096,-0.00590517,-0.00236916,-0.00159525,0.00455966,0.0014715,-0.00136404,-0.00577413,-0.00622478,-0.00898784,-0.00764919,-0.00849659,-0.00029199,-0.00596033,-0.000668195,-0.0019482,-0.00309954,-0.00208939,-0.00613345,-0.00671029,-0.00812481,-0.00718649,-0.00252786,-0.00540779,0.00150234,0.00187995,-0.00403269,-0.0104817,-0.00956322,-0.00412763,-0.00586095,-0.00693199,-0.00236205,-0.00609873,0.00358371,0.00305204,0.0011146,-0.00142275,-0.0140284,-0.0101844,-0.00922062,-0.00538605,-0.000711482,-0.00556622,-0.00240479,0.00161421,-0.00105668,-0.0112319,-0.00947033,-0.0124479,-0.0125706,-0.00997747,0.000525802,-0.00731038,-0.000897545,-0.00431996,-0.00508039,-0.00475807,-0.00762821,-0.010382,-0.00922295,-0.00919378,-0.000746264,-0.00805256,-0.00529814,0.000300681,-0.00143211,-0.00728306,-0.0119766,-0.00357238,-0.00459142,-0.00807451,0.000326989,-0.0102369,0.000881861,0.00570852,-0.000756065,-0.00645948,-0.015507,-0.0107524,-0.00706778,-0.00420899,-0.000368434,-0.008816,-0.00349583,-0.00245716,-0.00393649,-0.0100927,-0.0117964,-0.0165876,-0.0150375,-0.0103163,-0.000845932]},{"key":"visual_cortex","name":"Visual cortex","w":[0.00504074,0.0043684,0.000338064,-0.00576687,0.0168521,0.00266915,0.00742097,0.00799827,0.00382941,0.00522608,0.00623495,0.00536337,0.000135452,0.01022,0.00525877,-0.00570674,0.018496,0.00694875,0.00508329,-0.00596266,0.00153327,0.00124381,0.00914469,-0.00781688,0.00570156,0.0048427,0.00866228,0.00353842,0.00552855,0.00189944,0.0102104,0.00664087,0.000975946,-0.0057852,0.00646165,0.00342214,0.01053,0.0102407,0.00606986,0.00702552,0.0062882,0.0106423,-0.00451187,-0.00788645,0.0121622,0.00280538,0.00346531,0.0123668,0.0105115,0.00489466,0.00275262,0.0134918,0.00216053,0.000854854,0.00540416,-0.00227492,0.0154812,0.00358433,0.00285215,0.00897724,0.00102668,0.00788143,0.00506337,-0.00380531,0.000995828,-2.79576e-07,5.25217e-05,0.00794003,0.00400322,0.00711268,0.01327,0.013957,-0.00291862,-0.00664014,0.00336243,-0.00143723,-0.00130881,0.00389932,0.00365652,0.0134317,0.000114928,0.00770484,0.00162891,-0.00356926,0.0162306,-0.000697197,0.00280996,0.00147113,0.0128404,0.0133071,0.00385526,0.0201836,0.0083808,0.00543127,0.00083736,-0.00474711,-0.000623803,-0.00201441,-0.00716234,0.0138791,-0.00222616,0.0191263,0.00668688,0.00100724,-0.00536249,-0.0086721,-0.0113103,-0.00812449,-0.00454052,0.00244835,-0.0031492,0.0132631,0.00645251,-0.0108748,-0.013729,-0.00459741,-0.0185786,-0.0113931,-0.00800957,0.00891183,0.00431125,-0.000872109,0.0036288,0.0042851,-0.00115193,-0.0056297,-0.0128253,-0.0148628,0.00243133,0.00812379,-0.01242,0.00959263,0.00351964,0.00232625,-0.0116717,-0.00656939,-0.0138095,-0.0116841,8.34214e-05,0.00597441,-0.0047998,0.0155516,0.0121326,0.0013618,-0.0113959,-0.014579,-0.0239019,-0.0167622,-0.0109961,-0.00428351,0.000387939,0.0133702,0.0159858,-0.00465656,-0.0229755,-0.00557137,-0.0193727,-0.0207497,-0.0115456,0.000485702,-0.00899326,-0.00398064,-0.00327356,-0.00646737,-0.0141596,-0.00939155,-0.0173056,-0.0250821,-0.0104371,0.00228919,-0.0173777,0.000531195,0.000330007,-0.0076066,-0.0116142,-0.0061064,-0.0148105,-0.0128093,-0.00274934,0.00283318,-0.0112539,0.00536429,0.00561225,0.00220228,-0.011025,-0.0119738,-0.0195531,-0.0198578,-0.00988163,-0.00196039,-0.00849215,0.00486683,0.00272095,-0.00652835,-0.0179592,-0.00507308,-0.020296,-0.0225397,-0.0075956,0.00586279,-0.0122311,-0.0133349,-0.000233707,-0.0032656,-0.0157662,-0.0102959,-0.0201977,-0.0214916,-0.0113857,0.00386182,-0.0233242,-0.0126408,-0.00221726,-0.00677925,-0.00416312,-0.00746946,-0.0139211,-0.00815619,-0.00607564,0.00574953,-0.0171626,-0.00690085,0.0102079,0.00671606,-0.0111722,-0.00954279,-0.019601,-0.0183881,-0.00467013,-0.00526106,-0.0181848,-0.0108211,-0.00297708,-0.00291225,-0.0155541,-0.013529,-0.0261387,-0.0194793,-0.00899104,0.00220919]},{"key":"auditory_cortex","name":"Auditory cortex","w":[0.00234774,-0.00163885,-0.000370986,0.0052498,0.0102234,0.00701295,0.0193013,0.0115078,0.00997458,-0.00524776,0.00281626,3.32637e-06,0.000432477,0.0132961,-0.0023263,0.0082262,0.0125696,0.00563624,0.0156049,0.00447257,-0.00274654,0.0034534,0.0110689,0.00354509,-0.000854699,0.00338522,0.0132707,0.0107263,0.0149364,0.0116596,0.00697571,0.00932689,0.00878335,-0.000294974,0.00863192,0.00674991,0.0123067,0.0179032,0.0233181,0.00775967,0.00181514,0.0050954,0.00231542,-0.00134167,0.00343985,0.0183058,0.0212676,0.00806867,0.0153133,0.00104362,0.00756993,0.0140441,0.00967271,0.00570375,0.00106577,0.00878631,0.0143828,0.00263928,0.0149311,0.0127904,0.00855042,0.0159039,0.00643164,0.00654482,-0.00399281,0.0132195,0.00821491,0.00239348,0.00903868,0.0220766,0.0126918,0.0198661,0.00479083,-0.00416612,0.00845638,0.0079292,-0.000464443,0.00226488,0.0107226,0.0152,0.00525856,0.0100871,0.00119745,0.0037492,-0.00122076,0.0136179,0.00639596,-0.0116001,0.00742794,0.00255405,0.014966,0.02707,0.0110403,0.00730686,-0.000992073,-0.000221349,0.00298412,-0.0161552,-0.000916016,0.0138931,0.0072797,0.0232414,0.00823914,0.00437081,-0.00302318,0.00166728,-0.00331446,-0.0184274,-0.00815593,0.00781837,0.00479906,0.0185987,0.00851914,-0.0101185,-0.00669713,0.00123316,-0.0187038,-0.0226385,-0.00935383,0.0123666,0.00509931,0.00284537,0.000373674,0.00556632,-0.00877945,0.00901469,-0.0118986,-0.0232332,-0.00447946,0.00518414,-0.00101976,0.0104483,0.00879163,0.00583258,-0.00739494,-0.00461589,-0.00630707,-0.0217846,-0.011387,0.00462983,0.00102189,0.00955707,0.00880099,-0.00109769,-0.00300504,-0.00422224,-0.018344,-0.0257719,-0.00914258,0.000224939,-0.00128276,0.013177,0.00434435,-0.00888212,-0.011471,-0.0050178,-0.0266285,-0.0255085,-0.0104294,0.00233846,-0.00804444,0.00559311,0.000960213,-0.00725209,-0.00947122,-0.000327334,-0.0144374,-0.0267825,-0.00837116,-0.00463073,-0.0131638,-0.00219388,3.22225e-05,-0.00452685,-0.00330128,-0.00821442,-0.0182517,-0.0113325,-0.005635,0.00342626,-0.00771146,0.00742037,0.0045606,0.00674995,-0.00716621,-0.00741236,-0.0101002,-0.022942,-0.0108859,-0.00218249,-0.0157933,-0.00248351,-0.00128702,-0.00481508,-0.00907098,-0.00182179,-0.0196232,-0.0255271,-0.0135859,0.00934553,-0.0108497,-0.00138676,-0.00477145,-0.00419252,-0.0130589,-0.00733069,-0.0203689,-0.0191969,-0.00643379,0.00417139,-0.0178943,-0.00711272,-6.92944e-05,-0.00363532,-0.00387959,-0.00931602,-0.0221757,-0.00869425,0.00298925,0.00360533,-0.0173922,-0.00729488,0.00169842,0.00469785,-0.00214201,-0.0110426,-0.0164026,-0.0146679,-0.00640601,0.00700681,-0.0196022,-0.00656392,-0.00776221,-0.00783896,-0.0114,-0.0176102,-0.0255312,-0.0226319,-0.00635097,-0.000130045]}]};
+const NB = MODEL.bands.length, NL = MODEL.lags, DT = MODEL.step;
+const CLIP = 4, MAD_TO_SD = 1.4826;
+const NUMBER = /^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i;
+
+function parse(text){
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length);
+  if(!lines.length) return {err:"No rows found."};
+  let rows=lines.map(l=>l.split(/[,;\t]+|\s+/).filter(x=>x.length));
+  if(!rows[0].some(x=>NUMBER.test(x))) rows=rows.slice(1);
+  if(!rows.length) return {err:"Only a header row, no data."};
+  let dropped=0, bad=0; const out=[], missing=[];
+  rows.forEach(r=>{
+    if(r.length!==NB){ dropped++; return; }
+    const v=new Float64Array(NB); let gap=false;
+    for(let i=0;i<NB;i++){ if(NUMBER.test(r[i])) v[i]=parseFloat(r[i]); else { gap=true; bad++; } }
+    out.push(v); missing.push(gap);
+  });
+  if(out.length<NL) return {err:"Need at least "+NL+" rows of "+NB+" columns ("+dropped+" rows had a different width)."};
+  return {rows:out, missing, dropped, bad};
+}
+function median(a){
+  const s=Float64Array.from(a).sort(); const m=s.length>>1;
+  return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
+}
+/* The model's own preparation: log, clip at 4 robust SDs, standardise each band. */
+function prepare(rows, missing, units){
+  const n=rows.length, Z=rows.map(r=>Float64Array.from(r)), gap=missing.slice();
+  if(units==="z") return {Z, gap};
+  for(let c=0;c<NB;c++){
+    for(let i=0;i<n;i++){
+      if(gap[i]) continue;
+      let x=Z[i][c];
+      if(units==="raw"){ if(x>0) x=Math.log(x); else { gap[i]=true; continue; } }
+      Z[i][c]=x;
+    }
+  }
+  for(let c=0;c<NB;c++){
+    const col=[]; for(let i=0;i<n;i++) if(!gap[i]) col.push(Z[i][c]);
+    const centre=median(col), spread=MAD_TO_SD*median(col.map(x=>Math.abs(x-centre)))+1e-12;
+    const lo=centre-CLIP*spread, hi=centre+CLIP*spread;
+    let m=0, k=0;
+    for(let i=0;i<n;i++){ if(gap[i]) continue; Z[i][c]=Math.min(hi,Math.max(lo,Z[i][c])); m+=Z[i][c]; k++; }
+    m/=k; let v=0;
+    for(let i=0;i<n;i++) if(!gap[i]){ const d=Z[i][c]-m; v+=d*d; }
+    const sd=Math.sqrt(v/k)+1e-12;
+    for(let i=0;i<n;i++) Z[i][c]= gap[i] ? 0 : (Z[i][c]-m)/sd;
+  }
+  return {Z, gap};
+}
+/* y[t] = sum over delay k and band b of w[k,b] * z[t-k,b]. NaN where history is short or has a gap. */
+function estimate(Z, gap, w){
+  const n=Z.length, y=new Float64Array(n).fill(NaN);
+  let lastGap=-Infinity;
+  for(let t=0;t<n;t++){
+    if(gap[t]) lastGap=t;
+    if(t<NL-1 || t-lastGap<NL) continue;
+    let v=0;
+    for(let k=0;k<NL;k++){ const z=Z[t-k], o=k*NB; for(let b=0;b<NB;b++) v+=w[o+b]*z[b]; }
+    y[t]=v;
+  }
+  return y;
+}
+function correlation(a,b){
+  let n=0,sa=0,sb=0; for(let i=0;i<a.length;i++) if(isFinite(a[i])&&isFinite(b[i])){ n++; sa+=a[i]; sb+=b[i]; }
+  if(n<3) return NaN; sa/=n; sb/=n; let ab=0,aa=0,bb=0;
+  for(let i=0;i<a.length;i++) if(isFinite(a[i])&&isFinite(b[i])){ const x=a[i]-sa,y=b[i]-sb; ab+=x*y; aa+=x*x; bb+=y*y; }
+  return ab/Math.sqrt(aa*bb);
+}
+/*CORE-END*/
+
+/* ---------- state ---------- */
+let Z=[], GAP=[], Y=[];
+const VISIBLE=[true,true,true,true];
+const LINE_VARS=["--model","--measured","--line-3","--line-4"];
+
+/* ---------- canvas helpers ---------- */
+function tok(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function rgba(hex,t){
+  const h=hex.replace("#","");
+  const n=parseInt(h.length===3?h.split("").map(c=>c+c).join(""):h,16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${t})`;
+}
+function fit(cv){
+  const h=+cv.dataset.h, w=cv.clientWidth||600;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.style.height=h+"px";
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  const c=cv.getContext("2d");
+  c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+  c.font='11px "IBM Plex Mono",monospace';
+  return {c,w,h};
+}
+function emptyNote(c,w,h){
+  c.fillStyle=tok("--ink-3"); c.font='12px "IBM Plex Sans",sans-serif';
+  c.textAlign="center"; c.textBaseline="middle";
+  c.fillText("Paste data above to see this.",w/2,h/2);
+}
+function niceStep(span){
+  const raw=span/5, mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  return [1,2,5,10].map(m=>m*mag).find(s=>s>=raw)||mag;
+}
+function drawLines(cv,series,n,t0){
+  const {c,w,h}=fit(cv);
+  if(!n){ emptyNote(c,w,h); return; }
+  const pad={l:52,r:8,t:10,b:30};
+  let lo=Infinity,hi=-Infinity;
+  series.forEach(S=>S.d.forEach(v=>{ if(isFinite(v)){ if(v<lo)lo=v; if(v>hi)hi=v; } }));
+  if(!isFinite(lo)||hi===lo){ lo=-0.5; hi=0.5; }
+  const span=hi-lo, mid=(hi+lo)/2, yMax=mid+span*0.6, yMin=mid-span*0.6;
+  const step=niceStep(span), dec=Math.max(0,-Math.floor(Math.log10(step))+(step<1?1:0));
+  const ink3=tok("--ink-3");
+  const Yp=v=>pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+  const Xp=i=>pad.l+(n<2?0.5:i/(n-1))*(w-pad.l-pad.r);
+  c.strokeStyle=tok("--rule-soft"); c.fillStyle=ink3; c.lineWidth=1;
+  c.textBaseline="middle"; c.textAlign="right";
+  for(let v=Math.ceil(yMin/step)*step; v<=yMax; v+=step){
+    const y=Yp(v); c.beginPath(); c.moveTo(pad.l,y+.5); c.lineTo(w-pad.r,y+.5); c.stroke();
+    c.fillText(v.toFixed(dec),pad.l-7,y);
+  }
+  c.fillStyle=rgba(ink3.startsWith("#")?ink3:"#808080",0.10);
+  const shadeW=Math.max(0,Xp(Math.min(n-1,NL-1))-pad.l);
+  c.fillRect(pad.l,pad.t,shadeW,h-pad.t-pad.b);
+  if(shadeW>110){ c.fillStyle=ink3; c.textAlign="center"; c.textBaseline="middle";
+    ["no estimate yet","needs 12 s","of history"].forEach((line,i)=>
+      c.fillText(line,pad.l+shadeW/2,pad.t+(h-pad.t-pad.b)/2+(i-1)*15)); }
+  c.strokeStyle=tok("--rule"); c.beginPath(); c.moveTo(pad.l,Yp(0)+.5); c.lineTo(w-pad.r,Yp(0)+.5); c.stroke();
+  c.fillStyle=ink3; c.textAlign="center"; c.textBaseline="top";
+  const every=Math.max(1,Math.round(n/8));
+  for(let i=0;i<n;i+=every){ const s=t0+i*DT; c.fillText(s.toFixed(Number.isInteger(s)?0:1),Xp(i),h-pad.b+7); }
+  c.fillText("seconds",pad.l+(w-pad.l-pad.r)/2,h-pad.b+19);
+  series.forEach(S=>{
+    c.strokeStyle=S.col; c.lineWidth=S.wide?2.2:1.3; c.lineJoin="round"; c.lineCap="round";
+    c.beginPath(); let pen=false;
+    S.d.forEach((v,i)=>{ if(!isFinite(v)){ pen=false; return; }
+      const x=Xp(i),y=Yp(v); if(pen) c.lineTo(x,y); else { c.moveTo(x,y); pen=true; } });
+    c.stroke();
+  });
+}
+function drawBars(cv,values,labels,axisNote){
+  const {c,w,h}=fit(cv);
+  const pad={l:52,r:8,t:10,b:42};
+  let lo=Math.min(0,...values), hi=Math.max(0,...values);
+  const span=(hi-lo)||1, yMax=hi+span*0.1, yMin=lo-span*0.1;
+  const Yp=v=>pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+  const slot=(w-pad.l-pad.r)/values.length;
+  const ink3=tok("--ink-3"), pos=tok("--model"), neg=tok("--measured");
+  c.fillStyle=ink3; c.textAlign="right"; c.textBaseline="middle";
+  [lo,0,hi].forEach(v=>{ c.fillText(v.toFixed(2),pad.l-7,Yp(v)); });
+  c.strokeStyle=tok("--rule"); c.beginPath(); c.moveTo(pad.l,Yp(0)+.5); c.lineTo(w-pad.r,Yp(0)+.5); c.stroke();
+  values.forEach((v,i)=>{
+    c.fillStyle=v>=0?pos:neg;
+    const x=pad.l+i*slot+1, y0=Yp(0), y1=Yp(v);
+    c.fillRect(x,Math.min(y0,y1),Math.max(1,slot-2),Math.abs(y1-y0));
+  });
+  c.fillStyle=ink3; c.textAlign="center"; c.textBaseline="top";
+  const every=Math.max(1,Math.ceil(values.length/8));
+  labels.forEach((s,i)=>{ if(i%every===0) c.fillText(s,pad.l+(i+0.5)*slot,h-pad.b+7); });
+  c.fillText(axisNote,pad.l+(w-pad.l-pad.r)/2,h-pad.b+22);
+}
+function drawHeat(w240){
+  const cv=document.getElementById("heat");
+  const {c,w,h}=fit(cv);
+  const pad={l:74,r:8,t:8,b:40};
+  const cw=(w-pad.l-pad.r)/NL, ch=(h-pad.t-pad.b)/NB;
+  let top=0; w240.forEach(v=>{ if(Math.abs(v)>top) top=Math.abs(v); });
+  const pos=tok("--model"), neg=tok("--measured"), ink3=tok("--ink-3");
+  for(let b=0;b<NB;b++) for(let k=0;k<NL;k++){
+    const v=w240[k*NB+b];
+    c.fillStyle=rgba(v>=0?pos:neg,Math.min(1,Math.abs(v)/top));
+    c.fillRect(pad.l+k*cw+0.5,pad.t+b*ch+0.5,cw-1,ch-1);
+  }
+  c.fillStyle=ink3; c.textAlign="right"; c.textBaseline="middle";
+  MODEL.bands.forEach((s,b)=>c.fillText(s.replace("Hz"," Hz"),pad.l-8,pad.t+(b+0.5)*ch));
+  c.textAlign="center"; c.textBaseline="top";
+  for(let k=0;k<NL;k+=4) c.fillText((k*DT).toFixed(0),pad.l+(k+0.5)*cw,h-pad.b+7);
+  c.fillText("seconds before the fMRI sample",pad.l+(w-pad.l-pad.r)/2,h-pad.b+22);
+}
+
+/* ---------- step 2: the weights ---------- */
+function currentTarget(){ return MODEL.targets[+document.getElementById("region").value]; }
+function renderWeights(){
+  const w=currentTarget().w;
+  drawHeat(w);
+  const byDelay=[], byBand=new Array(NB).fill(0); let sum=0, top=0, topAt=0;
+  for(let k=0;k<NL;k++){ let s=0;
+    for(let b=0;b<NB;b++){ const v=w[k*NB+b]; s+=v; byBand[b]+=v;
+      if(Math.abs(v)>Math.abs(top)){ top=v; topAt=k*NB+b; } }
+    byDelay.push(s); sum+=s; }
+  drawBars(document.getElementById("byDelay"),byDelay,byDelay.map((_,k)=>(k*DT).toFixed(0)),"seconds before the fMRI sample");
+  drawBars(document.getElementById("byBand"),byBand,MODEL.bands.map(s=>s.replace("Hz","")),"band, Hz");
+  document.getElementById("sSum").textContent=(sum>=0?"+":"")+sum.toFixed(3);
+  document.getElementById("sMax").textContent=(top>=0?"+":"")+top.toFixed(3);
+  document.getElementById("sWin").textContent=((NL-1)*DT).toFixed(1)+" s";
+  document.getElementById("sCount").textContent=String(NL*NB);
+}
+
+/* ---------- load and compute ---------- */
+function loadData(){
+  const txt=document.getElementById("data").value, st=document.getElementById("status");
+  Z=[]; GAP=[]; Y=[];
+  if(!txt.trim()){ st.className="status"; st.textContent="Waiting for data."; render(); return; }
+  const p=parse(txt);
+  if(p.err){ st.className="status bad"; st.textContent="Could not read that: "+p.err; render(); return; }
+  const prep=prepare(p.rows,p.missing,document.getElementById("units").value);
+  Z=prep.Z; GAP=prep.gap;
+  Y=MODEL.targets.map(T=>estimate(Z,GAP,T.w));
+  const bits=["Read "+p.rows.length+" rows of "+NB+" bands", (p.rows.length*DT).toFixed(1)+" s of recording"];
+  if(p.dropped) bits.push(p.dropped+" rows skipped for a different width");
+  const gaps=GAP.filter(Boolean).length;
+  if(gaps) bits.push(gaps+" rows unreadable, estimates near them left blank");
+  st.className="status ok"; st.textContent=bits.join(", ");
+  const sl=document.getElementById("tpick");
+  sl.max=Math.max(0,Z.length-1);
+  sl.value=Math.min(Math.max(+sl.value,NL-1),Z.length-1);
+  render();
+}
+function render(){
+  renderWeights();
+  const n=Z.length, t0=parseFloat(document.getElementById("t0").value)||0;
+  const key=document.getElementById("lineKey");
+  key.innerHTML=MODEL.targets.map((T,i)=>`<button type="button" class="tog" data-i="${i}" aria-pressed="${VISIBLE[i]}">`
+    +`<i style="background:var(${LINE_VARS[i]})"></i>${T.name}</button>`).join("");
+  const shown=+document.getElementById("region").value;
+  drawLines(document.getElementById("bplot"),
+    Y.map((d,i)=>({d,col:tok(LINE_VARS[i]),wide:i===shown,on:VISIBLE[i]})).filter(S=>S.on).sort((a,b)=>a.wide-b.wide),n,t0);
+  if(!n){
+    ["sN","sStart","sSd","sSame"].forEach(id=>document.getElementById(id).textContent="0");
+    document.getElementById("out").value="";
+    document.getElementById("termRows").innerHTML='<tr><td colspan="5" class="muted">Paste data above.</td></tr>';
+    document.getElementById("termFoot").innerHTML="";
+    document.getElementById("tpickV").textContent="0";
+    return;
+  }
+  const lines=["time_s,"+MODEL.targets.map(T=>T.key).join(",")]; let first=-1, count=0, m=0, v=0;
+  for(let i=0;i<n;i++){ if(!isFinite(Y[0][i])) continue;
+    if(first<0) first=i; count++; m+=Y[0][i];
+    lines.push((t0+i*DT).toFixed(2)+","+Y.map(y=>y[i].toFixed(5)).join(",")); }
+  m/=Math.max(1,count); for(let i=0;i<n;i++) if(isFinite(Y[0][i])) v+=(Y[0][i]-m)*(Y[0][i]-m);
+  document.getElementById("out").value=lines.join("\n");
+  document.getElementById("sN").textContent=String(count);
+  document.getElementById("sStart").textContent=first<0?"none":(t0+first*DT).toFixed(1)+" s";
+  document.getElementById("sSd").textContent=count?Math.sqrt(v/count).toFixed(3):"0";
+  const same=correlation(Y[0],Y[1]);
+  document.getElementById("sSame").textContent=isFinite(same)?same.toFixed(2):"0";
+
+  const tp=Math.min(Math.max(+document.getElementById("tpick").value,0),n-1);
+  document.getElementById("tpickV").textContent=(t0+tp*DT).toFixed(1)+" s";
+  const body=document.getElementById("termRows"), foot=document.getElementById("termFoot");
+  if(!isFinite(Y[shown][tp])){
+    body.innerHTML='<tr><td colspan="5" class="muted">No estimate here: the 12 seconds before this point are not all available.</td></tr>';
+    foot.innerHTML=""; return;
+  }
+  const w=currentTarget().w, terms=[];
+  for(let k=0;k<NL;k++) for(let b=0;b<NB;b++)
+    terms.push({k,b,z:Z[tp-k][b],w:w[k*NB+b],p:w[k*NB+b]*Z[tp-k][b]});
+  const total=terms.reduce((s,x)=>s+x.p,0);
+  terms.sort((a,b)=>Math.abs(b.p)-Math.abs(a.p));
+  body.innerHTML=terms.slice(0,8).map(x=>
+    `<tr><td class="n">${(x.k*DT).toFixed(1)} s</td><td>${MODEL.bands[x.b].replace("Hz"," Hz")}</td>
+     <td class="n">${x.z.toFixed(3)}</td><td class="n">${x.w.toFixed(4)}</td><td class="n">${x.p.toFixed(4)}</td></tr>`).join("");
+  foot.innerHTML=`<tr><td colspan="4"><b>Total at ${(t0+tp*DT).toFixed(1)} s, ${currentTarget().name}</b>
+     <span class="muted">(top 8 of ${terms.length} terms shown)</span></td><td class="n"><b>${total.toFixed(4)}</b></td></tr>`;
+}
+
+/* ---------- wiring ---------- */
+const EXAMPLE = `1-2Hz	3-5Hz	6-7Hz	8-9Hz	10-12Hz	13-14Hz	15-18Hz	19-22Hz	23-28Hz	29-45Hz
+4.154	3.303	2.248	0.971	2.445	1.084	0.114	0.031	1.341	1.557
+3.832	4.174	2.624	2.600	2.485	2.173	2.358	2.390	2.088	3.680
+2.629	3.884	2.235	2.693	2.778	0.297	1.441	0.094	1.737	2.359
+1.913	3.104	1.613	2.509	2.398	2.279	1.657	0.108	-0.004	2.031
+3.873	3.522	-0.631	1.680	3.177	2.330	3.794	5.256	3.021	7.075
+2.220	1.755	1.706	0.901	2.762	1.172	0.686	6.465	-0.090	8.223
+-0.013	2.069	0.562	1.857	2.149	2.431	2.205	6.349	2.492	8.224
+2.328	1.902	1.670	1.642	1.448	2.694	2.401	6.438	1.669	8.249
+2.520	2.785	1.464	2.128	0.996	1.736	4.304	6.184	4.565	8.186
+4.403	2.473	2.929	2.244	3.185	2.743	1.130	6.415	1.739	8.229
+6.869	4.063	3.159	4.390	4.905	3.202	4.469	5.876	4.468	7.831
+6.090	4.979	0.710	3.936	5.123	2.410	3.300	3.688	3.451	4.798
+6.934	5.730	5.808	6.462	7.311	6.481	5.615	3.350	3.893	3.500
+5.406	5.668	3.057	3.218	5.345	3.726	3.955	3.658	3.162	3.716
+6.847	4.999	2.324	4.298	5.721	4.021	3.961	2.036	3.070	3.576
+5.695	3.077	0.418	2.296	3.068	2.090	1.907	4.591	2.400	6.398
+4.964	2.838	2.435	2.501	3.551	2.219	2.329	5.280	3.318	7.060
+2.558	-0.018	0.840	1.775	2.546	-0.229	0.543	1.588	0.378	3.565
+0.028	1.807	-0.061	0.033	2.841	1.177	-0.942	2.631	1.389	3.180
+2.449	1.829	1.364	3.353	3.151	1.169	0.229	1.276	0.679	2.391
+3.266	2.442	-0.510	3.105	3.580	2.101	1.601	0.520	1.822	1.018
+2.800	1.935	1.539	3.289	3.446	2.212	0.904	1.074	1.481	0.313
+1.918	3.014	0.550	1.535	3.253	2.256	1.959	0.518	0.898	0.842
+3.497	1.804	2.505	2.475	3.162	2.575	1.207	1.337	1.714	1.230
+5.579	5.668	3.272	2.206	2.847	3.166	2.229	2.212	2.298	2.807
+2.850	1.169	0.110	2.082	2.245	1.813	1.348	0.892	0.475	1.050
+0.944	1.459	1.878	1.984	2.459	1.459	2.029	1.900	1.232	1.904
+1.426	1.430	0.490	1.949	3.376	0.014	1.196	1.804	1.450	1.681
+3.657	3.123	2.160	2.672	3.562	2.383	1.944	0.353	2.089	1.283
+6.917	4.797	3.220	3.850	3.148	1.056	0.896	1.146	1.363	1.589
+4.749	3.031	2.255	3.689	3.630	1.516	1.202	1.250	0.679	1.555
+1.944	2.469	1.290	2.643	4.345	-0.888	1.025	1.547	0.980	0.549
+2.847	1.921	2.330	2.774	2.204	1.872	1.848	0.921	0.623	1.585
+3.200	2.035	1.340	2.344	3.021	1.330	0.395	1.500	0.950	1.037
+0.293	1.166	0.606	1.161	3.021	2.039	0.062	1.924	0.515	1.211
+3.347	1.153	1.916	2.409	3.191	2.702	0.785	0.864	1.368	1.142
+2.663	1.514	1.258	2.545	3.258	1.720	0.719	1.052	0.965	0.433
+3.599	2.379	0.830	2.083	2.927	2.043	1.624	0.802	-0.250	1.401
+2.842	2.084	0.724	1.917	1.730	1.807	0.900	0.579	1.839	1.452
+2.994	0.386	0.705	0.146	2.303	2.428	1.441	1.135	0.585	0.783
+2.782	1.909	-0.576	1.071	1.570	0.441	1.963	0.685	1.273	1.534
+2.864	1.474	0.594	0.676	3.785	1.688	1.193	1.090	0.999	2.073
+3.232	1.305	0.548	1.175	1.940	1.072	2.297	1.732	1.827	0.499
+2.480	1.424	-0.856	-2.037	1.422	0.701	1.797	1.479	1.442	1.484
+3.652	2.274	0.061	0.599	1.772	0.075	1.558	1.820	1.286	2.288
+2.272	1.171	0.906	2.162	2.073	0.051	0.901	1.965	-0.104	1.134
+1.289	0.635	0.738	0.112	1.359	0.001	-0.390	0.996	-0.194	1.047
+1.775	1.982	0.280	-0.715	2.298	1.852	1.542	0.181	0.310	0.895
+1.586	1.642	1.182	1.398	2.190	0.287	0.803	1.810	0.683	1.331
+1.278	1.829	0.440	-0.199	2.674	-0.049	0.890	0.703	1.411	0.402
+2.744	1.912	0.790	-1.660	1.262	0.467	0.707	0.656	0.849	1.383
+2.750	1.931	-0.342	1.161	0.969	0.529	2.122	1.222	1.204	1.933
+3.129	2.000	0.684	0.485	-0.245	0.633	1.241	1.298	1.125	0.595
+2.386	0.799	0.327	0.212	1.242	0.940	0.887	-0.213	0.858	0.524
+1.957	1.510	1.446	1.742	0.847	-0.234	0.955	0.884	0.917	1.453
+2.209	0.292	-0.335	1.192	1.743	0.096	0.935	1.086	0.220	0.918
+2.174	1.589	-0.070	0.809	2.923	0.514	1.165	1.039	1.038	1.136
+2.039	0.872	-0.061	0.992	0.437	0.933	1.214	1.270	0.662	0.724
+-0.813	-0.041	-0.878	0.917	0.664	-0.121	0.660	0.094	1.416	1.034
+1.241	0.924	-0.001	0.552	1.269	-0.409	0.113	0.338	1.202	1.169
+3.469	2.774	0.385	-0.656	1.270	-0.633	0.929	2.181	0.452	2.184
+2.301	1.182	-1.127	0.834	-0.471	0.234	1.066	1.696	1.004	0.569
+1.651	1.074	0.445	0.928	2.349	2.243	2.613	2.237	0.612	1.360
+2.350	2.100	-0.060	2.313	1.431	0.469	1.343	0.134	1.203	2.081
+3.296	2.222	0.948	1.184	2.818	2.111	1.836	1.075	1.852	0.316
+1.316	0.399	-0.960	0.688	-0.050	-0.568	-0.277	0.437	0.447	1.032
+0.710	-0.172	0.606	-0.907	2.744	1.050	1.330	1.757	0.930	1.302
+1.611	0.931	-0.166	1.039	3.303	2.112	2.079	1.554	1.096	1.257
+1.240	2.226	-0.240	-1.008	1.631	1.391	1.773	0.543	1.263	1.378
+1.481	-0.247	0.148	0.045	0.501	0.539	0.537	0.711	1.075	0.719
+0.398	1.088	1.162	-0.337	1.252	-0.193	0.093	-0.096	1.108	1.960
+1.979	2.324	1.040	0.449	1.089	-0.880	0.527	0.691	-1.173	1.147
+-1.171	-2.648	-0.929	1.825	2.501	0.482	0.020	1.768	0.911	0.645
+1.317	0.972	0.133	0.981	1.456	0.186	-0.451	0.655	1.454	0.730
+-0.829	-0.318	-1.152	0.835	2.291	0.057	-0.185	1.412	1.971	1.362
+-1.192	1.574	0.623	2.579	4.606	0.999	1.039	2.279	1.350	1.636
+0.788	0.635	-1.176	-0.540	1.645	0.512	1.449	0.658	0.910	0.849
+1.225	0.562	-0.911	1.788	1.260	0.926	1.019	0.116	1.035	0.830
+0.822	1.403	1.223	2.355	3.887	-0.898	0.135	0.790	1.582	0.997
+2.401	-0.362	0.371	0.824	3.620	-0.041	0.816	0.556	1.131	1.031
+1.148	1.803	0.273	0.327	2.272	-0.315	0.322	1.231	0.650	1.078
+1.842	0.121	0.632	0.777	1.893	0.950	-0.018	0.449	1.136	1.697
+1.968	0.739	-0.696	2.300	2.653	1.436	1.271	1.826	1.416	1.201
+1.036	0.169	-0.182	1.332	2.669	0.807	0.520	1.138	1.243	0.445
+2.939	1.657	1.759	3.204	3.424	-0.427	0.273	0.013	1.558	1.306
+1.761	0.669	-0.500	2.590	3.048	-0.014	0.898	1.582	1.519	0.936
+1.375	1.880	-0.321	1.806	1.989	0.746	0.312	0.329	0.177	0.581
+2.661	-0.115	0.661	2.179	2.346	1.051	-2.181	1.262	0.023	0.901
+2.340	0.948	1.555	1.384	2.467	0.319	-0.787	1.601	0.411	0.523
+1.111	1.930	0.796	0.232	1.237	0.306	0.284	0.894	1.170	0.767
+0.452	0.551	0.390	2.144	3.342	-0.031	0.297	1.178	0.992	0.955
+0.377	1.675	1.103	2.022	0.929	-1.795	0.130	0.441	0.053	1.251
+1.453	1.708	1.025	2.480	1.933	0.285	-0.336	-0.013	1.244	1.174
+1.534	1.318	1.479	1.516	0.674	-1.778	0.100	0.691	0.103	0.757
+1.466	1.046	0.843	-0.144	0.759	-2.110	-0.857	0.105	1.290	1.309
+1.280	2.291	1.212	0.310	1.793	1.321	1.449	1.178	1.612	1.767
+1.366	1.291	-1.049	0.286	2.271	0.006	0.177	1.076	1.301	1.154
+1.461	1.019	-0.467	-1.985	0.865	1.455	1.330	1.553	1.307	1.159
+-1.624	0.459	0.348	1.392	1.854	1.197	0.987	1.058	0.255	1.227
+1.363	1.524	-0.495	0.719	1.686	0.099	0.673	0.745	1.190	1.529
+2.353	0.392	-0.322	0.902	0.252	-0.082	0.642	1.447	0.708	1.189
+1.133	0.443	-0.842	1.388	1.317	-0.387	0.707	0.126	0.350	1.264
+1.703	-0.097	1.197	0.681	2.306	1.220	0.765	0.862	0.602	1.275
+2.888	0.712	-0.914	-1.230	1.324	0.165	0.804	1.480	0.486	1.975
+2.508	2.838	0.697	1.570	1.814	0.414	-0.045	0.939	-0.328	0.788
+3.068	1.605	2.134	1.016	0.534	-0.867	0.059	0.638	0.891	0.620
+2.775	0.662	-0.803	-0.170	0.159	-0.617	1.497	0.781	0.544	1.646
+2.783	0.687	0.144	0.255	1.336	0.363	0.598	0.489	0.393	0.877
+4.168	2.970	1.988	1.828	2.250	1.813	1.392	0.991	0.714	1.442
+3.228	1.709	1.164	-0.070	0.629	0.054	1.094	0.153	0.256	1.429
+0.742	0.236	0.264	1.119	1.761	1.248	0.371	-0.027	0.583	0.524
+1.492	0.629	-0.015	0.444	2.997	1.332	0.088	0.929	1.231	0.842
+1.858	0.822	0.170	-0.666	0.661	-0.698	-1.049	-0.122	0.858	2.564
+2.224	1.779	0.669	0.796	2.021	0.452	0.621	0.684	0.675	1.126
+1.521	1.104	0.409	1.142	1.744	0.661	0.325	0.670	1.207	1.862
+1.581	2.082	-0.342	0.486	1.115	0.703	0.560	0.438	0.610	0.922
+2.206	1.468	-0.633	0.056	1.080	-0.224	0.239	1.079	0.501	1.721
+0.720	0.734	-1.267	1.296	2.004	0.682	-0.095	1.067	0.586	1.107
+2.302	0.590	0.644	1.930	2.215	-0.865	-0.368	1.732	1.396	1.262
+3.037	1.323	0.531	0.808	1.556	-0.307	-0.384	0.644	1.079	0.474
+-0.416	1.637	0.647	-2.001	0.891	0.389	0.666	0.249	1.056	1.539
+1.028	1.735	1.100	0.509	0.308	0.218	0.616	2.324	0.624	0.440
+1.374	1.490	-0.314	1.457	1.159	-1.210	0.577	-0.720	1.450	1.107
+1.352	0.835	0.481	0.068	-0.327	-1.155	-0.449	-0.486	0.042	0.385
+1.577	1.653	0.286	-0.259	0.016	-0.940	0.556	0.533	0.425	1.472
+2.121	-0.239	-0.984	-3.355	1.433	0.208	-0.405	-1.148	1.011	1.014
+2.018	1.081	0.485	1.939	1.951	-0.866	0.250	0.344	1.064	0.865
+0.816	1.108	0.671	1.537	2.450	0.652	0.968	1.303	0.436	0.837
+2.475	0.984	-1.669	-2.188	1.791	1.296	0.884	0.898	0.887	1.006
+3.332	0.182	-0.193	0.824	1.167	-0.311	1.234	0.002	1.093	0.691
+3.516	2.107	0.465	1.003	1.518	-0.812	1.406	1.540	0.344	1.809
+2.009	1.704	1.144	1.069	0.658	0.207	0.926	0.632	1.071	2.185
+2.153	2.064	-0.500	-0.623	2.224	1.370	-0.664	1.298	2.058	1.335
+1.640	1.308	0.018	0.008	1.389	-0.746	-0.485	-0.315	0.626	0.955
+0.555	0.440	1.070	0.780	2.422	-0.750	0.411	-0.140	0.548	1.984
+1.813	0.719	-0.595	-1.372	1.734	0.772	1.244	1.326	1.287	0.631
+3.266	-0.307	-0.429	1.971	1.944	0.897	0.909	1.981	1.415	1.716
+2.056	-0.797	-0.929	1.362	-0.228	0.399	0.386	0.206	0.114	1.809
+2.591	1.655	-0.310	1.774	2.201	-2.402	0.205	0.294	0.461	0.764
+1.927	1.752	-2.471	-0.832	2.299	-1.331	1.437	0.924	1.414	1.549
+0.927	1.937	-1.119	0.012	1.487	1.122	0.817	1.294	0.627	1.845
+1.380	1.092	1.199	0.805	3.024	0.335	0.782	0.689	1.358	2.140
+3.347	0.176	0.222	1.228	1.717	0.787	0.798	1.850	0.748	0.834
+0.438	0.956	1.182	1.320	1.762	-0.949	0.217	0.721	0.145	0.928
+2.260	1.269	-0.085	0.943	2.724	0.415	0.270	0.175	0.281	0.528
+1.063	-0.071	0.752	0.039	2.803	-1.215	0.920	1.420	0.556	0.036
+0.666	2.005	0.987	0.477	3.420	-0.097	0.860	0.865	1.580	0.964
+1.383	1.794	1.194	1.355	3.619	0.790	1.026	0.612	0.772	1.438
+2.053	0.957	1.478	0.056	1.012	0.755	0.472	0.141	0.731	1.404
+0.028	0.737	-0.166	0.106	1.354	0.811	1.696	1.858	0.169	1.651
+2.394	1.458	0.744	0.936	1.429	0.099	0.732	0.128	0.761	0.875
+1.565	1.447	0.947	0.611	0.887	0.381	0.688	1.233	1.056	1.376
+1.103	1.025	1.548	0.596	1.101	-0.707	0.093	1.248	1.379	1.435
+2.418	1.108	-0.907	0.898	1.036	-0.016	0.556	-1.158	0.481	0.882
+0.245	0.907	-0.068	1.065	1.821	0.063	0.422	1.564	1.678	0.747
+0.826	1.481	1.591	1.577	2.631	0.433	0.951	0.716	0.411	0.534
+1.554	1.487	0.592	0.128	1.285	0.779	-0.732	1.205	0.919	0.973
+0.812	0.199	1.064	1.152	1.741	0.975	-0.588	0.909	1.512	1.105
+0.931	0.471	1.262	0.804	0.629	0.140	-1.139	0.665	0.185	0.955
+-0.264	0.070	-0.011	0.375	1.210	0.826	0.482	0.408	0.175	1.671`;
+document.getElementById("bandList").textContent=MODEL.bands.map(s=>s.replace("Hz"," Hz")).join("    ");
+document.getElementById("region").innerHTML=MODEL.targets.map((T,i)=>`<option value="${i}">${T.name}</option>`).join("");
+document.getElementById("exBtn").addEventListener("click",()=>{
+  document.getElementById("units").value="log";
+  document.getElementById("data").value=EXAMPLE; loadData(); });
+document.getElementById("clr").addEventListener("click",()=>{
+  document.getElementById("data").value=""; loadData(); });
+document.getElementById("data").addEventListener("input",loadData);
+document.getElementById("units").addEventListener("change",loadData);
+["region","t0","tpick"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+document.getElementById("lineKey").addEventListener("click",e=>{
+  const b=e.target.closest("button.tog"); if(!b) return;
+  const i=+b.dataset.i; VISIBLE[i]=!VISIBLE[i]; render();
+  document.querySelector(`#lineKey button[data-i="${i}"]`)?.focus();
+});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  const ta=document.getElementById("out"), msg=document.getElementById("copyMsg");
+  if(!ta.value){ msg.textContent="Nothing to copy yet."; return; }
+  try{ await navigator.clipboard.writeText(ta.value); msg.textContent="Copied."; }
+  catch(e){ ta.focus(); ta.select(); msg.textContent="Selected. Press Ctrl+C or Cmd+C."; }
+  setTimeout(()=>{msg.textContent="";},2600);
+});
+window.addEventListener("resize",render);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",render);
+
+document.getElementById("data").value=EXAMPLE;
+loadData();
+</script>
+</body>
+</html>

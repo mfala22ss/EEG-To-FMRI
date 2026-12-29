@@ -31,7 +31,8 @@ html, body, #root { margin: 0; height: 100%; }
 body { background: var(--letterbox); color: var(--fg); font-family: var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; }
 
 .viewport { position: fixed; inset: 0; display: grid; place-items: center; background: var(--letterbox); }
-.stage { position: relative; width: 1600px; height: 900px; flex: none; overflow: hidden; background: var(--bg); transform-origin: center center; }
+/* Placed from the middle, so a window narrower than 1600 px still shows the whole slide. */
+.stage { position: absolute; left: 50%; top: 50%; margin: -450px 0 0 -800px; width: 1600px; height: 900px; overflow: hidden; background: var(--bg); transform-origin: center center; }
 .sheet { position: absolute; inset: 0; z-index: 1; }
 
 /* faint millimetre graticule, like a viewer's calibration grid */

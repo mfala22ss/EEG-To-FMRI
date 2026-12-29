@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EEG to BOLD Bench</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../index_files/plex.css">
+<style>
+/* Layout: a single column of labelled instrument panels, each one stage of the
+   EEG-to-BOLD chain, stacking to one column on a phone. */
+:root{
+  --bg:#FAFAF8; --panel:#FFFFFF; --rule:#E2E4E1; --rule-soft:#EFF0EE;
+  --ink:#16181A; --ink-2:#4A5056; --ink-3:#787F86;
+  --model:#00909E; --measured:#B23A30;
+  --ramp:#00909E; --warn:#8A6D1F;
+  --font-ui:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:min(1080px,100%);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#121414; --panel:#1A1D1D; --rule:#2E3332; --rule-soft:#242827;
+  --ink:#EDEEEC; --ink-2:#AEB4B4; --ink-3:#7D8484;
+  --model:#14A8B8; --measured:#E05C4C; --ramp:#14A8B8; --warn:#C9A94E;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121414; --panel:#1A1D1D; --rule:#2E3332; --rule-soft:#242827;
+  --ink:#EDEEEC; --ink-2:#AEB4B4; --ink-3:#7D8484;
+  --model:#14A8B8; --measured:#E05C4C; --ramp:#14A8B8; --warn:#C9A94E;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+  font-size:15px;line-height:1.6;margin:0;padding-block:28px 56px;padding-left:16px;padding-right:16px}
+.wrap{max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column;gap:26px}
+h1{font-family:var(--font-num);font-size:clamp(23px,4.4vw,32px);font-weight:600;
+  letter-spacing:-.02em;margin:0;text-wrap:balance;line-height:1.2}
+h2{font-size:clamp(17px,2.6vw,20px);font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+h3{font-size:14px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lede{color:var(--ink-2);max-width:68ch;margin:0}
+.eyebrow{font-family:var(--font-num);font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.flag{border-left:3px solid var(--warn);background:var(--panel);border-radius:0 8px 8px 0;
+  padding:13px 16px;font-size:13.5px;color:var(--ink-2)}
+.flag b{color:var(--ink)}
+.eq{font-family:var(--font-num);font-size:13.5px;background:var(--bg);
+  border:1px solid var(--rule-soft);border-radius:7px;padding:11px 13px;overflow-x:auto;
+  white-space:pre;color:var(--ink)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}
+canvas{display:block;width:100%;touch-action:none}
+.cwrap{overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font-family:var(--font-ui);font-size:13px;font-weight:500;color:var(--ink);
+  background:var(--bg);border:1px solid var(--rule);border-radius:6px;
+  padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--ink-3)}
+button.on{background:var(--model);border-color:var(--model);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--model);outline-offset:2px}
+label{font-size:12.5px;color:var(--ink-2)}
+input[type=range]{width:100%;accent-color:var(--model)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 14px}
+.sl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sl .hd{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink-3)}
+.sl .hd b{color:var(--ink);font-family:var(--font-num);font-weight:500}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-top:12px}
+.stat{border:1px solid var(--rule-soft);border-radius:8px;padding:9px 11px;min-width:0}
+.stat .k{font-size:11px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.stat .v{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-size:19px;font-weight:500;margin-top:1px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2);margin-bottom:7px}
+.key i{display:inline-block;width:15px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+td.n{font-family:var(--font-num);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+a{color:var(--model)}
+hr{border:0;border-top:1px solid var(--rule);margin:2px 0}
+ol,ul{margin:0 0 10px;padding-left:20px;max-width:68ch}
+li{margin-bottom:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">EEG to BOLD, worked end to end</p>
+  <h1>EEG to BOLD Bench</h1>
+  <p class="lede">Paint a pattern of EEG rhythms. The page runs it through the haemodynamic
+  equation and draws the fMRI signal that would follow. Every number on the page is computed
+  in your browser from the formulas printed below it.</p>
+</header>
+
+<div class="flag"><b>What this can and cannot show.</b> The measured trace is generated by
+the same kind of equation that predicts it, plus noise. So the correlation tells you how much
+noise hides a signal you already know is there, and how badly a wrong delay hurts. It cannot
+tell you the model is true of a brain. Only simultaneous EEG and fMRI from a real person can
+do that.</div>
+
+<!-- ============ 1. THE CHAIN ============ -->
+<section class="panel">
+  <p class="eyebrow">Stage 0</p>
+  <h2>The chain, in four steps</h2>
+  <p>Scalp voltage wiggles tens of times a second. The fMRI signal moves over seconds. Getting
+  from one to the other takes four conversions, and each has its own equation.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Step</th><th>What happens</th><th>Equation</th></tr></thead>
+    <tbody>
+      <tr><td><b>1. Band power</b></td>
+        <td>Chop the EEG into half-second windows. In each, measure how strong each of 10
+        frequency bands was. This throws away the fast oscillation and keeps its envelope,
+        which is what moves on fMRI's timescale.</td>
+        <td class="n">z[s][b]</td></tr>
+      <tr><td><b>2. Combine bands</b></td>
+        <td>Collapse the 10 bands into one number per half second, using a weight per band.
+        Positive weight means that rhythm pushes the signal up.</td>
+        <td class="n">u[s] = &Sigma;<sub>b</sub> a[b]&middot;z[s][b]</td></tr>
+      <tr><td><b>3. Convolve</b></td>
+        <td>Blood is slow. Smear the combined index forward in time through the haemodynamic
+        response, which is the shape blood flow makes after one burst of activity.</td>
+        <td class="n">y[t] = &Sigma;<sub>k</sub> &Delta;&middot;h(&Delta;k)&middot;u[t&minus;k]</td></tr>
+      <tr><td><b>4. Read it</b></td>
+        <td>The result is in percent signal change, the unit fMRI is reported in. A typical
+        task response is around 1 percent.</td>
+        <td class="n">y[t]</td></tr>
+    </tbody>
+  </table></div>
+
+  <p style="margin-top:12px">One step is <span class="num">&Delta; = 0.5</span> seconds, so delay
+  index <span class="num">k</span> means <span class="num">0.5&times;k</span> seconds ago. The
+  sum runs over <span class="num">k = 0</span> to <span class="num">63</span>, which reaches
+  <span class="num">31.5</span> seconds into the past, because the response has not finished
+  before then.</p>
+</section>
+
+<!-- ============ 2. THE PAINTER ============ -->
+<section class="panel">
+  <p class="eyebrow">Stage 1 &middot; your input</p>
+  <h2>Paint the EEG</h2>
+  <p>Drag across the grid. Each row is a frequency band, each column half a second of
+  recording. Darker means that rhythm was stronger then. This is a spectrogram, which is
+  what band power looks like before anything else is done to it.</p>
+
+  <div class="row" style="margin:12px 0 10px">
+    <button data-preset="burst" class="on">Alpha burst</button>
+    <button data-preset="block">Sustained block</button>
+    <button data-preset="pulse">Single pulse</button>
+    <button data-preset="rest">Drifting rest</button>
+    <button data-preset="clear">Clear</button>
+    <span class="muted" style="font-size:12.5px">Brush:</span>
+    <button data-brush="1" class="on">Paint</button>
+    <button data-brush="0">Erase</button>
+  </div>
+
+  <div class="cwrap"><canvas id="spec" height="260" aria-label="Editable spectrogram of EEG band power"></canvas></div>
+  <p class="muted" style="font-size:12.5px;margin-top:8px">Values are standardised band power,
+  roughly &minus;1 to +3 in units of each band's own standard deviation. That is how band power
+  is normally fed to these models, after a log transform and within-person scaling.</p>
+</section>
+
+<!-- ============ 3. BAND PROFILE ============ -->
+<section class="panel">
+  <p class="eyebrow">Stage 2 &middot; combine the bands</p>
+  <h2>Band profile</h2>
+  <p>One weight per band. Alpha is set negative by default because stronger alpha usually goes
+  with <em>less</em> blood flow; the other defaults are small and positive. Move them and watch
+  the combined index below change shape.</p>
+  <div class="sliders" id="bandSliders" style="margin:12px 0 14px"></div>
+  <div class="key"><span><i style="background:var(--model)"></i>combined index u</span></div>
+  <div class="cwrap"><canvas id="uplot" height="130" aria-label="Combined EEG index over time"></canvas></div>
+  <div class="eq" style="margin-top:12px">u[s]  =  a[0]&middot;z[s][0] + a[1]&middot;z[s][1] + ... + a[9]&middot;z[s][9]</div>
+</section>
+
+<!-- ============ 4. THE KERNEL ============ -->
+<section class="panel">
+  <p class="eyebrow">Stage 3 &middot; the haemodynamic response</p>
+  <h2>The curve blood actually makes</h2>
+  <p>After one brief burst of neural activity, blood flow overshoots, peaks a few seconds
+  later, then dips below baseline before settling. The standard description is one gamma
+  curve for the rise minus a smaller, slower one for the dip.</p>
+
+  <div class="eq">h(&tau;)  =  &Gamma;(shape 6, rate 1, &tau;)  &minus;  (1/6) &middot; &Gamma;(shape 16, rate 1, &tau;)</div>
+
+  <p style="margin-top:12px"><b>Why a gamma curve.</b> A gamma with whole-number shape
+  <span class="num">n</span> is exactly what you get by passing a signal through
+  <span class="num">n</span> identical leaky stages in a row. Shape 6 means six stages, and its
+  peak lands at <span class="num">(6&minus;1)/1 = 5</span> seconds. Shape 16 is a slower,
+  more spread-out process peaking at 15 seconds. The two together give the rise-then-dip shape
+  that fMRI actually measures.</p>
+
+  <div class="ctl" style="margin:16px 0 6px">
+    <div class="sl"><div class="hd"><label for="peakModel">Model peak</label><b id="peakModelV">5.0 s</b></div>
+      <input type="range" id="peakModel" min="2" max="9" step="0.25" value="5"></div>
+    <div class="sl"><div class="hd"><label for="peakTruth">True peak in the simulated brain</label><b id="peakTruthV">5.0 s</b></div>
+      <input type="range" id="peakTruth" min="2" max="9" step="0.25" value="5"></div>
+    <div class="sl"><div class="hd"><label for="noise">Measurement noise</label><b id="noiseV">0.15</b></div>
+      <input type="range" id="noise" min="0" max="2" step="0.05" value="0.15"></div>
+  </div>
+  <p class="muted" style="font-size:12.5px">Set the two peaks apart to see what happens when
+  the delay you assume is not the delay the brain used. That comparison is not circular: the
+  prediction and the truth then come from genuinely different curves.</p>
+
+  <div class="key" style="margin-top:14px">
+    <span><i style="background:var(--model)"></i>model kernel</span>
+    <span><i style="background:var(--measured)"></i>true kernel</span>
+  </div>
+  <div class="cwrap"><canvas id="kplot" height="186" aria-label="Haemodynamic response curves"></canvas></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Model peak</div><div class="v" id="sPeak">&ndash;</div></div>
+    <div class="stat"><div class="k">Dip / rise</div><div class="v" id="sDip">&ndash;</div></div>
+    <div class="stat"><div class="k">Sum of weights</div><div class="v" id="sDc">&ndash;</div></div>
+    <div class="stat"><div class="k">Window</div><div class="v" id="sWin">31.5 s</div></div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:9px">The sum of the weights is what the
+  model returns for an input that never changes. For this curve it is positive, because
+  sustained activity should mean sustained extra blood.</p>
+</section>
+
+<!-- ============ 5. OUTPUT ============ -->
+<section class="panel">
+  <p class="eyebrow">Stage 4 &middot; the answer</p>
+  <h2>The BOLD signal</h2>
+  <p>The teal line is what the model predicts from your EEG. The red line is a simulated
+  measurement: the same EEG through the <em>true</em> kernel, plus noise. Both are in percent
+  signal change, on one axis.</p>
+
+  <div class="key">
+    <span><i style="background:var(--model)"></i>predicted from EEG</span>
+    <span><i style="background:var(--measured)"></i>simulated measurement</span>
+  </div>
+  <div class="cwrap"><canvas id="bplot" height="210" aria-label="Predicted and simulated measured BOLD signal"></canvas></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Correlation r</div><div class="v" id="sR">&ndash;</div></div>
+    <div class="stat"><div class="k">Variance explained</div><div class="v" id="sR2">&ndash;</div></div>
+    <div class="stat"><div class="k">Peak deflection</div><div class="v" id="sPk">&ndash;</div></div>
+    <div class="stat"><div class="k">Delay error</div><div class="v" id="sErr">&ndash;</div></div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:9px">The first 10 seconds are shaded
+  because the window is still filling: before then the sum is reaching back past the start of
+  the recording, where there is nothing.</p>
+</section>
+
+<!-- ============ 6. ARITHMETIC ============ -->
+<section class="panel">
+  <p class="eyebrow">Check the arithmetic</p>
+  <h2>One time point, by hand</h2>
+  <p>Pick a moment and the page prints the sum that produced it, largest contributions first.
+  Every row is one delay: how long ago, what the combined index was then, what the curve weighs
+  it by, and the product.</p>
+  <div class="sl" style="max-width:340px;margin:12px 0 14px">
+    <div class="hd"><label for="tpick">Time point</label><b id="tpickV">18.0 s</b></div>
+    <input type="range" id="tpick" min="0" max="59" step="1" value="36">
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Delay &tau;</th><th class="n">u at that moment</th><th class="n">&Delta;&middot;h(&tau;)</th><th class="n">product</th></tr></thead>
+    <tbody id="termRows"></tbody>
+    <tfoot id="termFoot"></tfoot>
+  </table></div>
+</section>
+
+<!-- ============ 7. SOURCES ============ -->
+<section class="panel">
+  <p class="eyebrow">Where this comes from</p>
+  <h2>Why any of it should work</h2>
+
+  <h3 style="margin-top:14px">1. fMRI tracks synaptic input, not spiking output</h3>
+  <p>Logothetis and colleagues recorded inside monkey visual cortex while simultaneously
+  acquiring fMRI. The local field potential, which reflects synaptic and dendritic currents,
+  correlated with the haemodynamic response where spiking did not, and gave the better estimate
+  of BOLD. Their conclusion was that the BOLD mechanism reflects a region's input and internal
+  processing rather than its output.</p>
+  <p class="muted" style="font-size:13px">This matters because scalp EEG is a distant measure
+  of the same synaptic currents. If BOLD had tracked spiking instead, EEG would be the wrong
+  instrument in principle. <a href="https://doi.org/10.1038/35084005" target="_blank" rel="noopener">Logothetis et al., Nature 2001</a></p>
+
+  <h3 style="margin-top:16px">2. The response adds up linearly, near enough</h3>
+  <p>Boynton and colleagues tested whether fMRI responses behave like a linear transform of
+  neural activity in human V1. Responses depended separably on timing and contrast, long
+  stimuli were predictable from short ones, and the noise did not depend on the stimulus. They
+  then estimated the impulse response directly.</p>
+  <p class="muted" style="font-size:13px">This is the licence for the convolution in step 3.
+  Without it you could not add the effects of separate moments together.
+  <a href="https://doi.org/10.1523/JNEUROSCI.16-13-04207.1996" target="_blank" rel="noopener">Boynton et al., J Neurosci 1996</a></p>
+
+  <h3 style="margin-top:16px">3. The specific curve</h3>
+  <p>The two-gamma shape and its constants are the defaults of <span class="num">spm_hrf.m</span>
+  in SPM, the most widely used fMRI analysis package: delay of response 6, delay of undershoot
+  16, both dispersions 1, ratio 6, kernel length 32 seconds. Those are the numbers this page
+  uses, except that the peak is exposed as a slider so you can see what changing it does.</p>
+  <p class="muted" style="font-size:13px"><a href="https://github.com/spm/spm12/blob/main/spm_hrf.m" target="_blank" rel="noopener">spm_hrf.m, SPM12 source</a></p>
+
+  <h3 style="margin-top:16px">4. Reading the one electrode</h3>
+  <p>The idea of predicting a region's fMRI from the recent band-power history of a single
+  electrode is the EEG fingerprint of Meir-Hasson and colleagues, who fitted it by ridge
+  regression on simultaneous recordings and used it to track amygdala activity.</p>
+  <p class="muted" style="font-size:13px"><a href="https://doi.org/10.1016/j.neuroimage.2013.11.004" target="_blank" rel="noopener">Meir-Hasson et al., NeuroImage 2014</a></p>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Honest limits</p>
+  <h2>What a high correlation here would not prove</h2>
+  <ul>
+    <li><b>The simulated measurement is generated by the model.</b> Match the two peak sliders
+    and the only thing standing between prediction and truth is the noise you added. A high r
+    then means the noise was small, nothing more.</li>
+    <li><b>Real band power is not painted.</b> It is noisy, heavily autocorrelated, and
+    contaminated inside a scanner by gradient and pulse artefact that no painting reproduces.</li>
+    <li><b>The band weights here are chosen, not fitted.</b> In practice they come from ridge
+    regression on real paired recordings, and the fit cannot separate the band weights from the
+    curve's overall scale: multiply one by any number and divide the other by it and every
+    prediction is identical.</li>
+    <li><b>One region is not the brain.</b> Published versions of this model predict a
+    whole-brain average far better than any single region, which is a result about global
+    state rather than local activity.</li>
+    <li><b>Correlation is not the whole story.</b> Reported values for this family of models
+    on real held-out people sit near r = 0.2 to 0.4, which is about 4 to 16 percent of the
+    variance. Set the noise slider high enough to reach that range and look at how little the
+    two traces resemble each other. That is what those published numbers look like.</li>
+  </ul>
+</section>
+
+</div>
+
+<script>
+"use strict";
+const NB = 10, NT = 60, DT = 0.5, L = 64;
+const BAND_NAMES = ["1-3","3-5","5-7","7-9","9-11","11-14","14-18","18-24","24-32","32-40"];
+const z = Array.from({length:NT},()=>new Float64Array(NB));
+let a = [0.10,0.12,0.05,-0.15,-0.35,-0.20,0.10,0.18,0.12,0.06];
+let brush = 1;
+
+/* ---------- maths ---------- */
+const LG = [676.5203681218851,-1259.1392167224028,771.32342877765313,
+  -176.61502916214059,12.507343278686905,-0.13857109526572012,
+  9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaFn(x){
+  if(x<0.5) return Math.PI/(Math.sin(Math.PI*x)*gammaFn(1-x));
+  x-=1; let w=0.99999999999980993;
+  for(let i=0;i<8;i++) w+=LG[i]/(x+i+1);
+  const t=x+7.5;
+  return Math.sqrt(2*Math.PI)*Math.pow(t,x+0.5)*Math.exp(-t)*w;
+}
+function gammaPdf(shape,rate,x){
+  if(x<=0) return 0;
+  return Math.pow(rate,shape)/gammaFn(shape)*Math.pow(x,shape-1)*Math.exp(-rate*x);
+}
+/* SPM's form with the response delay exposed. Mode of gamma(s,1) is s-1,
+   so a peak at p seconds means shape p+1. The undershoot keeps SPM's 3:1
+   spacing against the rise and its one-sixth amplitude. */
+function hrf(peak,tau){
+  const s1 = peak+1, s2 = s1*(16/6);
+  return gammaPdf(s1,1,tau) - (1/6)*gammaPdf(s2,1,tau);
+}
+function kernel(peak){
+  const g = new Float64Array(L);
+  for(let k=0;k<L;k++) g[k] = DT*hrf(peak,DT*k);
+  return g;
+}
+function combine(){
+  const u = new Float64Array(NT);
+  for(let s=0;s<NT;s++){ let v=0; for(let b=0;b<NB;b++) v+=a[b]*z[s][b]; u[s]=v; }
+  return u;
+}
+function convolve(u,g){
+  const y = new Float64Array(NT);
+  for(let t=0;t<NT;t++){ let v=0;
+    for(let k=0;k<L;k++){ const s=t-k; if(s<0) break; v+=g[k]*u[s]; }
+    y[t]=v; }
+  return y;
+}
+function mulberry(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0;
+  let t=Math.imul(seed^seed>>>15,1|seed);
+  t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function addNoise(y,sd,seed){
+  const r=mulberry(seed), out=new Float64Array(NT);
+  for(let i=0;i<NT;i++){
+    const u1=Math.max(r(),1e-12), u2=r();
+    out[i]=y[i]+sd*Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2);
+  }
+  return out;
+}
+function pearson(x,y,from){
+  let n=0,sx=0,sy=0;
+  for(let i=from;i<x.length;i++){ sx+=x[i]; sy+=y[i]; n++; }
+  if(n<3) return NaN;
+  const mx=sx/n,my=sy/n; let a1=0,b1=0,c1=0;
+  for(let i=from;i<x.length;i++){ const dx=x[i]-mx,dy=y[i]-my; a1+=dx*dy; b1+=dx*dx; c1+=dy*dy; }
+  return (b1<=0||c1<=0)?NaN:a1/Math.sqrt(b1*c1);
+}
+
+/* ---------- presets ---------- */
+function setPreset(name){
+  for(let s=0;s<NT;s++) z[s].fill(0);
+  const bump=(c,w,bs,be,amp)=>{ for(let s=0;s<NT;s++){ const d=(s-c)/w;
+    const e=Math.exp(-d*d); for(let b=bs;b<=be;b++) z[s][b]+=amp*e; } };
+  if(name==="burst"){ bump(16,4,3,5,2.4); bump(40,3,3,5,1.9); bump(28,6,0,1,0.6); }
+  else if(name==="block"){ for(let s=14;s<34;s++) for(let b=6;b<=8;b++) z[s][b]=1.8;
+    for(let s=14;s<34;s++) for(let b=3;b<=5;b++) z[s][b]=-0.5; }
+  else if(name==="pulse"){ for(let b=0;b<NB;b++) z[20][b]=2.6; }
+  else if(name==="rest"){ const r=mulberry(11);
+    for(let b=0;b<NB;b++){ let v=0; for(let s=0;s<NT;s++){ v=0.86*v+(r()-0.5)*1.5; z[s][b]=v; } } }
+  render();
+}
+
+/* ---------- canvas plumbing ---------- */
+function tok(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function fit(cv){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const w=cv.clientWidth||600, h=parseInt(cv.getAttribute("height"),10);
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  const c=cv.getContext("2d"); c.setTransform(dpr,0,0,dpr,0,0);
+  c.clearRect(0,0,w,h); return {c,w,h};
+}
+function mixHex(hex,t){
+  const n=parseInt(hex.replace("#",""),16);
+  const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  return `rgba(${r},${g},${b},${t})`;
+}
+function axes(c,w,h,pad,yMin,yMax,ticks){
+  const ink3=tok("--ink-3"), soft=tok("--rule-soft");
+  c.font='11px "IBM Plex Mono",monospace'; c.textBaseline="middle";
+  c.strokeStyle=soft; c.lineWidth=1; c.fillStyle=ink3;
+  ticks.forEach(v=>{
+    const y=pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+    c.beginPath(); c.moveTo(pad.l,y+.5); c.lineTo(w-pad.r,y+.5); c.stroke();
+    c.textAlign="right"; c.fillText(v.toFixed(1),pad.l-6,y);
+  });
+  c.textAlign="center"; c.textBaseline="top";
+  for(let s=0;s<=NT;s+=10){
+    const x=pad.l+s/NT*(w-pad.l-pad.r);
+    c.fillText((s*DT).toFixed(0),x,h-pad.b+6);
+  }
+}
+
+/* ---------- spectrogram ---------- */
+const spec=document.getElementById("spec");
+function drawSpec(){
+  const {c,w,h}=fit(spec);
+  const padL=46, padB=20, gw=w-padL-6, gh=h-padB-8;
+  const cw=gw/NT, ch=gh/NB;
+  const base=tok("--ramp"), ink3=tok("--ink-3");
+  for(let s=0;s<NT;s++) for(let b=0;b<NB;b++){
+    const v=Math.max(0,Math.min(1,(z[s][b]+1)/4));
+    c.fillStyle=mixHex(base,0.05+0.95*v*v);
+    c.fillRect(padL+s*cw, 8+(NB-1-b)*ch, Math.ceil(cw)-0.5, Math.ceil(ch)-0.5);
+  }
+  c.strokeStyle=tok("--rule"); c.lineWidth=1;
+  c.strokeRect(padL+.5,8.5,gw-1,gh-1);
+  c.font='10.5px "IBM Plex Mono",monospace'; c.fillStyle=ink3;
+  c.textAlign="right"; c.textBaseline="middle";
+  for(let b=0;b<NB;b++) c.fillText(BAND_NAMES[b]+" Hz",padL-6,8+(NB-1-b)*ch+ch/2);
+  c.textAlign="center"; c.textBaseline="top";
+  for(let s=0;s<=NT;s+=10) c.fillText((s*DT).toFixed(0),padL+s*cw,h-padB+4);
+  c.fillText("seconds",padL+gw/2,h-padB+4+13);
+}
+function paintAt(ev){
+  const r=spec.getBoundingClientRect();
+  const padL=46, gw=r.width-padL-6, gh=parseInt(spec.getAttribute("height"),10)-20-8;
+  const x=ev.clientX-r.left-padL, y=ev.clientY-r.top-8;
+  if(x<0||y<0||x>gw||y>gh) return;
+  const s=Math.floor(x/(gw/NT)), b=NB-1-Math.floor(y/(gh/NB));
+  if(s<0||s>=NT||b<0||b>=NB) return;
+  for(let ds=-1;ds<=1;ds++) for(let db=-1;db<=1;db++){
+    const ss=s+ds, bb=b+db; if(ss<0||ss>=NT||bb<0||bb>=NB) continue;
+    const f=(ds===0&&db===0)?1:0.45;
+    z[ss][bb]= brush ? Math.min(3,z[ss][bb]+1.3*f) : Math.max(-1,z[ss][bb]-1.3*f);
+  }
+  render();
+}
+let painting=false;
+spec.addEventListener("pointerdown",e=>{painting=true;spec.setPointerCapture(e.pointerId);paintAt(e);});
+spec.addEventListener("pointermove",e=>{if(painting)paintAt(e);});
+spec.addEventListener("pointerup",()=>{painting=false;});
+spec.addEventListener("pointercancel",()=>{painting=false;});
+
+/* ---------- line plots ---------- */
+function drawSeries(cv,series,shadeTo){
+  const {c,w,h}=fit(cv);
+  const pad={l:46,r:8,t:10,b:24};
+  let lo=Infinity,hi=-Infinity;
+  series.forEach(S=>S.d.forEach(v=>{ if(v<lo)lo=v; if(v>hi)hi=v; }));
+  if(!isFinite(lo)){lo=-1;hi=1;}
+  const span=Math.max(hi-lo,0.4), mid=(hi+lo)/2;
+  const yMax=mid+span*0.72, yMin=mid-span*0.72;
+  const step=Math.max(0.1,Math.round(span/2*10)/10);
+  const ticks=[]; for(let v=Math.ceil(yMin/step)*step; v<=yMax; v+=step) ticks.push(Math.round(v*100)/100);
+  axes(c,w,h,pad,yMin,yMax,ticks);
+  const X=s=>pad.l+s/(NT-1)*(w-pad.l-pad.r);
+  const Y=v=>pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+  if(shadeTo>0){
+    c.fillStyle=mixHex(tok("--ink-3").startsWith("#")?tok("--ink-3"):"#808080",0.09);
+    c.fillRect(pad.l,pad.t,X(shadeTo)-pad.l,h-pad.t-pad.b);
+  }
+  c.strokeStyle=tok("--rule"); c.lineWidth=1;
+  c.beginPath(); c.moveTo(pad.l,Y(0)+.5); c.lineTo(w-pad.r,Y(0)+.5); c.stroke();
+  series.forEach(S=>{
+    c.strokeStyle=S.col; c.lineWidth=2; c.lineJoin="round"; c.lineCap="round";
+    c.beginPath();
+    S.d.forEach((v,i)=>{ const x=X(i),y=Y(v); i?c.lineTo(x,y):c.moveTo(x,y); });
+    c.stroke();
+  });
+}
+function drawKernel(gm,gt){
+  const cv=document.getElementById("kplot");
+  const {c,w,h}=fit(cv);
+  const pad={l:46,r:8,t:10,b:42};
+  let lo=0,hi=0;
+  [gm,gt].forEach(g=>g.forEach(v=>{ if(v<lo)lo=v; if(v>hi)hi=v; }));
+  const yMax=hi*1.18, yMin=Math.min(lo*1.4,-hi*0.25);
+  const ticks=[0,Math.round(hi*100)/100];
+  const ink3=tok("--ink-3"), soft=tok("--rule-soft");
+  c.font='11px "IBM Plex Mono",monospace'; c.textBaseline="middle";
+  c.strokeStyle=soft; c.fillStyle=ink3; c.lineWidth=1;
+  ticks.forEach(v=>{ const y=pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+    c.beginPath(); c.moveTo(pad.l,y+.5); c.lineTo(w-pad.r,y+.5); c.stroke();
+    c.textAlign="right"; c.fillText(v.toFixed(2),pad.l-6,y); });
+  const X=k=>pad.l+k/(L-1)*(w-pad.l-pad.r);
+  const Y=v=>pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+  c.textAlign="center"; c.textBaseline="top";
+  for(let k=0;k<L;k+=8) c.fillText((k*DT).toFixed(0),X(k),h-pad.b+6);
+  c.fillText("seconds after the burst",pad.l+(w-pad.l-pad.r)/2,h-pad.b+22);
+  [[gt,tok("--measured"),2],[gm,tok("--model"),2]].forEach(([g,col,lw])=>{
+    c.strokeStyle=col; c.lineWidth=lw; c.lineJoin="round";
+    c.beginPath(); g.forEach((v,k)=>{ const x=X(k),y=Y(v); k?c.lineTo(x,y):c.moveTo(x,y); });
+    c.stroke();
+  });
+}
+
+/* ---------- band sliders ---------- */
+const bs=document.getElementById("bandSliders");
+BAND_NAMES.forEach((nm,i)=>{
+  const d=document.createElement("div"); d.className="sl";
+  d.innerHTML=`<div class="hd"><label for="a${i}">${nm} Hz</label><b id="a${i}v">${a[i].toFixed(2)}</b></div>
+    <input type="range" id="a${i}" min="-0.6" max="0.6" step="0.01" value="${a[i]}">`;
+  bs.appendChild(d);
+  d.querySelector("input").addEventListener("input",e=>{
+    a[i]=parseFloat(e.target.value);
+    document.getElementById("a"+i+"v").textContent=a[i].toFixed(2);
+    render();
+  });
+});
+
+/* ---------- controls ---------- */
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-preset]").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); setPreset(b.dataset.preset);
+}));
+document.querySelectorAll("[data-brush]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-brush]").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); brush=parseInt(b.dataset.brush,10);
+}));
+["peakModel","peakTruth","noise","tpick"].forEach(id=>
+  document.getElementById(id).addEventListener("input",render));
+
+/* ---------- render ---------- */
+function render(){
+  const pm=parseFloat(document.getElementById("peakModel").value);
+  const pt=parseFloat(document.getElementById("peakTruth").value);
+  const sd=parseFloat(document.getElementById("noise").value);
+  const tp=parseInt(document.getElementById("tpick").value,10);
+  document.getElementById("peakModelV").textContent=pm.toFixed(1)+" s";
+  document.getElementById("peakTruthV").textContent=pt.toFixed(1)+" s";
+  document.getElementById("noiseV").textContent=sd.toFixed(2);
+  document.getElementById("tpickV").textContent=(tp*DT).toFixed(1)+" s";
+
+  const u=combine(), gm=kernel(pm), gt=kernel(pt);
+  const yPred=convolve(u,gm), yTrue=convolve(u,gt);
+  const yMeas=addNoise(yTrue,sd,1234);
+
+  drawSpec();
+  drawSeries(document.getElementById("uplot"),[{d:u,col:tok("--model")}],0);
+  drawKernel(gm,gt);
+  drawSeries(document.getElementById("bplot"),
+    [{d:yMeas,col:tok("--measured")},{d:yPred,col:tok("--model")}],20);
+
+  // kernel stats
+  let pk=0,pv=-Infinity,tv=Infinity;
+  gm.forEach((v,k)=>{ if(v>pv){pv=v;pk=k;} if(v<tv) tv=v; });
+  const dc=gm.reduce((s,v)=>s+v,0);
+  document.getElementById("sPeak").textContent=(pk*DT).toFixed(1)+" s";
+  document.getElementById("sDip").textContent=pv>0?(Math.abs(tv)/pv).toFixed(3):"n/a";
+  document.getElementById("sDc").textContent=(dc>=0?"+":"")+dc.toFixed(3);
+
+  // output stats
+  const r=pearson(yPred,yMeas,20);
+  document.getElementById("sR").textContent=isNaN(r)?"n/a":(r>=0?"+":"")+r.toFixed(3);
+  document.getElementById("sR2").textContent=isNaN(r)?"n/a":(100*r*r).toFixed(1)+"%";
+  let bv=0; yPred.forEach(v=>{ if(Math.abs(v)>Math.abs(bv)) bv=v; });
+  document.getElementById("sPk").textContent=(bv>=0?"+":"")+bv.toFixed(3)+"%";
+  const de=pm-pt;
+  document.getElementById("sErr").textContent=(de>0?"+":"")+de.toFixed(2)+" s";
+
+  // arithmetic table
+  const rows=[];
+  for(let k=0;k<L;k++){ const s=tp-k; if(s<0) break;
+    rows.push({tau:k*DT,u:u[s],g:gm[k],p:gm[k]*u[s]}); }
+  const total=rows.reduce((s,x)=>s+x.p,0);
+  rows.sort((x,y)=>Math.abs(y.p)-Math.abs(x.p));
+  const top=rows.slice(0,8);
+  document.getElementById("termRows").innerHTML = top.length
+    ? top.map(x=>`<tr><td class="n">${x.tau.toFixed(1)} s</td><td class="n">${x.u.toFixed(3)}</td>
+        <td class="n">${x.g.toFixed(4)}</td><td class="n">${x.p.toFixed(4)}</td></tr>`).join("")
+    : `<tr><td colspan="4" class="muted">Nothing yet. Paint on the grid above.</td></tr>`;
+  const rest=rows.length-top.length;
+  document.getElementById("termFoot").innerHTML =
+    `<tr><td colspan="3"><b>Total at ${(tp*DT).toFixed(1)} s</b>${rest>0?` <span class="muted">(top 8 of ${rows.length} terms shown)</span>`:""}</td>
+     <td class="n"><b>${total.toFixed(4)}%</b></td></tr>`;
+}
+
+/* ---------- boot ---------- */
+window.addEventListener("resize",render);
+const mq=window.matchMedia("(prefers-color-scheme: dark)");
+mq.addEventListener?.("change",render);
+setPreset("burst");
+</script>
+
+</body></html>

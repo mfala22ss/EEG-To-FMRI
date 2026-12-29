@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EEG to BOLD Converter</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../index_files/plex.css">
+<style>
+/* Layout: data in at the top, signal out at the bottom, the equation between them. */
+:root{
+  --bg:#FAFAF8; --panel:#FFFFFF; --rule:#E2E4E1; --rule-soft:#EFF0EE;
+  --ink:#16181A; --ink-2:#4A5056; --ink-3:#787F86;
+  --model:#00909E; --measured:#B23A30; --warn:#8A6D1F; --ok:#2F6B43;
+  --font-ui:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#121414; --panel:#1A1D1D; --rule:#2E3332; --rule-soft:#242827;
+  --ink:#EDEEEC; --ink-2:#AEB4B4; --ink-3:#7D8484;
+  --model:#14A8B8; --measured:#E05C4C; --warn:#C9A94E; --ok:#6FB98A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121414; --panel:#1A1D1D; --rule:#2E3332; --rule-soft:#242827;
+  --ink:#EDEEEC; --ink-2:#AEB4B4; --ink-3:#7D8484;
+  --model:#14A8B8; --measured:#E05C4C; --warn:#C9A94E; --ok:#6FB98A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);
+  font-size:15px;line-height:1.6;margin:0;
+  padding-block:28px 56px;padding-left:16px;padding-right:16px}
+.wrap{max-width:min(1060px,100%);margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1{font-family:var(--font-num);font-size:clamp(22px,4.2vw,31px);font-weight:600;
+  letter-spacing:-.02em;margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(17px,2.6vw,20px);font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+h3{font-size:14px;font-weight:600;margin:0 0 5px}
+p{margin:0 0 10px;max-width:68ch}
+.lede{color:var(--ink-2);max-width:68ch;margin:0}
+.eyebrow{font-family:var(--font-num);font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 4px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.flag{border-left:3px solid var(--warn);background:var(--panel);
+  border-radius:0 8px 8px 0;padding:13px 16px;font-size:13.5px;color:var(--ink-2)}
+.flag b{color:var(--ink)}
+.eq{font-family:var(--font-num);font-size:13.5px;background:var(--bg);
+  border:1px solid var(--rule-soft);border-radius:7px;padding:11px 13px;
+  overflow-x:auto;white-space:pre;color:var(--ink)}
+textarea{width:100%;min-height:150px;font-family:var(--font-num);font-size:12.5px;
+  line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--rule);
+  border-radius:7px;padding:10px 11px;resize:vertical;tab-size:8}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}
+canvas{display:block;width:100%}
+.cwrap{overflow-x:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font-family:var(--font-ui);font-size:13px;font-weight:500;color:var(--ink);
+  background:var(--bg);border:1px solid var(--rule);border-radius:6px;
+  padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--ink-3)}
+button.primary{background:var(--model);border-color:var(--model);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--model);outline-offset:2px}
+label{font-size:12.5px;color:var(--ink-2)}
+input[type=range]{width:100%;accent-color:var(--model)}
+input[type=number]{font-family:var(--font-num);font-size:13px;width:88px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:5px 8px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px}
+.sl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sl .hd{display:flex;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink-3)}
+.sl .hd b{color:var(--ink);font-family:var(--font-num);font-weight:500}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:12px;margin-top:12px}
+.stat{border:1px solid var(--rule-soft);border-radius:8px;padding:9px 11px;min-width:0}
+.stat .k{font-size:11px;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase}
+.stat .v{font-family:var(--font-num);font-variant-numeric:tabular-nums;
+  font-size:19px;font-weight:500;margin-top:1px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2);margin-bottom:7px}
+.key i{display:inline-block;width:15px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+td.n{font-family:var(--font-num);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.status{font-family:var(--font-num);font-size:12.5px;padding:7px 10px;border-radius:6px;
+  border:1px solid var(--rule-soft);margin-top:9px}
+.status.ok{color:var(--ok)} .status.bad{color:var(--measured)}
+a{color:var(--model);text-decoration:underline;text-underline-offset:2px}
+ul,ol{margin:0 0 10px;padding-left:20px;max-width:68ch}
+li{margin-bottom:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Data in, haemodynamic signal out</p>
+  <h1>EEG to BOLD Converter</h1>
+  <p class="lede">Paste EEG band power. Get the fMRI BOLD signal the haemodynamic equation
+  says would follow. Everything is computed in your browser from the formula printed on
+  the page.</p>
+</header>
+
+<!-- ===================== INPUT ===================== -->
+<section class="panel">
+  <p class="eyebrow">Step 1</p>
+  <h2>Paste your EEG</h2>
+  <p>One row per time step, oldest first. One column per frequency band, separated by tabs,
+  commas, semicolons or spaces. A text header row is optional and will be used to name the
+  bands. A single column works fine on its own.</p>
+
+  <div class="row" style="margin:12px 0 10px">
+    <button id="exOne">Load one-column example</button>
+    <button id="exFive">Load five-band example</button>
+    <button id="clr">Clear</button>
+  </div>
+
+  <textarea id="data" spellcheck="false" aria-label="EEG band power data"></textarea>
+  <div id="status" class="status">Waiting for data.</div>
+
+  <div class="ctl" style="margin-top:14px">
+    <div>
+      <label for="dt">Seconds per row</label><br>
+      <input type="number" id="dt" value="0.5" min="0.01" max="10" step="0.01">
+      <span class="muted" style="font-size:12px"> the step between consecutive rows</span>
+    </div>
+    <div>
+      <label for="units">Input units</label><br>
+      <select id="units" style="font-family:var(--font-num);font-size:13px;padding:5px 8px;
+        background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:6px">
+        <option value="raw">use the numbers as given</option>
+        <option value="z" selected>standardise each column first</option>
+      </select>
+    </div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:9px">Standardising subtracts each
+  column's mean and divides by its standard deviation, which is what these models are
+  normally fed. Turn it off if your numbers are already scaled.</p>
+</section>
+
+<!-- ===================== WEIGHTS ===================== -->
+<section class="panel">
+  <p class="eyebrow">Step 2</p>
+  <h2>Weight each band</h2>
+  <p>One weight per column. Positive means that rhythm pushes the signal up, negative pushes
+  it down. Alpha is given a negative weight by default, because stronger alpha usually goes
+  with less blood flow.</p>
+  <div class="sliders" id="bandSliders" style="margin:12px 0 14px"></div>
+  <div class="eq" id="combEq">u[s] = ...</div>
+  <p class="muted" style="font-size:12.5px;margin-top:12px">This combined index is what step 4
+  feeds through the curve from step 3.</p>
+  <div class="key" style="margin-top:10px"><span><i style="background:var(--model)"></i>combined index u</span></div>
+  <div class="cwrap"><canvas id="uplot" data-h="130" aria-label="Combined EEG index over time"></canvas></div>
+</section>
+
+<!-- ===================== KERNEL ===================== -->
+<section class="panel">
+  <p class="eyebrow">Step 3</p>
+  <h2>The haemodynamic response</h2>
+  <p><b>This is the one thing on the page that does not come from your data.</b> It is what
+  blood does after neural activity, measured in other experiments and brought to your
+  recording rather than read out of it. That is why the curve itself does not change when you
+  paste something new. What does change is where it gets sampled: the dots sit on your own
+  time grid, one per row of your data.</p>
+  <p>After one brief burst of neural activity, blood flow overshoots, peaks a few seconds
+  later, then dips below baseline before settling. The standard description is one gamma
+  curve for the rise minus a smaller, slower one for the dip.</p>
+  <div class="eq">h(&tau;)  =  &Gamma;(shape 6, rate 1, &tau;)  &minus;  (1/6)&middot;&Gamma;(shape 16, rate 1, &tau;)</div>
+  <p style="margin-top:11px"><b>Why a gamma curve.</b> A gamma with whole-number shape
+  <span class="num">n</span> is exactly what you get by passing a signal through
+  <span class="num">n</span> identical leaky stages in a row. Shape 6 means six stages and
+  peaks at <span class="num">(6&minus;1)/1 = 5</span> seconds. Shape 16 is slower and more
+  spread out, peaking at 15 seconds.</p>
+
+  <div class="ctl" style="margin:15px 0 4px">
+    <div class="sl"><div class="hd"><label for="peak">Peak of the response</label><b id="peakV">5.0 s</b></div>
+      <input type="range" id="peak" min="2" max="9" step="0.25" value="5"></div>
+    <div class="sl"><div class="hd"><label for="noise">Add measurement noise</label><b id="noiseV">0.00</b></div>
+      <input type="range" id="noise" min="0" max="1.5" step="0.05" value="0"></div>
+  </div>
+  <p class="muted" style="font-size:12.5px">At 5.0 s this is exactly SPM's canonical response.
+  Noise is optional and only there to show how quickly a clean signal becomes hard to see.</p>
+
+  <div class="cwrap" style="margin-top:12px"><canvas id="kplot" data-h="186" aria-label="Haemodynamic response curve"></canvas></div>
+  <div class="stats">
+    <div class="stat"><div class="k">Peak at</div><div class="v" id="sPeak">&ndash;</div></div>
+    <div class="stat"><div class="k">Dip / rise</div><div class="v" id="sDip">&ndash;</div></div>
+    <div class="stat"><div class="k">Sum of weights</div><div class="v" id="sDc">&ndash;</div></div>
+    <div class="stat"><div class="k">Reaches back</div><div class="v" id="sWin">&ndash;</div></div>
+    <div class="stat"><div class="k">Taps on your grid</div><div class="v" id="sTaps">&ndash;</div></div>
+  </div>
+</section>
+
+<!-- ===================== OUTPUT ===================== -->
+<section class="panel">
+  <p class="eyebrow">Step 4 &middot; the answer</p>
+  <h2>The BOLD signal</h2>
+  <p>Here the two halves meet: <span class="num">u</span> is your combined index from step 2,
+  <span class="num">h</span> is the blood curve from step 3, and <span class="num">&Delta;</span>
+  is your seconds-per-row. Each output value is one sum over the whole window.</p>
+  <div class="eq">y[t]  =  &Sigma;<sub>k</sub> &Delta; &middot; h(&Delta;k) &middot; u[t&minus;k]</div>
+  <div class="key" style="margin-top:14px">
+    <span><i style="background:var(--model)"></i>BOLD from your EEG</span>
+    <span id="noiseKey" hidden><i style="background:var(--measured)"></i>with noise added</span>
+  </div>
+  <div class="cwrap"><canvas id="bplot" data-h="210" aria-label="Predicted BOLD signal"></canvas></div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Peak deflection</div><div class="v" id="sPk">&ndash;</div></div>
+    <div class="stat"><div class="k">At time</div><div class="v" id="sPkT">&ndash;</div></div>
+    <div class="stat"><div class="k">Range</div><div class="v" id="sRange">&ndash;</div></div>
+    <div class="stat"><div class="k">Rows out</div><div class="v" id="sN">&ndash;</div></div>
+  </div>
+
+  <p class="muted" style="font-size:12.5px;margin-top:11px">The shaded start is the window
+  still filling: until the response has had its full reach of history, the sum is reaching
+  back past the beginning of your recording, where there is nothing.</p>
+
+  <h3 style="margin-top:18px">Take the numbers</h3>
+  <div class="row" style="margin-bottom:8px">
+    <button id="copyBtn" class="primary">Copy as CSV</button>
+    <span id="copyMsg" class="muted" style="font-size:12.5px"></span>
+  </div>
+  <textarea id="out" readonly spellcheck="false" style="min-height:120px" aria-label="Output BOLD signal as CSV"></textarea>
+</section>
+
+<!-- ===================== ARITHMETIC ===================== -->
+<section class="panel">
+  <p class="eyebrow">Check it by hand</p>
+  <h2>One time point, term by term</h2>
+  <p>Pick a moment. The page prints the sum that produced it, largest contributions first:
+  how long ago, what your combined index was then, what the curve weighs it by, and the product.</p>
+  <div class="sl" style="max-width:340px;margin:12px 0 14px">
+    <div class="hd"><label for="tpick">Time point</label><b id="tpickV">&ndash;</b></div>
+    <input type="range" id="tpick" min="0" max="59" step="1" value="30">
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Delay &tau;</th><th class="n">u then</th><th class="n">&Delta;&middot;h(&tau;)</th><th class="n">product</th></tr></thead>
+    <tbody id="termRows"></tbody>
+    <tfoot id="termFoot"></tfoot>
+  </table></div>
+</section>
+
+<!-- ===================== SOURCES ===================== -->
+<section class="panel">
+  <p class="eyebrow">Where this comes from</p>
+  <h2>Why any of it should work</h2>
+
+  <h3 style="margin-top:14px">1. fMRI tracks synaptic input, not spiking output</h3>
+  <p>Logothetis and colleagues recorded inside monkey visual cortex while simultaneously
+  acquiring fMRI. The local field potential, which reflects synaptic and dendritic currents,
+  correlated with the haemodynamic response where spiking did not, and gave the better
+  estimate of BOLD. Their conclusion was that the BOLD mechanism reflects a region's input
+  and internal processing rather than its output.</p>
+  <p class="muted" style="font-size:13px">This matters because scalp EEG is a distant measure
+  of those same synaptic currents. If BOLD had tracked spiking, EEG would be the wrong
+  instrument in principle.
+  <a href="https://doi.org/10.1038/35084005" target="_blank" rel="noopener">Logothetis et al., Nature 2001</a></p>
+
+  <h3 style="margin-top:16px">2. The response adds up linearly, near enough</h3>
+  <p>Boynton and colleagues tested whether fMRI responses behave like a linear transform of
+  neural activity in human V1. Responses depended separably on timing and contrast, long
+  stimuli were predictable from short ones, and the noise did not depend on the stimulus.
+  They then estimated the impulse response directly.</p>
+  <p class="muted" style="font-size:13px">This is the licence for the convolution in step 4.
+  Without it you could not add the effects of separate moments together.
+  <a href="https://doi.org/10.1523/JNEUROSCI.16-13-04207.1996" target="_blank" rel="noopener">Boynton et al., J Neurosci 1996</a></p>
+
+  <h3 style="margin-top:16px">3. The specific curve</h3>
+  <p>The two-gamma shape and its constants are the defaults of <span class="num">spm_hrf.m</span>
+  in SPM: delay of response 6, delay of undershoot 16, both dispersions 1, ratio 6, kernel
+  length 32 seconds. Those are the numbers here, except that the peak is exposed as a slider.</p>
+  <p class="muted" style="font-size:13px"><a href="https://github.com/spm/spm12/blob/main/spm_hrf.m" target="_blank" rel="noopener">spm_hrf.m, SPM12 source</a></p>
+
+  <h3 style="margin-top:16px">4. Reading one electrode</h3>
+  <p>Predicting a region's fMRI from the recent band-power history of a single electrode is
+  the EEG fingerprint of Meir-Hasson and colleagues, fitted by ridge regression on
+  simultaneous recordings.</p>
+  <p class="muted" style="font-size:13px"><a href="https://doi.org/10.1016/j.neuroimage.2013.11.004" target="_blank" rel="noopener">Meir-Hasson et al., NeuroImage 2014</a></p>
+</section>
+
+<div class="flag"><b>What this page is and is not.</b> It applies the standard haemodynamic
+equation to whatever you give it. That is a well-tested description of how blood responds to
+neural activity, so the output is a fair answer to "what would the BOLD signal look like".
+It is not a validated predictor of any particular person's fMRI: the band weights here are
+set by you, not fitted to paired recordings, and the fit that would set them cannot separate
+the weights from the curve's overall scale. Published versions of this model reach about
+r = 0.2 to 0.4 on real held-out people, which is 4 to 16 percent of the variance.</div>
+
+</div>
+
+<script>
+"use strict";
+
+/* ---------- gamma and the response curve ---------- */
+const LGC=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,
+  12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function gammaFn(x){
+  if(x<0.5) return Math.PI/(Math.sin(Math.PI*x)*gammaFn(1-x));
+  x-=1; let w=0.99999999999980993;
+  for(let i=0;i<8;i++) w+=LGC[i]/(x+i+1);
+  const t=x+7.5;
+  return Math.sqrt(2*Math.PI)*Math.pow(t,x+0.5)*Math.exp(-t)*w;
+}
+function gammaPdf(shape,rate,x){
+  if(x<=0) return 0;
+  return Math.pow(rate,shape)/gammaFn(shape)*Math.pow(x,shape-1)*Math.exp(-rate*x);
+}
+/* SPM's form with the response delay exposed. The mode of gamma(s, rate 1) is s-1,
+   so a peak at p seconds needs shape p+1. The undershoot keeps SPM's 16:6 spacing
+   against the rise and its one-sixth amplitude. At p = 5 this is spm_hrf's default. */
+function hrf(peak,tau){
+  const s1=peak+1, s2=s1*(16/6);
+  return gammaPdf(s1,1,tau)-(1/6)*gammaPdf(s2,1,tau);
+}
+
+/* ---------- state ---------- */
+let names=[], Z=[], weights=[], dt=0.5;
+const WIN_S=32;                        // the response needs 32 s of history
+
+/* ---------- parsing ---------- */
+function parse(text){
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l.length);
+  if(!lines.length) return {err:"No rows found."};
+  const split=l=>l.split(/[,;\t]+|\s{1,}/).filter(x=>x.length);
+  let rows=lines.map(split);
+  let hdr=null;
+  const firstNumeric=rows[0].every(x=>isFinite(parseFloat(x)));
+  if(!firstNumeric){ hdr=rows[0].slice(); rows=rows.slice(1); }
+  if(!rows.length) return {err:"Only a header row, no data."};
+  const counts={}; rows.forEach(r=>counts[r.length]=(counts[r.length]||0)+1);
+  const nc=+Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  if(!nc) return {err:"Could not find any columns."};
+  let bad=0, dropped=0;
+  const out=[];
+  rows.forEach(r=>{
+    if(r.length!==nc){ dropped++; return; }
+    const v=new Float64Array(nc);
+    for(let i=0;i<nc;i++){ const x=parseFloat(r[i]); if(isFinite(x)) v[i]=x; else {v[i]=0;bad++;} }
+    out.push(v);
+  });
+  if(out.length<2) return {err:"Need at least two rows of the same width."};
+  const nm = hdr && hdr.length===nc ? hdr : Array.from({length:nc},(_,i)=>"col "+(i+1));
+  return {names:nm, rows:out, bad, dropped};
+}
+function standardise(rows){
+  const n=rows.length, nc=rows[0].length;
+  const out=rows.map(r=>Float64Array.from(r));
+  for(let c=0;c<nc;c++){
+    let m=0; for(let i=0;i<n;i++) m+=rows[i][c]; m/=n;
+    let v=0; for(let i=0;i<n;i++){ const d=rows[i][c]-m; v+=d*d; }
+    const sd=Math.sqrt(v/Math.max(1,n-1))||1;
+    for(let i=0;i<n;i++) out[i][c]=(rows[i][c]-m)/sd;
+  }
+  return out;
+}
+
+/* ---------- default weights by band name ---------- */
+function guessWeight(name,i,n){
+  const s=String(name).toLowerCase();
+  if(/alpha|^8|^9|^10|^11/.test(s)) return -0.35;
+  if(/beta/.test(s)) return 0.18;
+  if(/gamma/.test(s)) return 0.12;
+  if(/theta/.test(s)) return 0.12;
+  if(/delta/.test(s)) return 0.10;
+  const m=s.match(/(\d+(?:\.\d+)?)/);
+  if(m){ const f=parseFloat(m[1]);
+    if(f>=8&&f<13) return -0.35; if(f>=13&&f<30) return 0.18;
+    if(f>=30) return 0.12; if(f<4) return 0.10; return 0.12; }
+  return n===1 ? 1 : 0.15;
+}
+
+/* ---------- maths on the current state ---------- */
+function combine(){
+  const n=Z.length, u=new Float64Array(n);
+  for(let s=0;s<n;s++){ let v=0;
+    for(let c=0;c<weights.length;c++) v+=weights[c]*Z[s][c]; u[s]=v; }
+  return u;
+}
+function kernel(){
+  const peak=+document.getElementById("peak").value;
+  const L=Math.max(2,Math.round(WIN_S/dt));
+  const g=new Float64Array(L);
+  for(let k=0;k<L;k++) g[k]=dt*hrf(peak,dt*k);
+  return g;
+}
+function convolve(u,g){
+  const n=u.length, y=new Float64Array(n);
+  for(let t=0;t<n;t++){ let v=0;
+    for(let k=0;k<g.length;k++){ const s=t-k; if(s<0) break; v+=g[k]*u[s]; }
+    y[t]=v; }
+  return y;
+}
+function mulberry(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0;
+  let t=Math.imul(seed^seed>>>15,1|seed);
+  t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function addNoise(y,sd){
+  const r=mulberry(20261002), out=new Float64Array(y.length);
+  for(let i=0;i<y.length;i++){
+    const u1=Math.max(r(),1e-12), u2=r();
+    out[i]=y[i]+sd*Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2);
+  }
+  return out;
+}
+
+/* ---------- canvas ---------- */
+function tok(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function rgba(hex,t){
+  const h=hex.replace("#","");
+  const n=parseInt(h.length===3?h.split("").map(c=>c+c).join(""):h,16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${t})`;
+}
+/* The logical height lives in data-h and is never read back off .height,
+   which the device-pixel resize would otherwise inflate on every redraw. */
+function fit(cv){
+  const h=+cv.dataset.h, w=cv.clientWidth||600;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.style.height=h+"px";
+  cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+  const c=cv.getContext("2d");
+  c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+  return {c,w,h};
+}
+function drawSeries(cv,series,shadeToIdx,n){
+  const {c,w,h}=fit(cv);
+  const pad={l:52,r:8,t:10,b:30};
+  if(!n){ c.fillStyle=tok("--ink-3"); c.font='12px "IBM Plex Sans",sans-serif';
+    c.textAlign="center"; c.textBaseline="middle";
+    c.fillText("Paste data above to see this.",w/2,h/2); return; }
+  let lo=Infinity,hi=-Infinity;
+  series.forEach(S=>S.d.forEach(v=>{ if(v<lo)lo=v; if(v>hi)hi=v; }));
+  if(!isFinite(lo)||hi===lo){ lo-=0.5; hi+=0.5; }
+  const span=Math.max(hi-lo,1e-6), mid=(hi+lo)/2;
+  const yMax=mid+span*0.68, yMin=mid-span*0.68;
+  const rawStep=span/3;
+  const mag=Math.pow(10,Math.floor(Math.log10(rawStep)));
+  const step=[1,2,5,10].map(m=>m*mag).find(s=>s>=rawStep)||mag;
+  const dec=Math.max(0,-Math.floor(Math.log10(step))+(step<1?1:0));
+  const ink3=tok("--ink-3");
+  c.font='11px "IBM Plex Mono",monospace'; c.strokeStyle=tok("--rule-soft");
+  c.fillStyle=ink3; c.lineWidth=1;
+  const Y=v=>pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+  const X=i=>pad.l+(n<2?0.5:i/(n-1))*(w-pad.l-pad.r);
+  c.textBaseline="middle"; c.textAlign="right";
+  for(let v=Math.ceil(yMin/step)*step; v<=yMax; v+=step){
+    const y=Y(v); if(y<pad.t-1||y>h-pad.b+1) continue;
+    c.beginPath(); c.moveTo(pad.l,y+.5); c.lineTo(w-pad.r,y+.5); c.stroke();
+    c.fillText(v.toFixed(dec),pad.l-7,y);
+  }
+  if(shadeToIdx>0){
+    c.fillStyle=rgba(ink3.startsWith("#")?ink3:"#808080",0.10);
+    c.fillRect(pad.l,pad.t,Math.max(0,X(shadeToIdx)-pad.l),h-pad.t-pad.b);
+  }
+  c.strokeStyle=tok("--rule"); c.lineWidth=1;
+  c.beginPath(); c.moveTo(pad.l,Y(0)+.5); c.lineTo(w-pad.r,Y(0)+.5); c.stroke();
+  c.fillStyle=ink3; c.textAlign="center"; c.textBaseline="top";
+  const total=(n-1)*dt;
+  const tickEvery=Math.max(1,Math.round(n/8));
+  for(let i=0;i<n;i+=tickEvery) c.fillText((i*dt).toFixed(total>20?0:1),X(i),h-pad.b+7);
+  c.fillText("seconds",pad.l+(w-pad.l-pad.r)/2,h-pad.b+20);
+  series.forEach(S=>{
+    c.strokeStyle=S.col; c.lineWidth=2; c.lineJoin="round"; c.lineCap="round";
+    c.beginPath();
+    S.d.forEach((v,i)=>{ const x=X(i),y=Y(v); i?c.lineTo(x,y):c.moveTo(x,y); });
+    c.stroke();
+  });
+}
+function drawKernel(g){
+  const cv=document.getElementById("kplot");
+  const {c,w,h}=fit(cv);
+  const pad={l:52,r:8,t:10,b:42};
+  let lo=0,hi=0; g.forEach(v=>{ if(v<lo)lo=v; if(v>hi)hi=v; });
+  const yMax=hi*1.2, yMin=Math.min(lo*1.5,-hi*0.28);
+  const ink3=tok("--ink-3");
+  c.font='11px "IBM Plex Mono",monospace'; c.strokeStyle=tok("--rule-soft");
+  c.fillStyle=ink3; c.lineWidth=1; c.textBaseline="middle"; c.textAlign="right";
+  const Y=v=>pad.t+(yMax-v)/(yMax-yMin)*(h-pad.t-pad.b);
+  const X=k=>pad.l+k/Math.max(1,g.length-1)*(w-pad.l-pad.r);
+  [0,hi].forEach(v=>{ const y=Y(v);
+    c.beginPath(); c.moveTo(pad.l,y+.5); c.lineTo(w-pad.r,y+.5); c.stroke();
+    c.fillText(v.toFixed(3),pad.l-7,y); });
+  c.textAlign="center"; c.textBaseline="top";
+  const stepK=Math.max(1,Math.round(g.length/8));
+  for(let k=0;k<g.length;k+=stepK) c.fillText((k*dt).toFixed(0),X(k),h-pad.b+7);
+  c.fillText("seconds after the burst",pad.l+(w-pad.l-pad.r)/2,h-pad.b+22);
+  c.strokeStyle=tok("--model"); c.lineWidth=2; c.lineJoin="round";
+  c.beginPath(); g.forEach((v,k)=>{ const x=X(k),y=Y(v); k?c.lineTo(x,y):c.moveTo(x,y); });
+  c.stroke();
+  // one dot per tap: the curve as your sampling interval actually sees it
+  c.fillStyle=tok("--model");
+  const rad=g.length>48?1.5:(g.length>24?2.1:2.8);
+  g.forEach((v,k)=>{ c.beginPath(); c.arc(X(k),Y(v),rad,0,6.2832); c.fill(); });
+}
+
+/* ---------- weights UI ---------- */
+function buildSliders(){
+  const box=document.getElementById("bandSliders");
+  box.innerHTML="";
+  names.forEach((nm,i)=>{
+    const d=document.createElement("div"); d.className="sl";
+    d.innerHTML=`<div class="hd"><label for="w${i}">${nm}</label><b id="w${i}v">${weights[i].toFixed(2)}</b></div>
+      <input type="range" id="w${i}" min="-1" max="1" step="0.01" value="${weights[i]}">`;
+    box.appendChild(d);
+    d.querySelector("input").addEventListener("input",e=>{
+      weights[i]=parseFloat(e.target.value);
+      document.getElementById("w"+i+"v").textContent=weights[i].toFixed(2);
+      render();
+    });
+  });
+  document.getElementById("combEq").textContent =
+    names.length ? "u[s] = " + names.map((nm,i)=>`${weights[i]>=0&&i?"+ ":""}${weights[i].toFixed(2)}×${nm}[s]`).join(" ")
+                 : "u[s] = ...";
+}
+
+/* ---------- load ---------- */
+function loadData(){
+  // read the step first: the status line below reports seconds, and render()
+  // would otherwise not have updated dt yet, leaving the status one edit behind
+  dt=Math.max(0.01,parseFloat(document.getElementById("dt").value)||0.5);
+  const txt=document.getElementById("data").value;
+  const st=document.getElementById("status");
+  if(!txt.trim()){ names=[];Z=[];weights=[];
+    st.className="status"; st.textContent="Waiting for data.";
+    buildSliders(); render(); return; }
+  const p=parse(txt);
+  if(p.err){ names=[];Z=[];weights=[];
+    st.className="status bad"; st.textContent="Could not read that: "+p.err;
+    buildSliders(); render(); return; }
+  names=p.names;
+  Z = document.getElementById("units").value==="z" ? standardise(p.rows) : p.rows;
+  weights = names.map((nm,i)=>guessWeight(nm,i,names.length));
+  const bits=[`Read ${p.rows.length} rows x ${names.length} column${names.length>1?"s":""}`,
+    `${(p.rows.length*dt).toFixed(1)} s of recording`];
+  if(p.dropped) bits.push(`${p.dropped} row${p.dropped>1?"s":""} skipped for a different width`);
+  if(p.bad) bits.push(`${p.bad} value${p.bad>1?"s":""} unreadable, treated as 0`);
+  st.className="status ok"; st.textContent=bits.join(", ");
+  buildSliders();
+  const sl=document.getElementById("tpick");
+  sl.max=Math.max(0,Z.length-1);
+  sl.value=Math.min(+sl.value,Z.length-1);
+  render();
+}
+
+/* ---------- render ---------- */
+function render(){
+  dt=Math.max(0.01,parseFloat(document.getElementById("dt").value)||0.5);
+  const sd=+document.getElementById("noise").value;
+  document.getElementById("peakV").textContent=(+document.getElementById("peak").value).toFixed(1)+" s";
+  document.getElementById("noiseV").textContent=sd.toFixed(2);
+
+  const g=kernel();
+  drawKernel(g);
+  let pk=0,pv=-Infinity,tv=Infinity;
+  g.forEach((v,k)=>{ if(v>pv){pv=v;pk=k;} if(v<tv) tv=v; });
+  const dc=g.reduce((s,v)=>s+v,0);
+  document.getElementById("sPeak").textContent=(pk*dt).toFixed(1)+" s";
+  document.getElementById("sDip").textContent=pv>0?(Math.abs(tv)/pv).toFixed(3):"n/a";
+  document.getElementById("sDc").textContent=(dc>=0?"+":"")+dc.toFixed(3);
+  document.getElementById("sWin").textContent=((g.length-1)*dt).toFixed(1)+" s";
+  document.getElementById("sTaps").textContent=String(g.length);
+
+  const n=Z.length;
+  if(!n){
+    drawSeries(document.getElementById("uplot"),[],0,0);
+    drawSeries(document.getElementById("bplot"),[],0,0);
+    ["sPk","sPkT","sRange","sN"].forEach(id=>document.getElementById(id).textContent="n/a");
+    document.getElementById("out").value="";
+    document.getElementById("termRows").innerHTML=
+      `<tr><td colspan="4" class="muted">Paste data above.</td></tr>`;
+    document.getElementById("termFoot").innerHTML="";
+    document.getElementById("tpickV").textContent="n/a";
+    return;
+  }
+  const u=combine();
+  const y=convolve(u,g);
+  const yn=sd>0?addNoise(y,sd):null;
+  const fillIdx=Math.min(n-1,Math.round(10/dt));
+
+  drawSeries(document.getElementById("uplot"),[{d:u,col:tok("--model")}],0,n);
+  const series=[]; if(yn) series.push({d:yn,col:tok("--measured")});
+  series.push({d:y,col:tok("--model")});
+  drawSeries(document.getElementById("bplot"),series,fillIdx,n);
+  document.getElementById("noiseKey").hidden = sd<=0;
+
+  let bv=0,bi=0;
+  y.forEach((v,i)=>{ if(Math.abs(v)>Math.abs(bv)){bv=v;bi=i;} });
+  let lo=Infinity,hi=-Infinity; y.forEach(v=>{ if(v<lo)lo=v; if(v>hi)hi=v; });
+  document.getElementById("sPk").textContent=(bv>=0?"+":"")+bv.toFixed(3)+"%";
+  document.getElementById("sPkT").textContent=(bi*dt).toFixed(1)+" s";
+  document.getElementById("sRange").textContent=(hi-lo).toFixed(3)+"%";
+  document.getElementById("sN").textContent=String(n);
+
+  const head="time_s,bold_percent"+(yn?",bold_with_noise":"");
+  const lines=[head];
+  for(let i=0;i<n;i++) lines.push((i*dt).toFixed(3)+","+y[i].toFixed(5)+(yn?","+yn[i].toFixed(5):""));
+  document.getElementById("out").value=lines.join("\n");
+
+  const tp=Math.min(+document.getElementById("tpick").value,n-1);
+  document.getElementById("tpickV").textContent=(tp*dt).toFixed(1)+" s";
+  const rows=[];
+  for(let k=0;k<g.length;k++){ const s=tp-k; if(s<0) break;
+    rows.push({tau:k*dt,u:u[s],g:g[k],p:g[k]*u[s]}); }
+  const total=rows.reduce((s,x)=>s+x.p,0);
+  rows.sort((x,y2)=>Math.abs(y2.p)-Math.abs(x.p));
+  const top=rows.slice(0,8);
+  document.getElementById("termRows").innerHTML = top.map(x=>
+    `<tr><td class="n">${x.tau.toFixed(1)} s</td><td class="n">${x.u.toFixed(3)}</td>
+     <td class="n">${x.g.toFixed(4)}</td><td class="n">${x.p.toFixed(4)}</td></tr>`).join("");
+  const rest=rows.length-top.length;
+  document.getElementById("termFoot").innerHTML =
+    `<tr><td colspan="3"><b>Total at ${(tp*dt).toFixed(1)} s</b>${rest>0?
+      ` <span class="muted">(top 8 of ${rows.length} terms shown)</span>`:""}</td>
+     <td class="n"><b>${total.toFixed(4)}%</b></td></tr>`;
+}
+
+/* ---------- examples ---------- */
+const EX_ONE = `-0.36
+-0.60
+-0.11
+0.19
+0.51
+0.05
+-0.25
+-0.35
+0.34
+0.74
+0.12
+-0.55
+-0.43
+0.72
+0.09
+-0.78
+0.57
+0.21
+0.59
+0.80
+0.86
+1.58
+1.46
+1.36
+1.94
+2.23
+1.20
+1.87
+1.56
+1.91
+1.35
+1.87
+1.74
+1.49
+1.01
+1.16
+0.69
+0.41
+0.98
+0.24
+0.53
+0.32
+-0.90
+0.12
+-0.50
+0.01
+0.02
+-0.89
+-0.11
+-0.12
+0.43
+-0.53
+0.33
+-0.49
+-0.15
+-0.38
+0.65
+0.26
+1.09
+0.29`;
+const EX_FIVE = `delta\ttheta\talpha\tbeta\tgamma
+0.34\t0.34\t-0.24\t-0.03\t0.54
+-0.16\t0.08\t0.00\t0.24\t-0.15
+-0.06\t0.10\t0.05\t-0.35\t0.36
+-0.52\t-0.48\t-0.50\t0.38\t-0.14
+-0.39\t-0.45\t0.19\t-0.43\t-0.51
+0.25\t-0.47\t-0.10\t-0.01\t-0.18
+-0.02\t0.55\t-0.17\t-0.52\t-0.73
+-0.08\t-0.12\t0.16\t-0.21\t-0.19
+-0.29\t-0.18\t0.14\t-0.19\t0.04
+0.76\t0.23\t-0.52\t0.65\t0.14
+-0.38\t0.42\t0.15\t-0.31\t-0.25
+-0.40\t0.09\t0.62\t-0.21\t0.17
+0.75\t-0.39\t0.36\t-0.23\t-0.42
+-0.41\t0.12\t0.50\t-0.35\t0.02
+0.29\t0.28\t0.76\t0.01\t0.20
+0.73\t0.45\t0.57\t0.06\t-0.37
+-0.14\t0.56\t0.89\t0.35\t0.00
+-0.58\t1.07\t1.21\t-0.75\t0.55
+0.01\t-0.38\t0.75\t-0.60\t0.64
+-0.32\t0.31\t0.96\t-0.61\t-0.37
+0.09\t0.90\t1.49\t-0.90\t-0.46
+0.05\t0.25\t1.15\t-1.27\t0.78
+0.37\t0.20\t1.92\t-0.13\t-0.96
+-0.22\t0.50\t1.97\t-0.78\t-0.09
+-0.02\t1.44\t2.70\t-1.00\t-0.37
+1.08\t0.35\t1.72\t-0.82\t0.19
+0.41\t0.93\t1.68\t-0.67\t0.10
+0.75\t0.79\t1.55\t-1.31\t0.58
+-0.22\t-0.04\t1.87\t-0.90\t0.48
+-0.41\t1.06\t2.40\t-1.17\t-0.08
+0.71\t1.46\t2.37\t-0.74\t0.46
+-0.06\t0.70\t1.61\t-0.83\t-0.03
+1.11\t0.62\t2.35\t-0.26\t-0.07
+0.47\t-0.22\t1.75\t-0.39\t-0.96
+-0.46\t1.02\t1.46\t-1.11\t-0.15
+-0.22\t0.82\t1.58\t-0.71\t-0.27
+-0.02\t1.00\t1.38\t-0.27\t-0.06
+-0.52\t0.13\t1.34\t-0.42\t-0.36
+-0.65\t0.39\t0.78\t-0.53\t-0.13
+0.11\t0.41\t1.16\t0.04\t0.53
+0.32\t0.11\t0.62\t-0.08\t-0.12
+0.22\t0.66\t0.20\t-0.93\t0.48
+0.01\t0.44\t-0.12\t0.52\t0.30
+-0.05\t-0.02\t0.37\t-0.21\t-0.11
+-0.45\t0.60\t0.24\t1.52\t1.14
+-0.94\t0.28\t0.06\t1.40\t1.13
+-0.39\t0.39\t-0.13\t1.18\t0.76
+0.06\t0.34\t-0.13\t0.95\t1.52
+-0.43\t0.51\t0.06\t1.29\t0.84
+0.18\t0.38\t-0.02\t1.96\t1.93
+-0.08\t-0.45\t-0.38\t1.03\t0.84
+-0.29\t-0.52\t0.24\t0.54\t0.57
+0.81\t0.42\t0.23\t0.18\t0.71
+0.21\t0.04\t-0.48\t-0.03\t-0.29
+-0.28\t-0.28\t-0.01\t-0.14\t0.35
+-0.53\t-0.07\t0.75\t0.01\t0.48
+0.45\t0.53\t0.30\t-0.55\t-0.11
+-0.15\t-0.62\t-0.18\t-0.50\t-0.67
+0.08\t-0.02\t-0.27\t-0.38\t-0.22
+-0.16\t-0.16\t-0.02\t-0.17\t0.15`;
+
+/* ---------- wiring ---------- */
+document.getElementById("exOne").addEventListener("click",()=>{
+  document.getElementById("data").value=EX_ONE; loadData(); });
+document.getElementById("exFive").addEventListener("click",()=>{
+  document.getElementById("data").value=EX_FIVE; loadData(); });
+document.getElementById("clr").addEventListener("click",()=>{
+  document.getElementById("data").value=""; loadData(); });
+document.getElementById("data").addEventListener("input",loadData);
+document.getElementById("units").addEventListener("change",loadData);
+document.getElementById("dt").addEventListener("input",()=>{ loadData(); });
+["peak","noise","tpick"].forEach(id=>
+  document.getElementById(id).addEventListener("input",render));
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  const ta=document.getElementById("out"), msg=document.getElementById("copyMsg");
+  if(!ta.value){ msg.textContent="Nothing to copy yet."; return; }
+  try{ await navigator.clipboard.writeText(ta.value); msg.textContent="Copied."; }
+  catch(e){ ta.focus(); ta.select(); msg.textContent="Selected. Press Ctrl+C or Cmd+C."; }
+  setTimeout(()=>{msg.textContent="";},2600);
+});
+window.addEventListener("resize",render);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",render);
+
+document.getElementById("data").value=EX_FIVE;
+loadData();
+</script>
+
+</body></html>
