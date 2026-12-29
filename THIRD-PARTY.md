@@ -1,6 +1,6 @@
 # Third-party material
 
-The MIT licence covers the code, text and slides written for this project. It does not cover:
+The project's own licences (MIT for code, CC BY 4.0 for slides and documents) do not cover:
 
 | Material | Where | Terms |
 |---|---|---|

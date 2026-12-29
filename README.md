@@ -277,5 +277,11 @@ ship with SPM 25.
 
 ## Licence
 
-MIT, see `LICENSE`. Brain images, typefaces, bundled packages and data-derived tables keep their
+**Free to use, but credit Meshaal Alenezi.**
+
+- **Code: [MIT](LICENSE).** Every copy or substantial part must keep the copyright notice with my name.
+- **Slides, documents and figures: [CC BY 4.0](LICENSE-CC-BY-4.0.txt).** You must credit me, link to the licence and say what you changed.
+- **In a paper, thesis, talk or product, please cite it as:** Meshaal Alenezi (2026). https://github.com/mfala22ss/eeg-to-fmri-thesis. GitHub's "Cite this repository" button gives other formats, from [CITATION.cff](CITATION.cff).
+
+Brain images, typefaces, bundled packages and data-derived tables keep their
 own terms, see `THIRD-PARTY.md`.
