@@ -1,9 +1,5 @@
 # EEG and fMRI at rest: can the electrical signal predict the blood signal?
 
-Master thesis material: work in progress, not examined or peer reviewed. Four presentations,
-the analysis code behind them, and the result tables the slides are drawn from. State of the
-work: 4 October 2026.
-
 **The question.** When EEG and fMRI are recorded from the same resting brain at the same
 moment, how do the two signals differ, how many seconds lie between them, and can the fMRI
 signal be predicted from the EEG?
@@ -13,6 +9,16 @@ follows the EEG at one electrode (Pz) by about 8 seconds. The link is weak (whol
 r = 0.13 after cleaning in a dataset the model never saw, about 2% of the variance), it is not
 specific to one region, it is absent with eyes open, and it is zero when EEG and fMRI were
 recorded on separate occasions.
+
+## Slides
+
+Click a picture to open that presentation in your browser. Right arrow moves forward, left
+moves back, **N** opens the speaker notes, **F** goes full screen.
+
+| | |
+|---|---|
+| [![1 Thesis introduction](slides-preview/1.png)](https://mfala22ss.github.io/eeg-to-fmri-thesis/1%20Thesis%20introduction.html)<br>[1 Thesis introduction](https://mfala22ss.github.io/eeg-to-fmri-thesis/1%20Thesis%20introduction.html), 28 slides | [![2 Methods and results](slides-preview/2.png)](https://mfala22ss.github.io/eeg-to-fmri-thesis/2%20Methods%20and%20results.html)<br>[2 Methods and results](https://mfala22ss.github.io/eeg-to-fmri-thesis/2%20Methods%20and%20results.html), 31 slides |
+| [![3 From EEG to band power](slides-preview/3.png)](https://mfala22ss.github.io/eeg-to-fmri-thesis/3%20From%20EEG%20to%20band%20power.html)<br>[3 From EEG to band power](https://mfala22ss.github.io/eeg-to-fmri-thesis/3%20From%20EEG%20to%20band%20power.html), 18 slides | [![4 Timing and bands](slides-preview/4.png)](https://mfala22ss.github.io/eeg-to-fmri-thesis/4%20Timing%20and%20bands.html)<br>[4 Timing and bands](https://mfala22ss.github.io/eeg-to-fmri-thesis/4%20Timing%20and%20bands.html), 33 slides |
 
 ## What is in this repository
 
@@ -40,7 +46,7 @@ The datasets themselves are not here. They are open and are downloaded by the sc
 
 ## Presenting
 
-Double-click either `.html` file. Right arrow or space moves forward, left moves back, **N**
+Use the links above, or download a file and double-click it. Right arrow or space moves forward, left moves back, **N**
 opens the speaker notes, **F** goes full screen. Add `?all` to the address to show every step
 of a slide at once.
 
