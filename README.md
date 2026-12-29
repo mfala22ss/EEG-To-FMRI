@@ -108,7 +108,7 @@ All data are open. Nothing was recorded for this study.
 
 **Step 3. The model.** Each fMRI image is predicted from the 12 seconds of EEG before it:
 
-$$\hat{y}(t) = \sum_{b=1}^{10} \sum_{k=0}^{23} w_{b,k}\; x_b(t - 0.5k)$$
+$$\hat{y}(t) = \sum_{b=1}^{10} \sum_{k=0}^{23} w_{b,k} x_b(t - 0.5k)$$
 
 Here $\hat{y}(t)$ is the predicted fMRI at time $t$ in seconds, $x_b$ is the standardised power in band $b$, $k$ counts half-second delays, and $w_{b,k}$ is one weight. That is 10 bands times 24 delays, 240 weights, fitted by ridge regression ([Hoerl & Kennard, 1970](https://doi.org/10.1080/00401706.1970.10488634)) on NeuroBOLT and then frozen.
 
