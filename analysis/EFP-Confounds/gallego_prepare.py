@@ -1,6 +1,6 @@
 """Gallego-Rudolf eyes-closed EEG-fMRI: put the EEG on the fMRI clock and into NeuroBOLT's form.
 
-Facts measured on 2026-10-03 (see CLAUDE.md) that this script relies on:
+Facts measured on 2026-10-03 that this script relies on:
   * Neither the corrected nor the raw EEG carries any marker.
   * raw minus corrected EEG shows where the authors subtracted the scanner artefact: in 14 of 15 people
     with raw files, a 16.0 s burst (8 images), a 4.0 s gap, then a 596.0 s block (298 images). The

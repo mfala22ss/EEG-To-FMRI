@@ -10,6 +10,13 @@ r = 0.13 after cleaning in a dataset the model never saw, about 2% of the varian
 specific to one region, it is absent with eyes open, and it is zero when EEG and fMRI were
 recorded on separate occasions.
 
+## Each study in its own repository
+
+- [eeg-fmri-replication](https://github.com/mfala22ss/eeg-fmri-replication): the EEG fingerprint method repeated on NeuroBOLT.
+- [eeg-fmri-retest](https://github.com/mfala22ss/eeg-fmri-retest): the frozen model tested on new people and another scanner.
+- [eeg-fmri-cleaning-and-timing](https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing): what survives cleaning, and how late the fMRI follows.
+- [neurobolt-timing](https://github.com/mfala22ss/neurobolt-timing): the timing result in one script.
+
 # The slides
 
 Each picture is one slide, with its explanation underneath. To show them yourself, download the HTML file and open it in a browser: right arrow moves forward, **N** opens the notes and **F** goes full screen.

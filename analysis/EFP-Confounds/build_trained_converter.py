@@ -1,6 +1,6 @@
 """Build the 'EEG to BOLD Converter: trained model' page.
 
-Same layout as the user's hand-weighted converter page, but the weights are
+Same layout as the hand-weighted converter page, but the weights are
 the frozen reference learned on NeuroBOLT (common_fingerprint.npz): ten bands,
 24 half-second delays, four fMRI regions. The page is one self-contained HTML
 file; the weights and one example recording are written into it.

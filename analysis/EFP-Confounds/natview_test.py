@@ -21,7 +21,7 @@ Fixed before any score was seen (2026-10-02):
 Run:  ../.venv/bin/python natview_test.py
 Writes results/NATVIEW.txt and results/natview_scores.csv. Run natview_prepare.py first.
 
-Status: TESTED (run 2026-10-02 on the user's instruction).
+Status: written, not run; no result file exists.
 """
 
 import glob

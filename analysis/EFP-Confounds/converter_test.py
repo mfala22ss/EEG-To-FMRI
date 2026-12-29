@@ -22,7 +22,7 @@ Fixed before any score was seen:
 Run:  ../.venv/bin/python converter_test.py
 Writes results/CONVERTER.txt and results/converter_scores.csv.
 
-Status: TESTED (run 2026-10-02 on the user's instruction).
+Status: TESTED (run 2026-10-02).
 """
 
 import glob

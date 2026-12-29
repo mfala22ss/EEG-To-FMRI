@@ -11,7 +11,7 @@ dosing. Chosen by that rule before anything was scored.
 
 Run:  ../.venv/bin/python psiconnect_prepare.py
 
-Status: TESTED (run by the user 2026-10-01; result in CLAUDE.md).
+Status: TESTED (run 2026-10-01).
 """
 
 import glob

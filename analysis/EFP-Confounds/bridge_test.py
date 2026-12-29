@@ -22,7 +22,7 @@ Fixed before any score was seen:
 Run:  ../.venv/bin/python bridge_test.py
 Writes results/BRIDGE.txt and results/bridge_scores.csv.
 
-Status: TESTED (run 2026-10-02 on the user's instruction).
+Status: TESTED (run 2026-10-02).
 """
 
 import glob

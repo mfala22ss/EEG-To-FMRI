@@ -12,7 +12,7 @@ The first run downloads the DiFuMo atlas (a small file) through nilearn.
 Format facts measured on sub-010 (2026-10-01): 64 channels at 5000 Hz, float32,
 391.9 s; marker 'TR' 190 times, exactly 2.000 s apart; fMRI 190 images, TR 2 s.
 
-Status: TESTED (run by the user 2026-10-01: 28 of 28 aligned). `extract_targets` was split out
+Status: TESTED (run 2026-10-01: 28 of 28 aligned). `extract_targets` was split out
 of `fmri_targets` afterwards with no change to what is computed.
 """
 

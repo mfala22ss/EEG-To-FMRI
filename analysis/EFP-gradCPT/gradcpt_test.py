@@ -21,7 +21,7 @@ are left out; a person needs MIN_VOLUMES usable images to be scored.
 
 Run:  ../.venv/bin/python gradcpt_test.py
 
-Status: TESTED (run by the user 2026-10-01, 28 people; result in CLAUDE.md).
+Status: TESTED (run 2026-10-01, 28 people).
 """
 
 import os

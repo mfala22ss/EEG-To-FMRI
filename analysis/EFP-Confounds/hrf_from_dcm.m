@@ -23,7 +23,7 @@ function hrf_from_dcm(roots)
 % Writes results/HRF_FROM_DCM.txt, results/hrf_from_dcm.csv, results/hrf_from_dcm.png.
 % Runs are never pooled: each folder and each model name is summarised on its own.
 %
-% Status: UNTESTED (written 2026-10-02; MATLAB is run by the user, so this has
+% Status: UNTESTED (written 2026-10-02; this script has
 % not been executed). Expect a first-run error or two.
 
 PROJ = '/path/to/project';

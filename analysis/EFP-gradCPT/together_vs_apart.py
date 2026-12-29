@@ -19,7 +19,7 @@ inside gradCPT pairs each person's EEG with the next person's fMRI.
 
 Run:  ../.venv/bin/python together_vs_apart.py
 
-Status: TESTED (run by the user 2026-10-01; result in CLAUDE.md).
+Status: TESTED (run 2026-10-01).
 """
 
 import glob
