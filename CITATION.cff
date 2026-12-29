@@ -6,7 +6,7 @@ authors:
   - family-names: Alenezi
     given-names: Meshaal
     alias: mfala22ss
-repository-code: "https://github.com/mfala22ss/eeg-fmri-retest"
+repository-code: "https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest"
 license:
   - MIT
   - CC-BY-4.0

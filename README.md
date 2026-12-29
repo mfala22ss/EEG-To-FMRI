@@ -1,12 +1,14 @@
 # Retest: does an EEG-to-fMRI model work on new people?
 
+> This study is a branch of [EEG-To-FMRI](https://github.com/mfala22ss/EEG-To-FMRI), the main project. Section 6 shows how to download only this study.
+
 A model that predicts fMRI from EEG was trained on one dataset and frozen. Here it meets people, a scanner and a laboratory it has never seen.
 
-**[Open the live presentations](https://mfala22ss.github.io/eeg-to-fmri/)** that explain this work slide by slide, in the browser.
+**[Open the live presentations](https://mfala22ss.github.io/EEG-To-FMRI/)** that explain this work slide by slide, in the browser.
 
 > **Please cite this work.** If you use the code, figures, results or text, or if an idea here inspired your own work, cite:
 >
-> Alenezi, M. (2026). *Retest: does an EEG-to-fMRI model work on new people?* GitHub. https://github.com/mfala22ss/eeg-fmri-retest
+> Alenezi, M. (2026). *Retest: does an EEG-to-fMRI model work on new people?* GitHub. https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest
 >
 > Forms for LaTeX (BibTeX, biblatex), APA, MLA, Chicago, Harvard, IEEE, Vancouver and RIS are ready to copy at the end of [LICENSE](LICENSE). What the licences require is set out under [Licence](#8-licence).
 
@@ -68,7 +70,7 @@ Left, red: EEG and fMRI recorded together. Right, blue: recorded apart. The top 
 ## 4.4 Limits
 
 - The scores are small: about 5% of the whole-brain variance.
-- These scores are before head motion and heartbeat are removed. [The cleaning study](https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing) shows the whole-brain score drops to 0.13 and the posterior cingulate score to zero.
+- These scores are before head motion and heartbeat are removed. [The cleaning study](https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing) shows the whole-brain score drops to 0.13 and the posterior cingulate score to zero.
 - The authors of gradCPT left seven people out for quality. Leaving them out here gives 0.237.
 
 # 5. Every file, explained
@@ -114,7 +116,7 @@ The scripts import each other by folder name, so clone them side by side:
 
 ```bash
 git clone https://github.com/mfala22ss/eeg-fmri-replication.git EFP-NeuroBOLT
-git clone https://github.com/mfala22ss/eeg-fmri-retest.git EFP-gradCPT
+git clone -b eeg-fmri-retest --single-branch https://github.com/mfala22ss/EEG-To-FMRI.git EFP-gradCPT
 ```
 
 ```bash
@@ -131,10 +133,10 @@ Compare your `results/gradcpt_results.csv` and `results/together_vs_apart_summar
 # 7. Related repositories
 
 - [eeg-fmri-replication](https://github.com/mfala22ss/eeg-fmri-replication): fit the model on NeuroBOLT.
-- [eeg-fmri-retest](https://github.com/mfala22ss/eeg-fmri-retest): test the frozen model on new people.
-- [eeg-fmri-cleaning-and-timing](https://github.com/mfala22ss/eeg-fmri-cleaning-and-timing): what survives cleaning, and when the fMRI follows.
+- [eeg-fmri-retest](https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest): test the frozen model on new people.
+- [eeg-fmri-cleaning-and-timing](https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-cleaning-and-timing): what survives cleaning, and when the fMRI follows.
 - [neurobolt-timing](https://github.com/mfala22ss/neurobolt-timing): the timing result in one script.
-- [eeg-to-fmri](https://github.com/mfala22ss/eeg-to-fmri): the whole project as one paper, with 110 slides explained. [Open the presentations](https://mfala22ss.github.io/eeg-to-fmri/).
+- [eeg-to-fmri](https://github.com/mfala22ss/EEG-To-FMRI): the whole project as one paper, with 110 slides explained. [Open the presentations](https://mfala22ss.github.io/EEG-To-FMRI/).
 
 # 8. Licence
 
@@ -143,7 +145,7 @@ Compare your `results/gradcpt_results.csv` and `results/together_vs_apart_summar
 **What you are asked to do.** Cite this repository in any paper, thesis, talk, post or software that uses it or builds on its ideas, methods or findings. Copyright does not cover ideas, so this part is a request based on normal academic practice, not a condition of the licence.
 
 
-Free to use with credit to Meshaal Alenezi. Code is [MIT](LICENSE); documents and figures are [CC BY 4.0](LICENSE-CC-BY-4.0.txt). To cite: Meshaal Alenezi (2026). https://github.com/mfala22ss/eeg-fmri-retest. The datasets keep their own terms and are not included.
+Free to use with credit to Meshaal Alenezi. Code is [MIT](LICENSE); documents and figures are [CC BY 4.0](LICENSE-CC-BY-4.0.txt). To cite: Meshaal Alenezi (2026). https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest. The datasets keep their own terms and are not included.
 
 # 9. References
 

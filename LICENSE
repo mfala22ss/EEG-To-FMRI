@@ -42,7 +42,7 @@ LaTeX (BibTeX): put this in your .bib file, then write \cite{alenezi2026retest}
     title        = {{Retest: does an EEG-to-fMRI model work on new people?}},
     year         = {2026},
     month        = dec,
-    howpublished = {\url{https://github.com/mfala22ss/eeg-fmri-retest}},
+    howpublished = {\url{https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest}},
     note         = {GitHub repository}
   }
 
@@ -53,42 +53,42 @@ LaTeX (biblatex)
     title        = {{Retest: does an EEG-to-fMRI model work on new people?}},
     date         = {2026-12-29},
     organization = {GitHub},
-    url          = {https://github.com/mfala22ss/eeg-fmri-retest}
+    url          = {https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest}
   }
 
 LaTeX without a .bib file
 
   \bibitem{alenezi2026retest}
   M. Alenezi, \emph{Retest: does an EEG-to-fMRI model work on new people?} GitHub, 2026.
-  \url{https://github.com/mfala22ss/eeg-fmri-retest}
+  \url{https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest}
 
 Plain text
 
-  Meshaal Alenezi (2026). Retest: does an EEG-to-fMRI model work on new people? https://github.com/mfala22ss/eeg-fmri-retest
+  Meshaal Alenezi (2026). Retest: does an EEG-to-fMRI model work on new people? https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest
 
 APA (7th edition)
 
-  Alenezi, M. (2026). Retest: does an EEG-to-fMRI model work on new people? GitHub. https://github.com/mfala22ss/eeg-fmri-retest
+  Alenezi, M. (2026). Retest: does an EEG-to-fMRI model work on new people? GitHub. https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest
 
 MLA (9th edition)
 
-  Alenezi, Meshaal. Retest: does an EEG-to-fMRI model work on new people? GitHub, 29 Dec. 2026, github.com/mfala22ss/eeg-fmri-retest.
+  Alenezi, Meshaal. Retest: does an EEG-to-fMRI model work on new people? GitHub, 29 Dec. 2026, github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest.
 
 Chicago (author-date)
 
-  Alenezi, Meshaal. 2026. "Retest: does an EEG-to-fMRI model work on new people?" GitHub. December 29, 2026. https://github.com/mfala22ss/eeg-fmri-retest.
+  Alenezi, Meshaal. 2026. "Retest: does an EEG-to-fMRI model work on new people?" GitHub. December 29, 2026. https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest.
 
 Harvard
 
-  Alenezi, M. (2026) Retest: does an EEG-to-fMRI model work on new people? GitHub. Available at: https://github.com/mfala22ss/eeg-fmri-retest (Accessed: DAY MONTH YEAR).
+  Alenezi, M. (2026) Retest: does an EEG-to-fMRI model work on new people? GitHub. Available at: https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest (Accessed: DAY MONTH YEAR).
 
 IEEE
 
-  M. Alenezi, "Retest: does an EEG-to-fMRI model work on new people?" GitHub, 2026. [Online]. Available: https://github.com/mfala22ss/eeg-fmri-retest
+  M. Alenezi, "Retest: does an EEG-to-fMRI model work on new people?" GitHub, 2026. [Online]. Available: https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest
 
 Vancouver
 
-  Alenezi M. Retest: does an EEG-to-fMRI model work on new people? [Internet]. GitHub; 2026 [cited YEAR MONTH DAY]. Available from: https://github.com/mfala22ss/eeg-fmri-retest
+  Alenezi M. Retest: does an EEG-to-fMRI model work on new people? [Internet]. GitHub; 2026 [cited YEAR MONTH DAY]. Available from: https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest
 
 RIS (EndNote, Zotero, Mendeley): save as a .ris file and import it
 
@@ -98,7 +98,5 @@ RIS (EndNote, Zotero, Mendeley): save as a .ris file and import it
   PY  - 2026
   DA  - 2026/12/29
   PB  - GitHub
-  UR  - https://github.com/mfala22ss/eeg-fmri-retest
+  UR  - https://github.com/mfala22ss/EEG-To-FMRI/tree/eeg-fmri-retest
   ER  - 
-
-GitHub's "Cite this repository" button also gives APA and BibTeX.
