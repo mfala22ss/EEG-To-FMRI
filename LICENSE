@@ -42,7 +42,7 @@ LaTeX (BibTeX): put this in your .bib file, then write \cite{alenezi2026eegtofmr
     title        = {{EEG and fMRI at rest: can the electrical signal predict the blood signal?}},
     year         = {2026},
     month        = dec,
-    howpublished = {\url{https://github.com/mfala22ss/eeg-to-fmri}},
+    howpublished = {\url{https://github.com/mfala22ss/EEG-To-FMRI}},
     note         = {GitHub repository}
   }
 
@@ -53,42 +53,42 @@ LaTeX (biblatex)
     title        = {{EEG and fMRI at rest: can the electrical signal predict the blood signal?}},
     date         = {2026-12-29},
     organization = {GitHub},
-    url          = {https://github.com/mfala22ss/eeg-to-fmri}
+    url          = {https://github.com/mfala22ss/EEG-To-FMRI}
   }
 
 LaTeX without a .bib file
 
   \bibitem{alenezi2026eegtofmri}
   M. Alenezi, \emph{EEG and fMRI at rest: can the electrical signal predict the blood signal?} GitHub, 2026.
-  \url{https://github.com/mfala22ss/eeg-to-fmri}
+  \url{https://github.com/mfala22ss/EEG-To-FMRI}
 
 Plain text
 
-  Meshaal Alenezi (2026). EEG and fMRI at rest: can the electrical signal predict the blood signal? https://github.com/mfala22ss/eeg-to-fmri
+  Meshaal Alenezi (2026). EEG and fMRI at rest: can the electrical signal predict the blood signal? https://github.com/mfala22ss/EEG-To-FMRI
 
 APA (7th edition)
 
-  Alenezi, M. (2026). EEG and fMRI at rest: can the electrical signal predict the blood signal? GitHub. https://github.com/mfala22ss/eeg-to-fmri
+  Alenezi, M. (2026). EEG and fMRI at rest: can the electrical signal predict the blood signal? GitHub. https://github.com/mfala22ss/EEG-To-FMRI
 
 MLA (9th edition)
 
-  Alenezi, Meshaal. EEG and fMRI at rest: can the electrical signal predict the blood signal? GitHub, 29 Dec. 2026, github.com/mfala22ss/eeg-to-fmri.
+  Alenezi, Meshaal. EEG and fMRI at rest: can the electrical signal predict the blood signal? GitHub, 29 Dec. 2026, github.com/mfala22ss/EEG-To-FMRI.
 
 Chicago (author-date)
 
-  Alenezi, Meshaal. 2026. "EEG and fMRI at rest: can the electrical signal predict the blood signal?" GitHub. December 29, 2026. https://github.com/mfala22ss/eeg-to-fmri.
+  Alenezi, Meshaal. 2026. "EEG and fMRI at rest: can the electrical signal predict the blood signal?" GitHub. December 29, 2026. https://github.com/mfala22ss/EEG-To-FMRI.
 
 Harvard
 
-  Alenezi, M. (2026) EEG and fMRI at rest: can the electrical signal predict the blood signal? GitHub. Available at: https://github.com/mfala22ss/eeg-to-fmri (Accessed: DAY MONTH YEAR).
+  Alenezi, M. (2026) EEG and fMRI at rest: can the electrical signal predict the blood signal? GitHub. Available at: https://github.com/mfala22ss/EEG-To-FMRI (Accessed: DAY MONTH YEAR).
 
 IEEE
 
-  M. Alenezi, "EEG and fMRI at rest: can the electrical signal predict the blood signal?" GitHub, 2026. [Online]. Available: https://github.com/mfala22ss/eeg-to-fmri
+  M. Alenezi, "EEG and fMRI at rest: can the electrical signal predict the blood signal?" GitHub, 2026. [Online]. Available: https://github.com/mfala22ss/EEG-To-FMRI
 
 Vancouver
 
-  Alenezi M. EEG and fMRI at rest: can the electrical signal predict the blood signal? [Internet]. GitHub; 2026 [cited YEAR MONTH DAY]. Available from: https://github.com/mfala22ss/eeg-to-fmri
+  Alenezi M. EEG and fMRI at rest: can the electrical signal predict the blood signal? [Internet]. GitHub; 2026 [cited YEAR MONTH DAY]. Available from: https://github.com/mfala22ss/EEG-To-FMRI
 
 RIS (EndNote, Zotero, Mendeley): save as a .ris file and import it
 
@@ -98,7 +98,7 @@ RIS (EndNote, Zotero, Mendeley): save as a .ris file and import it
   PY  - 2026
   DA  - 2026/12/29
   PB  - GitHub
-  UR  - https://github.com/mfala22ss/eeg-to-fmri
+  UR  - https://github.com/mfala22ss/EEG-To-FMRI
   ER  - 
 
 GitHub's "Cite this repository" button also gives APA and BibTeX.

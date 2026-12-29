@@ -14,7 +14,7 @@ import os
 from urllib.parse import quote
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-REPO = "https://github.com/mfala22ss/eeg-to-fmri"
+REPO = "https://github.com/mfala22ss/EEG-To-FMRI"
 THUMB = (480, 270)
 DECKS = [
     ("intro", "1 Introduction", "1-introduction", "Introduction",
