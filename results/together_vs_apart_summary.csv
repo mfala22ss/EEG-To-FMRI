@@ -1,0 +1,5 @@
+signal,together_mean_r,together_p,together_positive,apart_mean_r,apart_p,apart_positive,difference,difference_p
+Cingulate cortex posterior,0.073,0.003,17/28,0.007,0.4056,14/28,0.066,0.1065
+PRIMARY global signal clean,0.218,0.001,25/28,0.006,0.4066,15/28,0.213,0.0
+Calcarine cortex posterior,0.167,0.001,20/28,0.02,0.1858,16/28,0.147,0.0143
+Heschl’s gyrus,0.295,0.001,26/28,0.011,0.3417,14/28,0.284,0.0
