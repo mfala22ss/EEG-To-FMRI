@@ -427,7 +427,7 @@ Four open databases. NeuroBOLT, from Hugging Face: 22 people and 29 scans of 1,2
 
 [![Slide 5: MATLAB and SPM](slides/2-methods-and-results/05.webp)](https://mfala22ss.github.io/eeg-to-fmri/2%20Methods%20and%20results.html#/4/0)
 
-Every analysis in this work was run from MATLAB, release R2026a. SPM, version 25, prepared the fMRI where needed, supplies the textbook blood response curve, and fitted the spectral DCMs.
+The slide names MATLAB, release R2026a, and SPM, version 25. SPM prepared the fMRI where needed, supplies the textbook blood response curve, and fitted the spectral DCMs. **The slide's wording is too broad:** the published scripts that fit, test and time the EEG models are written in Python. MATLAB is needed only for the `.m` files.
 
 #### 6. What was run, in order
 
